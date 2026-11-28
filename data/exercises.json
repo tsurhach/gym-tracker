@@ -1677,7 +1677,6 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "push-up",
     "howto": "Put your feet on a bench and hands on the floor, a little wider than your shoulders. Keep your body straight and lower your chest toward the floor, then push back up. Hits the upper chest and shoulders."
   },
   {
@@ -1703,7 +1702,6 @@
     ],
     "equipment": "barbell",
     "images": 2,
-    "img": "bench-press",
     "howto": "Set up like a normal bench press but take the bar with your hands well outside shoulder width. Lower to your mid chest and press up. Keep your wrists stacked over your elbows."
   },
   {
@@ -1996,7 +1994,6 @@
     ],
     "equipment": "cable",
     "images": 2,
-    "img": "dumbbell-shrug",
     "howto": "Hold a bar or handles on a low pulley with your arms straight. Shrug your shoulders straight up toward your ears, hold, and lower slowly. Do not roll your shoulders."
   },
   {
@@ -2082,7 +2079,6 @@
     ],
     "equipment": "kettlebells",
     "images": 2,
-    "img": "one-arm-dumbbell-shoulder-press",
     "howto": "Hold the kettlebell at your shoulder with your wrist straight. Press it overhead and finish with your bicep by your ear. Lower it back to your shoulder."
   },
   {
@@ -2138,7 +2134,6 @@
     ],
     "equipment": "dumbbell",
     "images": 2,
-    "img": "rear-delt-fly",
     "howto": "Hinge forward with dumbbells hanging. Row them up with elbows wide out to the sides, so your arms go level with your shoulders. Squeeze the back of the shoulders."
   },
   {
@@ -2218,7 +2213,6 @@
     "secondary": [],
     "equipment": "cable",
     "images": 2,
-    "img": "triceps-pushdown",
     "howto": "Hold a single handle on a high pulley with your elbow at your side. Press down to straight arm, then return slowly. Do not lean on the weight."
   },
   {
@@ -2241,7 +2235,6 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "triceps-dip",
     "howto": "Hang weight from a belt and do dips on parallel bars. Stay upright to focus on the triceps. Lower until your elbows are at 90 degrees."
   },
   {
@@ -2339,7 +2332,7 @@
       "Glutes"
     ],
     "equipment": "body only",
-    "images": 1,
+    "images": 2,
     "timed": true,
     "hint": "Hold this position.",
     "howto": "Lie on your side with your forearm under your shoulder. Lift your hips so your body forms a straight line, hold, and breathe. Switch sides."
@@ -2460,7 +2453,6 @@
     "secondary": [],
     "equipment": "body only",
     "images": 2,
-    "img": "lying-leg-raise",
     "howto": "Lie on your back and lift your legs a few inches. Kick them up and down in small alternating motions with your lower back pressed down."
   },
   {
@@ -2470,7 +2462,6 @@
     "secondary": [],
     "equipment": "other",
     "images": 2,
-    "img": "bosu-ball-crunch",
     "howto": "Lie back on a ball with your lower back supported. Curl your upper body up, then lower. The ball gives a longer stretch."
   },
   {
@@ -2707,7 +2698,6 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "single-leg-glute-bridge",
     "howto": "Lie on your back with knees bent. Lift your hips, squeeze your glutes at the top, then lower."
   },
   {
@@ -2785,7 +2775,6 @@
     ],
     "equipment": "dumbbell",
     "images": 2,
-    "img": "goblet-squat",
     "howto": "Take a wide stance with toes out and hold a dumbbell between your legs. Squat down and stand."
   },
   {
