@@ -623,7 +623,7 @@ export function render(root, ctx) {
         return;
       }
       case "export-csv":
-        download(`gym-tracker-sets-${isoDay()}.csv`, new Blob([exportCsv(state)], { type: "text/csv" }));
+        download(`gym-tracker-sets-${isoDay()}.csv`, new Blob([exportCsv(state, (id) => ctx.lookup(id)?.timed === true)], { type: "text/csv" }));
         return;
       default:
         return;

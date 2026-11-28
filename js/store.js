@@ -252,8 +252,9 @@ const csvCell = (v) =>
 const txt = (v) => (/^[=+\-@]/.test(String(v)) ? `'${v}` : v);
 
 // One row per confirmed set of finished workouts, for a spreadsheet.
-export function exportCsv(state) {
-  const rows = [["date", "workout", "exercise", "set", "weight_kg", "reps"]];
+// timedOf(exerciseId): true when that exercise logs seconds in the reps column.
+export function exportCsv(state, timedOf = () => false) {
+  const rows = [["date", "workout", "exercise", "set", "weight_kg", "reps", "unit"]];
   for (const s of state.sessions)
     for (const e of s.entries)
       e.sets
@@ -266,6 +267,7 @@ export function exportCsv(state) {
             i + 1,
             x.weight,
             x.reps,
+            timedOf(e.exerciseId) ? "sec" : "reps",
           ]),
         );
   return rows.map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";

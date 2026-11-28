@@ -325,6 +325,11 @@ function away() {
 // Back in the foreground (visibilitychange, pageshow, focus): re-read the clock and repaint now.
 // A rest that ended while away shows "Rest over" for OVER_MS from now, without a late beep.
 function resume() {
+  // A "Rest over" banner already shown has done its job: take it out of Notification Center.
+  navigator.serviceWorker?.ready
+    .then((reg) => reg.getNotifications({ tag: "rest" }))
+    .then((list) => list.forEach((n) => n.close()))
+    .catch(() => {});
   const r = rest();
   if (!r) return;
   const now = Date.now();

@@ -17,6 +17,7 @@ export default {
   "logic.beatTime": "Beat your hold time from last time.",
   "logic.hitTryTimed": "You held {sec} on every set. Try {kg} today.",
   "logic.stayTimed": "Stay at {kg} and hold longer.",
+  "logic.stuckTimed": "Same numbers for the last 3 sessions. That happens. Aim to hold a few seconds longer today.",
   "logic.stuck": "Same numbers for the last 3 sessions. That happens. Aim for one more rep today.",
   "logic.plateBelow": "Below the empty weight ({kg})",
   "logic.plateEach": "each side: {plates}",

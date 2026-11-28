@@ -248,7 +248,19 @@ function wire(root, ctx, sh, draw) {
       });
     },
     allow: (id) => run(() => sh.allow(find("pending", id))),
-    decline: (id) => run(() => sh.decline(find("pending", id))),
+    decline: async (id) => {
+      const p = find("pending", id);
+      if (
+        !(await confirmSheet(
+          t("people.declineAsk", { name: p.name }),
+          t("people.decline"),
+          t("people.cancel"),
+          { danger: true },
+        ))
+      )
+        return;
+      run(() => sh.decline(p));
+    },
     cancel: (id) => run(() => sh.cancelInvite(find("invites", id))),
     remove: async (id) => {
       const p = find("viewers", id);

@@ -1,5 +1,6 @@
 import { MUSCLES } from "./constants.js";
 import { localDate } from "./weight.js";
+import { LIMITS } from "./planfile.js";
 import { ltr, ltrText, t, tk } from "./i18n/index.js";
 
 // Number + unit chunks that keep their left-to-right order inside a sentence (no-ops in English).
@@ -36,12 +37,12 @@ export function parseNum(text) {
 // reps rule (valid set, new best, charts, sync, sharing) works unchanged. Missing flag = reps.
 export const isTimed = (ex) => ex?.timed === true;
 
-// "45" -> 45 s, "1:30" -> 90 s. Anything else (or over 99:59) -> null. Plain digits suit the numeric keypad.
+// "45" -> 45 s, "1:30" -> 90 s. Anything else (or over 60:00) -> null. Plain digits suit the numeric keypad.
 export function parseTime(text) {
   const m = /^(?:(\d{1,2}):([0-5]?\d)|(\d{1,4}))$/.exec(String(text ?? "").trim());
   if (!m) return null;
   const s = m[3] !== undefined ? Number(m[3]) : Number(m[1]) * 60 + Number(m[2]);
-  return s <= 5999 ? s : null;
+  return s <= LIMITS.seconds[1] ? s : null;
 }
 
 // 45 -> "0:45", 90 -> "1:30"
@@ -202,10 +203,10 @@ export function isStuck(history) {
 
 // One gentle sentence for the exercise screen, or null. Advice only: nothing else changes.
 // "Go heavier" wins over stuck.
-export function stuckNote(history, adv, settings) {
+export function stuckNote(history, adv, settings, timed = false) {
   if (settings?.stuckNote === false) return null;
   if (adv?.kind === "heavier" || !isStuck(history)) return null;
-  return t("logic.stuck");
+  return t(timed ? "logic.stuckTimed" : "logic.stuck");
 }
 
 export function nextWorkoutId(workouts, sessions) {
