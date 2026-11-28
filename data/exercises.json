@@ -1702,7 +1702,8 @@
     ],
     "equipment": "barbell",
     "images": 2,
-    "howto": "Set up like a normal bench press but take the bar with your hands well outside shoulder width. Lower to your mid chest and press up. Keep your wrists stacked over your elbows."
+    "howto": "Set up like a normal bench press but take the bar with your hands well outside shoulder width. Lower to your mid chest and press up. Keep your wrists stacked over your elbows.",
+    "img": "bench-press"
   },
   {
     "id": "cable-chest-press",
@@ -2130,7 +2131,7 @@
     ],
     "equipment": "dumbbell",
     "images": 2,
-    "howto": "Hinge forward with dumbbells hanging. Row them up with elbows wide out to the sides, so your arms go level with your shoulders. Squeeze the back of the shoulders."
+    "howto": "Lie face-down on an incline bench (or hinge forward) with dumbbells hanging. Row them up with elbows wide out to the sides, so your arms go level with your shoulders. Squeeze the back of the shoulders."
   },
   {
     "id": "barbell-front-raise",
@@ -2278,7 +2279,7 @@
       "Shoulders"
     ],
     "equipment": "body only",
-    "images": 2,
+    "images": 1,
     "img": "pull-up",
     "timed": true,
     "hint": "Hold this position.",
@@ -2705,7 +2706,7 @@
     ],
     "equipment": "dumbbell",
     "images": 2,
-    "img": "barbell-glute-bridge",
+    "img": "barbell-hip-thrust",
     "howto": "Sit with your back against a bench and a dumbbell on your hips. Drive your hips up until your body is straight, squeeze, then lower."
   },
   {
@@ -2729,7 +2730,7 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "img": "barbell-glute-bridge",
+    "img": "barbell-hip-thrust",
     "howto": "Sit in the machine with the pad over your hips. Drive up through your heels and squeeze, then lower."
   },
   {
@@ -2793,7 +2794,7 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "img": "barbell-glute-bridge",
+    "img": "barbell-hip-thrust",
     "howto": "Place a bar over your hips on the Smith machine. Thrust up and squeeze."
   },
   {
