@@ -2006,7 +2006,8 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "howto": "Hold the Smith bar in front of your thighs with straight arms. Shrug straight up, pause, and lower slowly. Do not roll your shoulders or bend your elbows."
+    "howto": "Hold the Smith bar in front of your thighs with straight arms. Shrug straight up, pause, and lower slowly. Do not roll your shoulders or bend your elbows.",
+    "img": "barbell-shrug"
   },
   {
     "id": "lat-pulldown-machine",
