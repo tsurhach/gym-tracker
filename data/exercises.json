@@ -1664,8 +1664,9 @@
       "Triceps"
     ],
     "equipment": "body only",
-    "images": 1,
-    "howto": "Put your hands on a bench a little wider than your shoulders and walk your feet back into a straight line. Lower your chest to the edge, then push away. Easier than a floor push-up and hits the lower chest."
+    "images": 2,
+    "howto": "Put your hands on a bench a little wider than your shoulders and walk your feet back into a straight line. Lower your chest to the edge, then push away. Easier than a floor push-up and hits the lower chest.",
+    "img": "push-up"
   },
   {
     "id": "decline-push-up",
