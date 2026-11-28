@@ -41,7 +41,7 @@ export default {
   "sync.backPlan": "חזרה לתוכנית",
   "sync.codeTitle": "קוד השחזור שלך",
   "sync.codeKeep":
-    "יש לשמור את הקוד הזה במקום בטוח. הוא נחוץ אם Face ID לבדו לא פותח את הנתונים, למשל בטלפון אנדרואיד או אם ה־passkey נמחק. אי אפשר לאפס אותו, גם לא אצלנו.",
+    "יש לשמור את הקוד הזה במקום בטוח. הוא נחוץ אם Face ID לבדו לא פותח את הנתונים, למשל בטלפון Android או אם ה־passkey נמחק. אי אפשר לאפס אותו, גם לא אצלנו.",
   "sync.savePasswords": "שמירה ב־Passwords של iPhone",
   "sync.copyCode": "העתקת הקוד",
   "sync.done": "סיום",
@@ -108,7 +108,7 @@ export default {
   "person.viewOnly": "צפייה בלבד",
   "person.updated": "עודכן {ago}",
   "person.goneNamed":
-    "עדיין אין מה לראות. ייתכן ש-{name} עוד לא אישר, או שהפסיק לשתף.",
+    "עדיין אין מה לראות. ייתכן ש־{name} עוד לא אישר, או שהפסיק לשתף.",
   "person.goneThey":
     "עדיין אין מה לראות. ייתכן שעוד לא אישרו, או שהפסיקו לשתף.",
   "person.leave": "הסרה מהרשימה שלי",
@@ -178,7 +178,7 @@ export default {
   "people.labelFriend": "חבר",
   "people.joinTitle": "הצטרפות עם קוד",
   "people.joinIntro":
-    "מישהו הזמין אותך לראות את האימונים שלו ב-<b>Gym Tracker</b>.",
+    "מישהו הזמין אותך לראות את האימונים שלו ב־<b>Gym Tracker</b>.",
   "people.joinStep1":
     'עוד אין לך את האפליקציה? קודם <a href="#/help/install">להוסיף אותה למסך הבית</a>.',
   "people.joinStep2":
