@@ -11,7 +11,6 @@ export const REG_KEY = "gymtracker.pushReg"; // the push endpoint the server las
 // Needs the installed app (iOS only offers PushManager there) with a working service worker.
 export const supported = () =>
   "serviceWorker" in navigator &&
-  !!navigator.serviceWorker.controller &&
   "PushManager" in window &&
   "Notification" in window;
 
@@ -47,7 +46,6 @@ export async function sendTo(
       await fetchFn(SERVER + p, {
         method: "POST",
         keepalive: true, // survives the page being frozen or closed
-        keepalive: true,
         // text/plain keeps this a simple request (no preflight); the server reads the body as JSON.
         headers: { "content-type": "text/plain" },
         body: JSON.stringify({ device, ...x }),
@@ -102,7 +100,7 @@ const send = (path, extra) => {
       return;
     queue = queue
       .then(() => navigator.serviceWorker.ready)
-      .then((r) => r.pushManager.getSubscription())
+      .then(async (r) => (await r.pushManager.getSubscription()) ?? r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key() })) // iOS can drop a subscription: make a new one (permission is already granted)
       .then((sub) => sub && sendTo(sub, path, extra))
       .catch(() => {});
   } catch {}

@@ -22,6 +22,7 @@ import {
   photoHtml,
   armPhotos,
 } from "../ui.js";
+import { LIMITS } from "../planfile.js";
 import { deleteMedia, getMedia, saveMedia } from "../media.js";
 import { itemFor, lastSets, lastText } from "./workout.js";
 import { cancelRest, startRest } from "../rest.js";
@@ -187,7 +188,7 @@ function stopHold(a) {
   const h = a.hold;
   delete a.hold;
   const s = current?.entry.sets[h.i];
-  if (s && h.exerciseId === current.entry.exerciseId) s.reps = Math.min(5999, Math.max(1, Math.round((Date.now() - h.startedAt) / 1000)));
+  if (s && h.exerciseId === current.entry.exerciseId) s.reps = Math.min(LIMITS.seconds[1], Math.max(1, Math.round((Date.now() - h.startedAt) / 1000)));
 }
 if (typeof document !== "undefined")
   document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && heldHere() && runHold());
@@ -238,6 +239,7 @@ export function render(root, ctx) {
     hist.map((h) => h.sets),
     adv,
     state.settings,
+    isTimed(ex),
   );
   const past = hist.flatMap((h) => h.sets);
   const tags = ex

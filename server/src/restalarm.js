@@ -124,20 +124,35 @@ const res = (status, body, cors) =>
     headers: { "content-type": "application/json", ...cors },
   });
 
+// The body as text, or null once it passes max bytes (stops reading there: a chunked body has no content-length).
+async function readCapped(req, max) {
+  if (!req.body) return "";
+  const reader = req.body.getReader();
+  const parts = [];
+  let n = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    n += value.length;
+    if (n > max) return (reader.cancel().catch(() => {}), null);
+    parts.push(value);
+  }
+  return new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+}
+
 // Worker route for /rest/*. The phone sends text/plain JSON (no preflight).
 export async function restRoute(req, env, path, cors) {
   if (!PATHS.has(path)) return res(404, { error: "not found" }, cors);
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY)
     return res(413, { error: "too big" }, cors);
-  if (env.RL) {
-    const { success } = await env.RL.limit({
+  if (env.RL_REST) {
+    const { success } = await env.RL_REST.limit({
       key: req.headers.get("cf-connecting-ip") ?? "x",
     });
     if (!success) return res(429, { error: "slow down" }, cors);
   }
-  const text = await req.text();
-  if (new TextEncoder().encode(text).length > MAX_BODY)
-    return res(413, { error: "too big" }, cors);
+  const text = await readCapped(req, MAX_BODY);
+  if (text === null) return res(413, { error: "too big" }, cors);
   let b;
   try {
     b = JSON.parse(text);

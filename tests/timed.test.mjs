@@ -77,7 +77,7 @@ test("swapping reps <-> timed takes the new exercise's own range", () => {
 });
 
 import { FORMAT, planFromFile, validatePlanFile } from "../js/planfile.js";
-import { cleanView, copyDay } from "../js/share.js";
+import { cleanView, copyDay, newCopy } from "../js/share.js";
 
 test("plan file: seconds above 100 only for timed exercises; reps stay capped at 100", () => {
   const file = (name, reps) => ({ format: FORMAT, version: 1, goal: "strength", name: "P", days: [{ name: "D", exercises: [{ name, sets: 3, reps }] }] });
@@ -95,7 +95,7 @@ test("copying a shared plan keeps seconds above 100 and the timed flag of custom
     customExercises: [{ id: "c1", name: "Dead hang", primary: "Back", secondary: [], timed: true }],
     workouts: [{ id: "d", name: "Hold", muscles: [], items: [{ exerciseId: "c1", sets: 3, repMin: 30, repMax: 180, step: 2.5 }] }],
   });
-  const cx = { map: new Map(), fresh: [], byName: new Map() };
+  const cx = newCopy();
   const { workout } = copyDay(view, "d", emptyState(), () => false, cx);
   assert.equal(workout.items[0].repMax, 180);
   assert.equal(cx.fresh[0].timed, true);
@@ -111,4 +111,23 @@ test("switching a custom exercise between reps and time resets its plan ranges t
   setCustomTimed(s, c, false);
   assert.equal("timed" in c, false);
   assert.deepEqual(s.workouts[0].items[0], { exerciseId: "c1", sets: 3, repMin: 8, repMax: 12, step: 2.5 });
+});
+
+test("one seconds limit (3600) for typing, and a copied plan only keeps seconds on timed exercises", async () => {
+  const { stuckNote } = await import("../js/logic.js");
+  const { copyDay, newCopy, cleanView } = await import("../js/share.js");
+  const { emptyState } = await import("../js/store.js");
+  assert.equal(parseTime("60:00"), 3600);
+  assert.equal(parseTime("60:01"), null);
+  const set = (w, r) => [{ weight: w, reps: r }];
+  const flat = [set(5, 30), set(5, 30), set(5, 30)];
+  assert.match(stuckNote(flat, { kind: "stay" }, {}, true), /hold/);
+  assert.match(stuckNote(flat, { kind: "stay" }, {}), /one more rep/);
+  const view = cleanView({ canCopy: true, workouts: [{ id: "d", name: "A", muscles: [], items: [
+    { exerciseId: "bench", sets: 3, repMin: 500, repMax: 3000, step: 2.5 },
+    { exerciseId: "plank", sets: 3, repMin: 30, repMax: 3000, step: 2.5 },
+  ] }] });
+  const cx = newCopy([{ id: "plank", name: "Plank", timed: true }]);
+  const { workout } = copyDay(view, "d", emptyState(), (id) => id === "bench" || id === "plank", cx);
+  assert.deepEqual(workout.items.map((i) => [i.repMin, i.repMax]), [[100, 100], [30, 3000]]);
 });

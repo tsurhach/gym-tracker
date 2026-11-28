@@ -614,7 +614,7 @@ test("day from a shared workout: order, sets done, reps done, name with clash", 
   assert.equal(workout.name, "Heavy (copy 2)");
   assert.deepEqual(workout.items.map((i) => i.exerciseId), ["bench", cx.fresh[0].id]); // empty squat entry dropped
   assert.deepEqual([workout.items[0].sets, workout.items[0].repMin, workout.items[0].repMax], [3, 6, 10]);
-  assert.deepEqual([workout.items[1].sets, workout.items[1].repMax], [1, 3600]); // hostile reps bounded
+  assert.deepEqual([workout.items[1].sets, workout.items[1].repMax], [1, 100]); // hostile reps bounded (a reps exercise never gets seconds)
   assert.equal(dayFromSession(view, "nope", st, hasId).workout, null);
   assert.equal(st.workouts.length, 1);
 });

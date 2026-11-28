@@ -155,7 +155,7 @@ export function cleanView(v) {
 // A copy is plain new records: new ids, no link back; the store stamps them on save.
 // has(id) = is this a library exercise. The sharer's custom exercises are re-made as mine (matched by name, no media).
 // Timed exercises keep seconds in reps, so a copied plan allows up to an hour.
-const MAX_SEC = 3600;
+const MAX_SEC = LIMITS.seconds[1];
 const clamp = (x, lo, hi, d) => (num(x) ? Math.min(hi, Math.max(lo, Math.round(x))) : d);
 const cap = (x, n) => String(x ?? "").trim().slice(0, n);
 const copyName = (base, taken, suffixFirst) => {
@@ -167,7 +167,7 @@ const copyName = (base, taken, suffixFirst) => {
 };
 // One per copy action: remembers the customs made, so several days share them.
 // library (optional): a sharer custom named like a library exercise becomes that library exercise.
-export const newCopy = (library = []) => ({ map: new Map(), fresh: [], byName: new Map(library.map((e) => [norm(e.name), e.id]).reverse()) });
+export const newCopy = (library = []) => ({ map: new Map(), fresh: [], timed: new Set(library.filter((e) => e.timed === true).map((e) => e.id)), byName: new Map(library.map((e) => [norm(e.name), e.id]).reverse()) });
 function resolveEx(view, id, state, has, cx) {
   const c = arr(view.customExercises).find((x) => x.id === id);
   if (!c) return typeof id === "string" && has(id) ? id : null;
@@ -197,7 +197,10 @@ const make = (view, state, name, rows, cx, has, suffixFirst) => {
   for (const r of rows.slice(0, LIMITS.exercises[1])) {
     const exerciseId = resolveEx(view, r.exerciseId, state, has, cx);
     if (!exerciseId || items.some((i) => i.exerciseId === exerciseId)) { skipped++; continue; } // no exercise twice in a day
-    items.push({ exerciseId, ...r.rest });
+    // Seconds only for timed exercises; a reps exercise keeps the normal reps limit.
+    const timed = cx.timed.has(exerciseId) || [...state.customExercises, ...cx.fresh].some((e) => e.id === exerciseId && e.timed === true);
+    const max = timed ? MAX_SEC : LIMITS.reps[1];
+    items.push({ exerciseId, ...r.rest, repMin: Math.min(r.rest.repMin, max), repMax: Math.min(r.rest.repMax, max) });
   }
   if (!items.length) return { workout: null, skipped };
   return { workout: { id: crypto.randomUUID(), name: copyName(cap(name, 40) || t("share.workoutName"), state.workouts.map((w) => w.name), suffixFirst), muscles: [], items }, skipped };

@@ -354,7 +354,7 @@ function env({ limit = 1000 } = {}) {
         },
       }),
     },
-    RL: { calls: 0, limit: async () => ({ success: ++e.RL.calls <= limit }) },
+    RL_REST: { calls: 0, limit: async () => ({ success: ++e.RL_REST.calls <= limit }) },
   };
   return e;
 }
