@@ -1664,7 +1664,7 @@
       "Triceps"
     ],
     "equipment": "body only",
-    "images": 2,
+    "images": 1,
     "howto": "Put your hands on a bench a little wider than your shoulders and walk your feet back into a straight line. Lower your chest to the edge, then push away. Easier than a floor push-up and hits the lower chest."
   },
   {
@@ -1802,7 +1802,7 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "img": "leverage-high-row",
+    "img": "seated-cable-row",
     "howto": "Sit with your chest on the pad and grab the handles. Pull your elbows back and squeeze your shoulder blades, then return slowly. Do not lean back to move the weight."
   },
   {
@@ -1892,8 +1892,7 @@
     ],
     "equipment": "cable",
     "images": 2,
-    "img": "wide-grip-lat-pulldown",
-    "ext": "png",
+    "img": "close-grip-front-lat-pulldown",
     "howto": "Sit at the pulldown with one handle and pull your elbow down and in toward your hip. Feel the lat squeeze, then let the arm rise slowly to a full stretch. Do not twist your body."
   },
   {
@@ -2005,7 +2004,6 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "img": "barbell-shrug",
     "howto": "Hold the Smith bar in front of your thighs with straight arms. Shrug straight up, pause, and lower slowly. Do not roll your shoulders or bend your elbows."
   },
   {
@@ -2017,8 +2015,7 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "img": "wide-grip-lat-pulldown",
-    "ext": "png",
+    "img": "close-grip-front-lat-pulldown",
     "howto": "Sit under the handles and grab them. Pull your elbows down toward your sides while keeping your chest tall. Return slowly to a full stretch."
   },
   {
@@ -2065,8 +2062,7 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "img": "machine-shoulder-military-press",
-    "ext": "png",
+    "img": "overhead-press",
     "howto": "Sit under the bar with the bench upright and lower it to chin level. Press it straight up until your arms are almost straight. Control it on the way down."
   },
   {
@@ -2268,7 +2264,7 @@
       "Abs"
     ],
     "equipment": "dumbbell",
-    "images": 2,
+    "images": 1,
     "howto": "Stand between two heavy dumbbells or kettlebells. Squat down with a flat back and lift them like a deadlift, arms straight at your sides. Stand tall: chest up, shoulders back and down, belly tight. Walk with short, steady steps for 30-60 seconds (about 20-40 m), keeping the weights from swinging. Squat down to put them back on the floor. Start lighter than you think: your grip gives out first.",
     "timed": true,
     "hint": "Walk tall, small steps."
@@ -2408,7 +2404,6 @@
     "secondary": [],
     "equipment": "body only",
     "images": 2,
-    "img": "sit-up",
     "howto": "Hook your feet under the pads on a decline bench. Curl up to sit, then lower slowly."
   },
   {
@@ -2607,7 +2602,8 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "howto": "Stand on the platform with your back against the pad. Lower deeply on the arc and press back up. Great quad stretch."
+    "howto": "Stand on the platform with your back against the pad. Lower deeply on the arc and press back up. Great quad stretch.",
+    "img": "hack-squat"
   },
   {
     "id": "pistol-squat",
@@ -2709,7 +2705,7 @@
     ],
     "equipment": "dumbbell",
     "images": 2,
-    "img": "barbell-hip-thrust",
+    "img": "barbell-glute-bridge",
     "howto": "Sit with your back against a bench and a dumbbell on your hips. Drive your hips up until your body is straight, squeeze, then lower."
   },
   {
@@ -2721,7 +2717,7 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "barbell-hip-thrust",
+    "img": "single-leg-glute-bridge",
     "howto": "Set up for a hip thrust with one foot on the floor and the other leg raised. Drive up through one heel and lower."
   },
   {
@@ -2733,7 +2729,7 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "img": "barbell-hip-thrust",
+    "img": "barbell-glute-bridge",
     "howto": "Sit in the machine with the pad over your hips. Drive up through your heels and squeeze, then lower."
   },
   {
@@ -2797,7 +2793,7 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "img": "barbell-hip-thrust",
+    "img": "barbell-glute-bridge",
     "howto": "Place a bar over your hips on the Smith machine. Thrust up and squeeze."
   },
   {
