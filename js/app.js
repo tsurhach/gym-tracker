@@ -21,7 +21,7 @@ import * as person from "./screens/person.js";
 import { createShare } from "./share.js";
 import { createCalSync } from "./calendar.js";
 import * as passkey from "./passkey.js";
-import { applyLang, exHowto, heEnabled, setExHe, t } from "./i18n/index.js";
+import { applyLang, exHint, exHowto, heEnabled, setExHe, t } from "./i18n/index.js";
 
 const screens = {
   today,
@@ -179,7 +179,7 @@ async function main() {
           images: e.images ?? 0,
           img: byId.get(id)?.img,
           ext: e.ext,
-          hint: e.hint,
+          hint: exHint(e.id, e.hint),
           howto: exHowto(e.id, e.howto),
           equipment: e.equipment,
           timed: e.timed === true,

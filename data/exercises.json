@@ -2278,7 +2278,9 @@
     ],
     "equipment": "dumbbell",
     "images": 2,
-    "howto": "Pick up a heavy weight in each hand and stand tall. Walk with short quick steps without leaning. Great for grip and traps."
+    "howto": "Stand between two heavy dumbbells or kettlebells. Squat down with a flat back and lift them like a deadlift, arms straight at your sides. Stand tall: chest up, shoulders back and down, belly tight. Walk with short, steady steps for 30-60 seconds (about 20-40 m), keeping the weights from swinging. Squat down to put them back on the floor. Start lighter than you think: your grip gives out first.",
+    "timed": true,
+    "hint": "Walk tall, small steps."
   },
   {
     "id": "dead-hang",

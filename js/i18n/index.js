@@ -103,6 +103,7 @@ export const exName = (id, name) => (current === "he" && EXHE[id]?.he) || name;
 export const exTwo = (id, name) =>
   current === "he" && EXHE[id]?.he ? `${escH(EXHE[id].he)}<small class="en-sub" dir="ltr" lang="en">${escH(name)}</small>` : escH(name);
 export const exHowto = (id, howto) => (current === "he" && EXHE[id]?.howto) || howto;
+export const exHint = (id, hint) => (hint && current === "he" && EXHE[id]?.hint) || hint;
 // Search folding: lowercase, no niqqud/cantillation, no geresh/gershayim/quotes, final letters folded, spaces collapsed.
 export const normHe = (s) =>
   String(s).toLowerCase().replace(/[\u0591-\u05C7]/g, "").replace(/[׳״'"`’]/g, "")
