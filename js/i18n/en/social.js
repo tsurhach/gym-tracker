@@ -255,5 +255,6 @@ export default {
   "people.hOpen": "Open invites",
   "people.shareText": "{name} invites you to see their workouts. Open the link on your iPhone. Code: {code}",
   "people.sent": "Sent. You will see {who}'s workouts once they tap Allow.",
-  "people.removeAsk": "Remove {name}? They stop seeing anything new. What they already saw stays with them."
+  "people.removeAsk": "Remove {name}? They stop seeing anything new. What they already saw stays with them.",
+  "people.declineAsk": "Decline {name}? They will not see your workouts."
 };
