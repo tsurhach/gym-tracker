@@ -651,7 +651,6 @@ const show = (v) => {
   t ??= String(v);
   return t.length > 30 ? t.slice(0, 29) + "…" : t;
 };
-const TIMED = /\b(secs?|seconds?|mins?|minutes?)\b|\d\s*[sm]\b/i;
 const muscleOf = (m) =>
   MUSCLES.find((x) => x.toLowerCase() === String(m).trim().toLowerCase()) ??
   null;
@@ -729,7 +728,7 @@ export function validatePlanFile(obj) {
             errors.push(
               r === undefined
                 ? tr("pf.err.reps.missing", { e, min: N(LIMITS.reps[0]), max: N(LIMITS.reps[1]) })
-                : tr(typeof r === "string" && TIMED.test(r) ? "pf.err.reps.timed" : "pf.err.reps.bad", { e, v: show(r), min: N(LIMITS.reps[0]), max: N(LIMITS.reps[1]) }),
+                : tr("pf.err.reps.bad", { e, v: show(r), min: N(LIMITS.reps[0]), max: N(LIMITS.reps[1]) }),
             );
           else if (r[0] > r[1])
             errors.push(tr("pf.err.reps.order", { e, v: show(r) }));
@@ -788,15 +787,34 @@ const toInt = (v) =>
       ? +v
       : null;
 
-// [lowest, highest] from 10, "8-12", "10 each side", {min,max}, ["8","12"] ... or null when unreadable
-// (AMRAP, "30 sec" and so on). A reversed range is swapped.
-function repsOf(v) {
+// { r: [lowest, highest], timed, guess } from 10, "8-12", "10 per side", "10 לצד", "0:45", "45s", "[8, 12]",
+// {min,max}, ["8","12"] ... or null when no number can be found. Words around the numbers are ignored.
+// timed: the value is a time, so r is in seconds. guess: no number at all ("AMRAP"), DEFAULT_REPS were used.
+// A reversed range is swapped.
+const DEFAULT_REPS = [8, 12];
+const NO_NUMBER = /amrap|\bmax\b|failure|כשל|מקסימום/;
+const SEC_WORD = /sec|שני|שנ|\d\s*s\b/;
+const MIN_WORD = /\bmins?\b|minutes?|דק/;
+function parseReps(v) {
   let lo = null,
-    hi = null;
+    hi = null,
+    timed = false;
   if (typeof v === "string") {
     const s = v.trim().toLowerCase();
-    const m = s.length <= 60 ? REPS_TEXT.exec(s) : null;
-    if (m) ((lo = +m[1]), (hi = m[2] === undefined ? lo : +m[2]));
+    if (s.length > 60 || /\d\s*x\s*\d/.test(s)) return null;
+    const toks = s.match(/\d{1,3}:\d{2}|\d+(?:\.\d+)?/g) ?? [];
+    if (!toks.length)
+      return NO_NUMBER.test(s) ? { r: [...DEFAULT_REPS], timed: false, guess: true } : null;
+    if (toks.length > 2) return null;
+    const clock = toks.some((t) => t.includes(":"));
+    const mins = !clock && MIN_WORD.test(s);
+    timed = clock || mins || SEC_WORD.test(s);
+    const n = toks.map((t) => {
+      const [a, b] = t.split(":");
+      return b === undefined ? Math.round(+t * (mins ? 60 : 1)) : +a * 60 + +b;
+    });
+    lo = n[0];
+    hi = n[1] ?? lo;
   } else if (Array.isArray(v)) {
     if (v.length === 1) lo = hi = toInt(v[0]);
     else if (v.length === 2) ((lo = toInt(v[0])), (hi = toInt(v[1])));
@@ -804,8 +822,9 @@ function repsOf(v) {
     ((lo = toInt(v.min ?? v.low)), (hi = toInt(v.max ?? v.high)));
   else lo = hi = toInt(v);
   if (lo === null || hi === null) return null;
-  return lo > hi ? [hi, lo] : [lo, hi];
+  return { r: lo > hi ? [hi, lo] : [lo, hi], timed };
 }
+const repsOf = (v) => parseReps(v)?.r ?? null;
 
 const hasExerciseList = (d) =>
   isObj(d) && EX_LISTS.some((k) => Array.isArray(d[k]));
@@ -1005,16 +1024,19 @@ function exercise(x, at, fix) {
   }
   if (own(o, "reps")) {
     const v = o.reps;
-    const r = repsOf(v);
+    const p = parseReps(v);
+    const r = p?.r;
     if (
       r &&
       !(Array.isArray(v) && v.length === 2 && v[0] === r[0] && v[1] === r[1])
     ) {
       o.reps = r;
+      if (p.timed) o.timed = true;
+      const k = p.guess ? "repsguess" : p.timed ? "repstime" : "reps";
       fix(
-        "reps",
-        tr("pf.fix.reps.general"),
-        tr("pf.fix.reps", { lab, v: show(v), lo: N(r[0]), hi: N(r[1]) }),
+        k,
+        tr(`pf.fix.${k}.general`),
+        tr(`pf.fix.${k}`, { lab, v: show(v), lo: N(r[0]), hi: N(r[1]) }),
       );
     }
   }
@@ -1071,8 +1093,14 @@ export function planFromFile(obj, library, customExercises = []) {
       const lib = own
         ? library.find((e) => norm(e.name) === norm(name))
         : matchExercise(name, library);
-      if (repMax > LIMITS.reps[1] && !(own ?? lib)?.timed)
+      // Time given for an exercise: a new one becomes timed; a known reps exercise can't take seconds.
+      const asTime = x.timed === true;
+      const known = own ?? lib;
+      if (asTime && known && known.timed !== true)
+        tooMany.push(tr("pf.err.reps.timedlib", { e: name }));
+      else if (repMax > LIMITS.reps[1] && !(known ? known.timed === true : asTime))
         tooMany.push(tr("pf.err.reps.bad", { e: name, v: show(x.reps), min: N(LIMITS.reps[0]), max: N(LIMITS.reps[1]) }));
+      if (asTime || known?.timed === true) base.timed = true;
       if (lib)
         return {
           ...base,
@@ -1095,7 +1123,9 @@ export function planFromFile(obj, library, customExercises = []) {
           key,
           name,
           muscle: x.muscle === undefined ? null : muscleOf(x.muscle),
+          timed: asTime,
         });
+      else if (asTime) news.get(key).timed = true;
       return { ...base, kind: "new", key };
     }),
   }));
@@ -1137,6 +1167,7 @@ export function applyPlan(state, preview) {
         name: n.name,
         primary: muscleOf(n.muscle),
         secondary: [],
+        ...(n.timed ? { timed: true } : {}),
       },
     ]),
   );
@@ -1399,7 +1430,8 @@ RULES
 - "goal" must be one of: ${Object.keys(GOALS).join(", ")}.
 - "muscle" is allowed only for exercises that are NOT in the list below, and must be one of: ${MUSCLES.join(", ")}.
 - Limits: ${LIMITS.days[0]} to ${LIMITS.days[1]} days; ${LIMITS.exercises[0]} to ${LIMITS.exercises[1]} exercises per day; sets ${LIMITS.sets[0]} to ${LIMITS.sets[1]}; reps ${LIMITS.reps[0]} to ${LIMITS.reps[1]} as [lowest, highest]; step ${LIMITS.step[0]} to ${LIMITS.step[1]}; names up to ${LIMITS.name} characters (day names up to ${LIMITS.dayName}); no exercise twice in one day.
-- "sets" and both "reps" numbers are whole numbers.
+- "sets" and both "reps" numbers are whole numbers. Write "reps" as plain numbers only: no words, and no "per side" (write [10, 10] for 10 each side). For "AMRAP" or to failure, pick a range.
+- For a hold or any exercise done for time (plank, hang, carry), write "reps" as text in seconds, like "45s" or "30-45s". Never write 0:45 or minutes.
 - Use plain straight quotes. "notes" is optional: one or two sentences, at most ${LIMITS.notes} characters.
 
 IMPORTANT: copy the field names exactly: "format", "version", "name", "goal", "days", "exercises", "sets", "reps". Do not rename them or add other structure.
