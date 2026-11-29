@@ -1,7 +1,7 @@
 import { createStore } from "./store.js";
 import { fixTimedPlans, linkCustomsToLibrary } from "./migrate.js";
 import { allMediaKeys } from "./media.js";
-import { confirmSheet, showBanner } from "./ui.js";
+import { confirmSheet, esc, showBanner } from "./ui.js";
 import * as setup from "./screens/setup.js";
 import * as plan from "./screens/plan.js";
 import * as today from "./screens/today.js";
@@ -22,6 +22,14 @@ import { createShare } from "./share.js";
 import { createCalSync } from "./calendar.js";
 import * as passkey from "./passkey.js";
 import { applyLang, exHint, exHowto, heEnabled, setExHe, t } from "./i18n/index.js";
+
+function storeError(info) {
+  try {
+    localStorage.setItem("gymtracker.lastError", JSON.stringify({ at: Date.now(), info }));
+  } catch {}
+}
+window.addEventListener("error", (e) => storeError(`${e.message}\n${e.filename}:${e.lineno}`));
+window.addEventListener("unhandledrejection", (e) => storeError(`${e.reason?.message ?? e.reason}\n${String(e.reason?.stack ?? "").split("\n").slice(0, 4).join("\n")}`));
 
 const screens = {
   today,
@@ -241,7 +249,14 @@ async function main() {
       screens[route.name].render(root, ctx);
     } catch (err) {
       console.error(err);
-      root.textContent = t("app.screenError");
+      const info = `${route.name}: ${err?.message ?? err}\n${String(err?.stack ?? "").split("\n").slice(0, 4).join("\n")}`;
+      storeError(info);
+      root.innerHTML = `<p>${t("app.screenError")}</p>
+        <pre class="muted small" style="white-space:pre-wrap;user-select:text">${esc(info)}</pre>
+        <button class="btn" data-act="copy-err">${t("app.copyError")}</button>
+        <button class="btn btn-primary" data-act="reload">${t("app.reload")}</button>`;
+      root.querySelector("[data-act=copy-err]").onclick = () => navigator.clipboard?.writeText(info).catch(() => {});
+      root.querySelector("[data-act=reload]").onclick = () => location.reload();
     }
 
     applyTabs();

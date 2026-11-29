@@ -145,6 +145,8 @@ export default {
   "app.overwrite": "Overwrite and continue",
   "app.notNow": "Not now",
   "app.screenError": "Something went wrong showing this screen.",
+  "app.copyError": "Copy details",
+  "app.reload": "Reload",
   "app.recovered": "Saved data could not be read, so it was set aside and the app started fresh.",
   "app.unreadable": "Saved data could not be read. Nothing will be saved until you confirm.",
   "app.calRefused": "Your calendar could not be updated. Try shortening your workout names.",
