@@ -1818,8 +1818,7 @@
       "Shoulders"
     ],
     "equipment": "dumbbell",
-    "images": 2,
-    "img": "bent-over-two-dumbbell-row",
+    "images": 1,
     "howto": "Lie face down on an incline bench with a dumbbell in each hand. Row the weights up toward your hips, squeeze, and lower under control. The bench removes lower-back swing."
   },
   {
@@ -1831,8 +1830,7 @@
       "Shoulders"
     ],
     "equipment": "machine",
-    "images": 2,
-    "img": "pull-up",
+    "images": 1,
     "howto": "Kneel or stand on the pad and set a counterweight, more weight makes it easier. Grab the handles and pull your chest up, then lower under control. Lower the assistance as you get stronger."
   },
   {
@@ -1961,8 +1959,7 @@
       "Hamstrings"
     ],
     "equipment": "machine",
-    "images": 2,
-    "img": "back-extension",
+    "images": 1,
     "howto": "Lie face down with your hips at the edge and legs hanging. Squeeze your glutes and swing your legs up until in line with your body, then lower slowly. Do not swing with momentum."
   },
   {
@@ -2093,8 +2090,7 @@
       "Chest"
     ],
     "equipment": "body only",
-    "images": 2,
-    "img": "push-up",
+    "images": 1,
     "howto": "Start in a push-up position then walk your feet in so your hips point to the ceiling. Bend your elbows to lower your head toward the floor, then push back up. A bodyweight shoulder press."
   },
   {
@@ -2103,8 +2099,7 @@
     "primary": "Shoulders",
     "secondary": [],
     "equipment": "machine",
-    "images": 2,
-    "img": "lateral-raise",
+    "images": 1,
     "howto": "Sit with your arms against the pads. Lift your arms out to the sides until about shoulder height, then lower slowly. Do not shrug."
   },
   {
@@ -2115,8 +2110,7 @@
       "Back"
     ],
     "equipment": "bands",
-    "images": 2,
-    "img": "face-pull",
+    "images": 1,
     "howto": "Hold a band in front of you at shoulder height with straight arms. Pull your hands apart until the band touches your chest, then return slowly. Squeeze your shoulder blades together."
   },
   {
@@ -2127,8 +2121,7 @@
       "Chest"
     ],
     "equipment": "other",
-    "images": 2,
-    "img": "front-dumbbell-raise",
+    "images": 1,
     "howto": "Hold a plate with both hands at the bottom of your thighs. Raise it to eye level with straight arms, then lower slowly. Do not lean back."
   },
   {
@@ -2372,8 +2365,7 @@
     "primary": "Abs",
     "secondary": [],
     "equipment": "body only",
-    "images": 2,
-    "img": "lying-leg-raise",
+    "images": 1,
     "timed": true,
     "hint": "Hold this position.",
     "howto": "Lie on your back and press your lower back into the floor. Lift your shoulders and legs a few inches and hold the banana shape."
@@ -2387,8 +2379,7 @@
       "Quads"
     ],
     "equipment": "body only",
-    "images": 2,
-    "img": "hanging-leg-raise",
+    "images": 1,
     "timed": true,
     "hint": "Hold this position.",
     "howto": "Support yourself on straight arms with your legs straight out in front, parallel to the floor. Press down and hold. Bend your knees to make it easier."
@@ -2399,8 +2390,7 @@
     "primary": "Abs",
     "secondary": [],
     "equipment": "body only",
-    "images": 2,
-    "img": "reverse-crunch",
+    "images": 1,
     "howto": "Lie on your back with arms up and knees bent at 90 degrees. Lower the opposite arm and leg while your lower back stays flat, then switch. Move slowly."
   },
   {
@@ -2430,8 +2420,7 @@
       "Shoulders"
     ],
     "equipment": "cable",
-    "images": 2,
-    "img": "pallof-press",
+    "images": 1,
     "howto": "Stand sideways to a high pulley, hold the handle with both hands. Pull diagonally down across your body, rotating your torso. Return slowly."
   },
   {
@@ -2510,8 +2499,7 @@
       "Glutes"
     ],
     "equipment": "body only",
-    "images": 2,
-    "img": "dumbbell-squat",
+    "images": 1,
     "timed": true,
     "hint": "Hold this position.",
     "howto": "Slide down a wall until your thighs are parallel to the floor. Keep your back flat and hold. Knees stay over ankles."
