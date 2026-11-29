@@ -1665,7 +1665,6 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "push-up",
     "howto": "Put your hands on a bench a little wider than your shoulders and walk your feet back into a straight line. Lower your chest to the edge, then push away. Easier than a floor push-up and hits the lower chest."
   },
   {
@@ -2121,7 +2120,7 @@
       "Chest"
     ],
     "equipment": "other",
-    "images": 1,
+    "images": 2,
     "howto": "Hold a plate with both hands at the bottom of your thighs. Raise it to eye level with straight arms, then lower slowly. Do not lean back."
   },
   {
@@ -2390,7 +2389,7 @@
     "primary": "Abs",
     "secondary": [],
     "equipment": "body only",
-    "images": 1,
+    "images": 2,
     "howto": "Lie on your back with arms up and knees bent at 90 degrees. Lower the opposite arm and leg while your lower back stays flat, then switch. Move slowly."
   },
   {
@@ -2400,7 +2399,6 @@
     "secondary": [],
     "equipment": "body only",
     "images": 2,
-    "img": "sit-up",
     "howto": "Lie flat with arms overhead. Lift your legs and torso at the same time to touch your toes in a V shape, then lower."
   },
   {
@@ -2420,7 +2418,7 @@
       "Shoulders"
     ],
     "equipment": "cable",
-    "images": 1,
+    "images": 2,
     "howto": "Stand sideways to a high pulley, hold the handle with both hands. Pull diagonally down across your body, rotating your torso. Return slowly."
   },
   {
@@ -2432,7 +2430,7 @@
       "Shoulders"
     ],
     "equipment": "body only",
-    "images": 1,
+    "images": 2,
     "howto": "Start in a high plank. Drive one knee to your chest then switch quickly, like running in place. Keep hips low."
   },
   {
@@ -2539,7 +2537,6 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "dumbbell-lunges",
     "howto": "Step wide to the side and sit back onto that leg while the other stays straight. Push back to start. Hold a weight for extra."
   },
   {
@@ -2552,7 +2549,6 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "dumbbell-squat",
     "howto": "Squat down then explode up into a jump. Land softly back into the squat."
   },
   {
@@ -2718,7 +2714,6 @@
     ],
     "equipment": "dumbbell",
     "images": 2,
-    "img": "barbell-hip-thrust",
     "howto": "Sit with your back against a bench and a dumbbell on your hips. Drive your hips up until your body is straight, squeeze, then lower."
   },
   {
@@ -2742,7 +2737,6 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "img": "barbell-hip-thrust",
     "howto": "Sit in the machine with the pad over your hips. Drive up through your heels and squeeze, then lower."
   },
   {
@@ -2754,7 +2748,6 @@
     ],
     "equipment": "dumbbell",
     "images": 2,
-    "img": "dumbbell-lunges",
     "howto": "Step one foot behind and across the other as you lower. Push back up to standing."
   },
   {
@@ -2763,7 +2756,7 @@
     "primary": "Glutes",
     "secondary": [],
     "equipment": "bands",
-    "images": 1,
+    "images": 2,
     "howto": "Place a band around your knees or ankles. Take small steps sideways in a half squat."
   },
   {
@@ -2828,7 +2821,6 @@
     "secondary": [],
     "equipment": "body only",
     "images": 2,
-    "img": "standing-calf-raise",
     "howto": "Stand on one foot on a step. Rise as high as you can and lower fully. Hold a rail for balance."
   },
   {
