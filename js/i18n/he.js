@@ -10,5 +10,5 @@ export default { ...common, ...train, ...plan, ...social,
   "settings.gender.neutral": "ניטרלי",
   "settings.gender.male": "זכר",
   "settings.gender.female": "נקבה",
-  "settings.lang.auto": "אוטומטי (לפי הטלפון)",
+  "settings.lang.auto": "אוטומטי",
 };

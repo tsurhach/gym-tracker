@@ -441,7 +441,9 @@ h2,
   margin-top: 10px;
 }
 .fields label {
-  display: block;
+  display: flex; /* label on top, inputs on one line even when a label wraps */
+  flex-direction: column;
+  justify-content: space-between;
   font-size: var(--fs-sm);
   color: var(--muted);
 }
@@ -1502,11 +1504,9 @@ details.help .sec-body li {
   display: inline-block;
   transform: scaleX(-1);
 }
-[dir="rtl"] .xchev {
-  transform: scaleX(-1);
-}
+/* The › glyph is already mirrored by the browser in RTL, so only the open state turns the other way. */
 [dir="rtl"] .xmain[aria-expanded="true"] .xchev {
-  transform: rotate(90deg);
+  transform: rotate(-90deg);
 }
 /* Numbers, units, timers and charts keep left-to-right order (never mirrored). */
 .ltr,

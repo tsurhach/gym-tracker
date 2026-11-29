@@ -263,7 +263,7 @@ function scheduleHtml(state) {
   const wd = [0, 1, 2, 3, 4, 5, 6];
   const on = wd.filter((d) => Object.hasOwn(days, d));
   return `<p class="muted small" style="margin-top:0">${tr("plan.sch.hint")}</p>
-    <div class="seg" role="group" aria-label="${tr("plan.sch.days.aria")}">${wd.map((d) => `<button class="chip" data-sch="day" data-d="${d}" aria-pressed="${on.includes(d)}">${weekday(d)}</button>`).join("")}</div>
+    <div class="seg" role="group" aria-label="${tr("plan.sch.days.aria")}">${wd.map((d) => `<button class="chip" data-sch="day" data-d="${d}" aria-pressed="${on.includes(d)}" aria-label="${weekday(d, "long")}">${weekday(d, "narrow")}</button>`).join("")}</div>
     ${on
       .map(
         (d) => `<label class="setting">${weekday(d)}
