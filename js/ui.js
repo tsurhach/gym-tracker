@@ -37,13 +37,23 @@ export function photoHtml(ex) {
   return `<div class="photo${urls.length === 1 ? " still" : ""}">${imgs}</div>${hint}`;
 }
 
-// The cross-fade starts only once every frame is decoded: before, the second drawing was still
-// loading (first view, nothing cached yet), so the fade showed a blank frame and stuttered.
+// The cross-fade starts only once both drawings have loaded (second one still loading on a first
+// view showed a blank frame). Not img.decode(): WebKit never settles it for SVG (bug 198527).
+// Capped at 3 s so a drawing that never loads cannot keep the fade off.
 export function armPhotos(root) {
   for (const box of root.querySelectorAll(".photo:not(.still)")) {
-    const go = () => box.classList.add("ready");
+    const loaded = (i) =>
+      i.complete
+        ? Promise.resolve()
+        : new Promise((r) => {
+            i.addEventListener("load", r, { once: true });
+            i.addEventListener("error", r, { once: true });
+          });
     const imgs = [...box.querySelectorAll("img")];
-    Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(go, go);
+    Promise.race([
+      Promise.all(imgs.map(loaded)),
+      new Promise((r) => setTimeout(r, 3000)),
+    ]).then(() => box.classList.add("ready"));
   }
 }
 
