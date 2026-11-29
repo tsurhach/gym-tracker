@@ -135,6 +135,10 @@ async function main() {
     app.textContent = t("app.noLibrary");
     return;
   }
+  try {
+    const tags = await (await fetch("./data/exercise-tags.json")).json(); // region + pattern per id, used to rank swap suggestions
+    for (const e of library) Object.assign(e, tags[e.id]);
+  } catch {}
   const byId = new Map(library.map((e) => [e.id, e]));
   if (heEnabled()) {
     try {
