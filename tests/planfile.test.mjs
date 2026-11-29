@@ -282,6 +282,24 @@ test("all five programs validate, match the library, and apply to valid state", 
     const st = emptyState();
     assert.ok(applyPlan(st, r).ok);
     assert.ok(isValidState(st));
+    // Hebrew screen shows pr.he (name, notes, day names); the exercises and their ids stay the same.
+    assert.ok(
+      pr.he?.name && pr.he.notes && pr.he.days.length === pr.days.length,
+      pr.name,
+    );
+    const he = {
+      ...pr,
+      name: pr.he.name,
+      notes: pr.he.notes,
+      days: pr.days.map((d, i) => ({ ...d, name: pr.he.days[i] })),
+    };
+    assert.deepEqual(
+      validatePlanFile(he),
+      { ok: true, errors: [] },
+      pr.he.name,
+    );
+    const ids = (p) => p.days.flatMap((d) => d.exercises.map((x) => x.id));
+    assert.deepEqual(ids(planFromFile(he, lib, [])), ids(r));
   }
   const names = programs.map((p) => p.days.map((d) => d.name).join("/"));
   assert.deepEqual(names, [

@@ -5,6 +5,7 @@
     "name": "Full Body Beginner",
     "goal": "muscle",
     "notes": "Three sessions a week with a rest day between. Alternate A and B each session: week 1 is A, B, A; week 2 is B, A, B. The app always offers the next one. Trains every major muscle group.",
+    "he": {"name":"כל הגוף למתחילים","notes":"שלושה אימונים בשבוע עם יום מנוחה ביניהם. מחליפים בין A ל־B בכל אימון: בשבוע 1 A, B, A; בשבוע 2 B, A, B. האפליקציה תמיד מציעה את הבא בתור. עובד על כל קבוצות השרירים הגדולות.","days":["A","B"]},
     "days": [
       {
         "name": "A",
@@ -96,6 +97,7 @@
     "name": "5x5 Strength",
     "goal": "strength",
     "notes": "Three sessions a week. Alternate A and B each session: week 1 is A, B, A; week 2 is B, A, B. The app always offers the next one. Heavy sets of five on a few big lifts.",
+    "he": {"name":"כוח 5x5","notes":"שלושה אימונים בשבוע. מחליפים בין A ל־B בכל אימון: בשבוע 1 A, B, A; בשבוע 2 B, A, B. האפליקציה תמיד מציעה את הבא בתור. סטים כבדים של חמש חזרות בכמה תרגילים גדולים.","days":["A","B"]},
     "days": [
       {
         "name": "A",
@@ -151,6 +153,7 @@
     "name": "Upper / Lower",
     "goal": "muscle",
     "notes": "Four sessions a week, in this order: Upper A, Lower A, Upper B, Lower B, then back to Upper A. The A days are heavier, the B days use more reps.",
+    "he": {"name":"עליון / תחתון","notes":"ארבעה אימונים בשבוע, בסדר הזה: עליון A, תחתון A, עליון B, תחתון B, ואז שוב עליון A. ימי A כבדים יותר, בימי B יש יותר חזרות.","days":["עליון A","תחתון A","עליון B","תחתון B"]},
     "days": [
       {
         "name": "Upper A",
@@ -324,6 +327,7 @@
     "name": "Push / Pull / Legs",
     "goal": "muscle",
     "notes": "Three workouts in the order Push, Pull, Legs, then around again. Do it once through a week (3 sessions) or twice (6 sessions) for more volume. The app offers the next one each time.",
+    "he": {"name":"דחיפה / משיכה / רגליים","notes":"שלושה אימונים בסדר דחיפה, משיכה, רגליים, ואז שוב מההתחלה. אפשר לעבור על הסבב פעם בשבוע (3 אימונים) או פעמיים (6 אימונים) לנפח גדול יותר. האפליקציה מציעה בכל פעם את הבא בתור.","days":["דחיפה","משיכה","רגליים"]},
     "days": [
       {
         "name": "Push",
@@ -456,6 +460,7 @@
     "name": "Body-Part Split",
     "goal": "muscle",
     "notes": "Five sessions a week, one main muscle group each: Chest, Back, Shoulders, Legs, Arms, then back to Chest. More sets on each.",
+    "he": {"name":"חלוקה לפי שרירים","notes":"חמישה אימונים בשבוע, קבוצת שריר עיקרית אחת בכל אימון: חזה, גב, כתפיים, רגליים, ידיים, ואז שוב חזה. יותר סטים לכל שריר.","days":["חזה","גב","כתפיים","רגליים","ידיים"]},
     "days": [
       {
         "name": "Chest",

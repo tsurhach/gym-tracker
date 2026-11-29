@@ -10,7 +10,7 @@ import {
   planFromFile,
 } from "../planfile.js";
 import { confirmSheet, esc, fmtKg, showBanner } from "../ui.js";
-import { ltr, t as tr, tk } from "../i18n/index.js";
+import { exTwo, lang, ltr, t as tr, tk } from "../i18n/index.js";
 
 let pending = null; // { preview, back } the plan being previewed
 const ai = { request: "", mode: "describe", pasted: "", filePasted: "" }; // survives going to the preview and back
@@ -19,6 +19,9 @@ const MAX_FILE = 1_000_000;
 const head = (t, sub = "") =>
   `<h1 class="title">${esc(t)}</h1>${sub ? `<p class="muted" style="margin:0 0 12px">${sub}</p>` : ""}`;
 const back = () => `<a class="btn" href="#/plan">${tr("import.back")}</a>`;
+// A bundled program in the page language (programs.json "he": name, notes, day names). Exercise names stay English (matched to ids).
+const inLang = (p) =>
+  lang() === "he" && p.he ? { ...p, name: p.he.name, notes: p.he.notes, days: p.days.map((d, i) => ({ ...d, name: p.he.days[i] ?? d.name })) } : p;
 const repsText = (x) =>
   x.repMin === x.repMax ? `${x.repMin}` : `${x.repMin}–${x.repMax}`;
 
@@ -73,8 +76,9 @@ function programsView(root, ctx) {
   root.innerHTML = `${head(tr("import.programs.title"), tr("import.programs.sub"))}<div id="list"><p class="muted">${tr("import.loading")}</p></div>${back()}`;
   fetch("./data/programs.json")
     .then((r) => r.json())
-    .then((list) => {
+    .then((all) => {
       if (!root.isConnected) return;
+      const list = all.map(inLang);
       root.querySelector("#list").innerHTML = list
         .map(
           (
@@ -246,7 +250,7 @@ function previewView(root, ctx) {
             .map(
               (
                 x,
-              ) => `<li class="item"><div class="row"><div class="grow"><div class="ex-name" dir="auto">${esc(x.name)}</div>
+              ) => `<li class="item"><div class="row"><div class="grow"><div class="ex-name" dir="auto">${x.id ? exTwo(x.id, x.name) : esc(x.name)}</div>
           ${x.kind === "new" ? `<span class="tag">${tr("import.tag.new")}</span>` : x.kind === "existing" ? `<span class="tag">${tr("import.tag.existing")}</span>` : ""}</div>
           <div class="muted">${ltr(`${x.sets} × ${repsText(x)}${x.step !== 2.5 ? ` · +${fmtKg(x.step)} kg` : ""}`)}</div></div></li>`,
             )
