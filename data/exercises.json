@@ -1856,7 +1856,7 @@
       "Hamstrings"
     ],
     "equipment": "barbell",
-    "images": 1,
+    "images": 2,
     "howto": "Take a wide stance with toes turned out and grip the bar inside your knees. Push your knees out, keep your chest up and stand tall. Lower the bar back along your legs."
   },
   {
@@ -1956,7 +1956,7 @@
       "Hamstrings"
     ],
     "equipment": "machine",
-    "images": 1,
+    "images": 2,
     "howto": "Lie face down with your hips at the edge and legs hanging. Squeeze your glutes and swing your legs up until in line with your body, then lower slowly. Do not swing with momentum."
   },
   {
@@ -2434,7 +2434,7 @@
       "Back"
     ],
     "equipment": "body only",
-    "images": 1,
+    "images": 2,
     "howto": "On hands and knees, reach one arm forward and the opposite leg back. Hold briefly, return and switch. Keep your back flat."
   },
   {
@@ -2463,7 +2463,7 @@
       "Back"
     ],
     "equipment": "body only",
-    "images": 1,
+    "images": 2,
     "howto": "Hang from a bar and lift your straight legs until your toes touch the bar. Lower with control. Advanced, build up with knee raises."
   },
   {
@@ -2654,7 +2654,7 @@
     "primary": "Hamstrings",
     "secondary": [],
     "equipment": "body only",
-    "images": 1,
+    "images": 2,
     "howto": "Kneel with your feet anchored. Lower your body forward as slowly as you can, catching with your hands, then push back up."
   },
   {
@@ -2752,7 +2752,7 @@
     "primary": "Glutes",
     "secondary": [],
     "equipment": "cable",
-    "images": 1,
+    "images": 2,
     "howto": "Attach a cuff to a low pulley and lift your leg out to the side. Return slowly."
   },
   {
@@ -2824,7 +2824,7 @@
     "primary": "Calves",
     "secondary": [],
     "equipment": "body only",
-    "images": 1,
+    "images": 2,
     "howto": "Lean against a wall with heels forward. Pull your toes up toward your shins, then lower."
   },
   {
