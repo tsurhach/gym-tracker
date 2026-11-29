@@ -356,6 +356,8 @@ export function render(root, ctx) {
     if (!btn) return;
     let goTo = null; // superset: the member to open after this tick
     syncAll();
+    const f = document.activeElement; // iOS taps don't blur: close the keyboard before the redraw
+    if (f?.matches?.("input")) f.blur();
     const act = btn.dataset.act;
     if (!act) {
       ctx.save({ render: false }); // plain links navigate on their own

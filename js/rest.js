@@ -350,6 +350,11 @@ export function sync(name, shellCtx) {
   route = name;
   if (!bar) {
     build();
+    // iOS 26+: after the keyboard closes, fixed elements can stay shifted up (stale visualViewport.offsetTop).
+    window.visualViewport?.addEventListener("resize", () => {
+      if (document.activeElement?.matches?.("input, textarea")) return; // keyboard still up: leave it
+      requestAnimationFrame(() => window.scrollTo(window.scrollX, window.scrollY)); // nudge: re-syncs the viewports
+    });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") resume();
       else away();

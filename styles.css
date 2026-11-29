@@ -1005,7 +1005,7 @@ a.btn-primary {
   border-color: var(--accent);
 }
 .set {
-  scroll-margin-bottom: 96px; /* keeps the next set above the rest bar */
+  scroll-margin-bottom: calc(112px + var(--safe-bottom)); /* keeps the next set above the rest bar */
 }
 [data-plates] {
   min-height: 1.3em;
