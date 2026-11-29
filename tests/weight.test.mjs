@@ -7,7 +7,7 @@ import {
   validKg,
   weightStats,
 } from "../js/weight.js";
-import { summary } from "../js/screens/weight.js";
+import { sparkline, summary } from "../js/screens/weight.js";
 import { emptyState, importJson, isValidState } from "../js/store.js";
 
 const e = (date, kg) => ({ id: date, date, kg });
@@ -111,4 +111,9 @@ test("state validation: missing field ok, malformed rejected, old backups import
   ])
     assert.ok(!isValidState({ ...s, bodyWeights: bad }));
   assert.deepEqual(importJson(JSON.stringify(s)).bodyWeights, undefined);
+});
+
+test("sparkline renders with 3 recent weights", () => {
+  const list = [e("2026-11-01", 74), e("2026-11-10", 73), e("2026-11-20", 72.5)];
+  assert.match(sparkline(list, "2026-11-29"), /<svg/);
 });
