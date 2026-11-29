@@ -20,7 +20,8 @@ const head = (t, sub = "") =>
   `<h1 class="title">${esc(t)}</h1>${sub ? `<p class="muted" style="margin:0 0 12px">${sub}</p>` : ""}`;
 const back = () => `<a class="btn" href="#/plan">${tr("import.back")}</a>`;
 const repsText = (x) =>
-  x.repMin === x.repMax ? `${x.repMin}` : `${x.repMin}–${x.repMax}`;
+  (x.repMin === x.repMax ? `${x.repMin}` : `${x.repMin}–${x.repMax}`) +
+  (x.timed ? ` ${tr("plan.unit.sec")}` : "");
 
 // Text -> preview, or plain errors shown in `box`. Changes nothing in the saved data.
 function submit(text, ctx, box, backTo) {

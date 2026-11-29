@@ -83,11 +83,9 @@ test("normalize: reps forms", () => {
 
 test("normalize: unreadable reps stay for the validator", () => {
   for (const v of [
-    "AMRAP",
-    "to failure",
-    "30 sec",
-    "1 min",
     "",
+    "many",
+    "1 2 3",
     null,
     8.5,
     true,
@@ -257,28 +255,23 @@ test("the owner's real failures now read", () => {
   invented.workouts[0].exercises.push({
     exercise: "Pull-Up",
     sets: 3,
-    reps: "AMRAP",
+    reps: "many",
   });
   const bad = parsePlanText(JSON.stringify(invented));
   assert.equal(bad.ok, true);
   const v = validatePlanFile(bad.obj);
   assert.equal(v.ok, false);
   assert.equal(v.errors.length, 1);
-  assert.match(v.errors[0], /Full Body, "Pull-Up": reps "AMRAP" can't be used/);
+  assert.match(v.errors[0], /Full Body, "Pull-Up": reps "many" can't be used/);
 });
 
 test("errors name the exercise and the value", () => {
   const msg = (e) => validatePlanFile(planWith(ex(e))).errors[0];
   assert.match(
-    msg({ reps: "AMRAP" }),
-    /^Full Body, "Barbell Squat": reps "AMRAP" can't be used\. Use two numbers like \[8, 12\]/,
+    msg({ reps: "many" }),
+    /^Full Body, "Barbell Squat": reps "many" can't be used\. Write 10 or 8-12/,
   );
-  assert.match(
-    msg({ reps: "30 sec" }),
-    /Timed exercises \(seconds or minutes\) are not supported/,
-  );
-  assert.match(msg({ reps: "1 min" }), /Timed exercises/);
-  assert.doesNotMatch(msg({ reps: "AMRAP" }), /Timed/);
+  assert.match(msg({ reps: "many" }), /Write 10 or 8-12.*for time write 45s/);
   assert.match(msg({ reps: [8] }), /reps \[8\] can't be used/);
   assert.match(msg({ reps: undefined }), /reps is missing/);
   assert.match(
@@ -338,4 +331,129 @@ test("prompt: convert mode is robust for long files; field-name reminder", () =>
     );
     assert.ok(t.length < 9000, String(t.length));
   }
+});
+
+// ---- reps written the way people and AI chat apps write them ----
+const repsPlan = (...reps) => ({
+  ...good(),
+  days: [{ name: "A", exercises: reps.map((reps, i) => ({ name: "Mystery Move " + i, sets: 3, reps, muscle: "Abs" })) }],
+});
+const readReps = (r) => {
+  const p = parsePlanText(JSON.stringify(repsPlan(r)));
+  const x = p.obj.days[0].exercises[0];
+  return [x.reps, x.timed === true];
+};
+
+test("reps: numbers, ranges, per side, in English and Hebrew", () => {
+  for (const [v, want] of [
+    ["10", [10, 10]],
+    [10, [10, 10]],
+    ["8-12", [8, 12]],
+    ["8–12", [8, 12]],
+    ["8 to 12", [8, 12]],
+    ["8 עד 12", [8, 12]],
+    ["[8, 12]", [8, 12]],
+    ["8-12 reps", [8, 12]],
+    ["x10", [10, 10]],
+    ["10x", [10, 10]],
+    ["10 per side", [10, 10]],
+    ["10 each", [10, 10]],
+    ["10/side", [10, 10]],
+    ["10 each leg", [10, 10]],
+    ["10 each arm", [10, 10]],
+    ["10 לצד", [10, 10]],
+    ["10 לכל צד", [10, 10]],
+    ["10 לכל רגל", [10, 10]],
+    ["10 לכל יד", [10, 10]],
+  ])
+    assert.deepEqual(readReps(v), [want, false], JSON.stringify(v));
+});
+
+test("reps: times become seconds and mark the exercise timed", () => {
+  for (const [v, want] of [
+    ["0:45", [45, 45]],
+    ["1:30", [90, 90]],
+    ["45s", [45, 45]],
+    ["45 sec", [45, 45]],
+    ["45 seconds", [45, 45]],
+    ["45 שניות", [45, 45]],
+    ["45 שנ'", [45, 45]],
+    ["30-45s", [30, 45]],
+    ["1 min", [60, 60]],
+    ["1-2 minutes", [60, 120]],
+  ])
+    assert.deepEqual(readReps(v), [want, true], JSON.stringify(v));
+});
+
+test("reps: AMRAP and to-failure get a default range, with a note", () => {
+  for (const v of ["AMRAP", "max", "to failure", "עד כשל"]) {
+    assert.deepEqual(readReps(v), [[8, 12], false], v);
+    assert.match(parsePlanText(JSON.stringify(repsPlan(v))).fixes[0], /no number/);
+  }
+});
+
+test("reps: the two lines a real user hit now import", () => {
+  const plan = {
+    ...good(),
+    days: [
+      {
+        name: "אימון B: Pull (יום ב')",
+        exercises: [{ name: "SS: Landmine Rotation", sets: 3, reps: "10 לצד", muscle: "Abs" }],
+      },
+      {
+        name: "אימון D: רגליים (יום ה')",
+        exercises: [{ name: "SS: Copenhagen Plank ⚖️", sets: 3, reps: "0:45", muscle: "Abs" }],
+      },
+    ],
+  };
+  const read = parsePlanText(JSON.stringify(plan));
+  assert.equal(read.ok, true);
+  const p = planFromFile(read.obj, lib, []);
+  assert.equal(p.ok, true, JSON.stringify(p.errors));
+  const [rot, cop] = [p.days[0].exercises[0], p.days[1].exercises[0]];
+  assert.deepEqual([rot.repMin, rot.repMax, !!rot.timed], [10, 10, false]);
+  assert.deepEqual([cop.repMin, cop.repMax, cop.timed], [45, 45, true]);
+  assert.deepEqual(p.newExercises.map((n) => !!n.timed), [false, true]);
+});
+
+test("reps: a reps-only library exercise refuses a time; a timed one accepts it", () => {
+  const withLib = (name, reps) =>
+    planFromFile(parsePlanText(JSON.stringify({ ...good(), days: [{ name: "A", exercises: [{ name, sets: 3, reps }] }] })).obj, lib, []);
+  assert.equal(withLib("Barbell Squat", "45s").ok, false);
+  assert.match(withLib("Barbell Squat", "45s").errors[0], /counted in reps/);
+  assert.equal(withLib("Plank", "45s").ok, true);
+  assert.equal(withLib("Barbell Squat", "10 per side").ok, true);
+});
+
+test("reps: truly unusable text fails with a plain, helpful message", () => {
+  const p = parsePlanText(JSON.stringify(repsPlan("some")));
+  const v = validatePlanFile(p.obj);
+  assert.equal(v.ok, false);
+  assert.match(v.errors[0], /Write 10 or 8-12.*for time write 45s/);
+});
+
+test("prompt: tells the AI to write plain reps and seconds like 45s", () => {
+  const t = buildAiPrompt({ library: lib });
+  assert.match(t, /"45s" or "30-45s"/);
+  assert.match(t, /no "per side"/);
+});
+
+test("reps: sets x reps text; the item's own sets field wins", () => {
+  for (const [v, sets, want] of [
+    ["3x10", 3, [10, 10]],
+    ["3 x 10", 3, [10, 10]],
+    ["4x8-12", 4, [8, 12]],
+    ["3×12", 3, [12, 12]],
+    ["3 sets of 10", 3, [10, 10]],
+    ["3 סטים של 10", 3, [10, 10]],
+    ["3x45s", 3, [45, 45]],
+  ]) {
+    const x = first(norm1(ex({ sets: undefined, reps: v })));
+    assert.deepEqual([x.sets, x.reps], [sets, want], v);
+  }
+  const agree = first(norm1(ex({ sets: 3, reps: "3x10" })));
+  assert.deepEqual([agree.sets, agree.reps], [3, [10, 10]]);
+  const differ = first(norm1(ex({ sets: 4, reps: "3x10" })));
+  assert.deepEqual([differ.sets, differ.reps], [4, [10, 10]]);
+  assert.deepEqual(repsFor("1 2 3"), "1 2 3");
 });
