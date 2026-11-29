@@ -48,7 +48,7 @@ test("resolveLang: auto follows the phone, explicit wins, Hebrew needs the flag"
   assert.equal(resolveLang("he", "en-US", true), "he");
   assert.equal(resolveLang("klingon", "he-IL", true), "he"); // unknown = auto
   assert.equal(resolveLang("he", "he-IL", false), "en"); // flag off: live users never see Hebrew
-  assert.equal(HE_READY, false);
+  assert.equal(HE_READY, true);
   assert.equal(dirOf("he"), "rtl");
   assert.equal(dirOf("en"), "ltr");
 });
@@ -93,7 +93,8 @@ test("head script sets html lang and dir (Hebrew only with the flag)", () => {
   assert.deepEqual([boot({ lang: "he" }).lang, boot({ lang: "he" }).dir], ["he", "rtl"]);
   assert.deepEqual([boot({ lang: "en" }, { navLang: "he-IL" }).lang, boot({ lang: "en" }).dir], ["en", "ltr"]);
   assert.equal(boot({}, { navLang: "he-IL" }).dir, "rtl"); // auto
-  assert.equal(boot({ lang: "he" }, { search: "" }).dir, "ltr"); // flag off
+  assert.equal(boot({}, { search: "", navLang: "en-US" }).dir, "ltr"); // English phone, auto: English
+  assert.equal(boot({}, { search: "", navLang: "he-IL" }).dir, "rtl"); // Hebrew phone, auto: Hebrew
   assert.equal(boot(null).lang, "en");
 });
 

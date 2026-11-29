@@ -3,8 +3,8 @@ import he from "./he.js";
 
 const DICTS = { en, he };
 
-// Hebrew stays hidden from live users until chunk 4 flips this. `?he=1` in the address turns it on for testing.
-export const HE_READY = false;
+// Hebrew is live. `?he=1` stays as a harmless extra.
+export const HE_READY = true;
 export const heEnabled = (search = globalThis.location?.search ?? "") => HE_READY || /[?&]he=1(&|$)/.test(search);
 
 export const LANGS = ["auto", "en", "he"];
