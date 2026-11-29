@@ -1910,8 +1910,7 @@
       "Shoulders"
     ],
     "equipment": "cable",
-    "images": 2,
-    "img": "seated-cable-row",
+    "images": 1,
     "howto": "Hold one handle and pull your elbow back past your ribs while keeping your torso still. Squeeze your lat, then reach forward again. Do not rotate your shoulders."
   },
   {
@@ -2445,7 +2444,6 @@
     ],
     "equipment": "body only",
     "images": 1,
-    "img": "plank",
     "howto": "Start in a high plank. Drive one knee to your chest then switch quickly, like running in place. Keep hips low."
   },
   {
@@ -2638,7 +2636,6 @@
     ],
     "equipment": "body only",
     "images": 1,
-    "img": "split-squat-with-dumbbells",
     "howto": "Stand on one leg with the other straight out front. Lower down as far as you can, then stand. Hold a support if needed."
   },
   {
@@ -2676,8 +2673,7 @@
       "Back"
     ],
     "equipment": "kettlebells",
-    "images": 2,
-    "img": "pull-through",
+    "images": 1,
     "howto": "Hinge back with the kettlebell between your legs. Snap your hips forward to swing it to chest height. Let it fall and hinge again."
   },
   {
@@ -2779,8 +2775,7 @@
     "primary": "Glutes",
     "secondary": [],
     "equipment": "bands",
-    "images": 2,
-    "img": "dumbbell-squat",
+    "images": 1,
     "howto": "Place a band around your knees or ankles. Take small steps sideways in a half squat."
   },
   {
@@ -2896,8 +2891,7 @@
       "Quads"
     ],
     "equipment": "other",
-    "images": 2,
-    "img": "standing-calf-raise",
+    "images": 1,
     "timed": true,
     "hint": "Keep a steady rhythm.",
     "howto": "Jump with small hops using your wrists to turn the rope. Land softly on your toes."

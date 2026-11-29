@@ -262,7 +262,7 @@ export default {
     "הגיבוי הפשוט לא כולל את התמונות, הסרטונים והצליל שהוספת.",
   "plan.import": "ייבוא גיבוי",
   "plan.credits":
-    '<b>קרדיטים.</b> איורי התרגילים: <a href="https://everkinetic.com" target="_blank" rel="noopener">Everkinetic</a> (everkinetic.com) מאת Greg Priday, <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">github.com/everkinetic/data</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. חלק מהאיורים שונו או צוירו מחדש באותו סגנון, וגם הם תחת CC BY-SA 4.0.',
+    '<b>קרדיטים.</b> איורי התרגילים: <a href="https://everkinetic.com" target="_blank" rel="noopener">Everkinetic</a> (everkinetic.com) מאת Greg Priday, <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">github.com/everkinetic/data</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. חלק מהאיורים שונו או צוירו מחדש באותו סגנון, וגם הם תחת CC BY-SA 4.0. איורים נוספים: <a href="https://github.com/AlexMollard/Open-Exercise-Art" target="_blank" rel="noopener">Open Exercise Art</a> מאת Alex Mollard, CC BY-SA 4.0, בצבעים ובגודל מותאמים.',
   "plan.version": "גרסה {v}",
   "plan.version.none": "גרסה: לא מותקנת",
   "plan.goal.apply":
