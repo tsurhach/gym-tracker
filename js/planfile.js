@@ -800,7 +800,13 @@ function parseReps(v) {
     hi = null,
     timed = false;
   if (typeof v === "string") {
-    const s = v.trim().toLowerCase();
+    let s = v.trim().toLowerCase();
+    // "3x10", "3 x 10", "4x8-12", "3×12", "3 sets of 10", "3 סטים של 10": the first number is sets.
+    const m = /^(\d{1,2})\s*(?:x|×|sets?\s*(?:of)?|סטים(?:\s*של)?)\s*(?=\d)(.+)$/.exec(s);
+    if (m) {
+      const inner = parseReps(m[2]);
+      return inner && { ...inner, sets: +m[1] };
+    }
     if (s.length > 60 || /\d\s*x\s*\d/.test(s)) return null;
     const toks = s.match(/\d{1,3}:\d{2}|\d+(?:\.\d+)?/g) ?? [];
     if (!toks.length)
@@ -1026,6 +1032,7 @@ function exercise(x, at, fix) {
     const v = o.reps;
     const p = parseReps(v);
     const r = p?.r;
+    if (p?.sets && o.sets === undefined) o.sets = p.sets;
     if (
       r &&
       !(Array.isArray(v) && v.length === 2 && v[0] === r[0] && v[1] === r[1])

@@ -85,7 +85,6 @@ test("normalize: unreadable reps stay for the validator", () => {
   for (const v of [
     "",
     "many",
-    "3x10",
     "1 2 3",
     null,
     8.5,
@@ -437,4 +436,24 @@ test("prompt: tells the AI to write plain reps and seconds like 45s", () => {
   const t = buildAiPrompt({ library: lib });
   assert.match(t, /"45s" or "30-45s"/);
   assert.match(t, /no "per side"/);
+});
+
+test("reps: sets x reps text; the item's own sets field wins", () => {
+  for (const [v, sets, want] of [
+    ["3x10", 3, [10, 10]],
+    ["3 x 10", 3, [10, 10]],
+    ["4x8-12", 4, [8, 12]],
+    ["3×12", 3, [12, 12]],
+    ["3 sets of 10", 3, [10, 10]],
+    ["3 סטים של 10", 3, [10, 10]],
+    ["3x45s", 3, [45, 45]],
+  ]) {
+    const x = first(norm1(ex({ sets: undefined, reps: v })));
+    assert.deepEqual([x.sets, x.reps], [sets, want], v);
+  }
+  const agree = first(norm1(ex({ sets: 3, reps: "3x10" })));
+  assert.deepEqual([agree.sets, agree.reps], [3, [10, 10]]);
+  const differ = first(norm1(ex({ sets: 4, reps: "3x10" })));
+  assert.deepEqual([differ.sets, differ.reps], [4, [10, 10]]);
+  assert.deepEqual(repsFor("1 2 3"), "1 2 3");
 });
