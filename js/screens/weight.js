@@ -25,9 +25,9 @@ export function summary(list, today) {
 }
 
 // Last 90 days as a line; needs 3 points.
-function sparkline(list, today) {
-  const t = dayNum(today);
-  const pts = list.filter((e) => e.date <= today && t - dayNum(e.date) <= 90);
+export function sparkline(list, today) {
+  const day0 = dayNum(today);
+  const pts = list.filter((e) => e.date <= today && day0 - dayNum(e.date) <= 90);
   if (pts.length < 3) return "";
   const W = 300;
   const H = 60;

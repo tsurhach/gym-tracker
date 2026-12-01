@@ -72,23 +72,57 @@ export function exerciseHistory(sessions, exerciseId) {
 }
 
 // Swap candidates: same main muscle, not the current one, not in excludeIds.
-// Ranked: swapped to before (counts, most first; state.swapCounts "idA|idB" sorted, created on first swap), done before, then different equipment (custom counts as different), then shared secondary muscles; ties keep list order.
+// Ranked: swapped to before (counts, most first; state.swapCounts "idA|idB" sorted, created on first swap), then fit from data/exercise-tags.json
+// (same pattern + same region, same pattern, same region, rest; untagged = rest), done before, different equipment (custom counts as different), shared secondary muscles; ties keep list order.
 export const pairKey = (a, b) => [a, b].sort().join("|");
 
 export function alternatives(current, all, sessions, excludeIds = new Set(), limit = 5, counts = {}) {
   const sec = new Set(current.secondary ?? []);
   const used = (e) => counts[pairKey(current.id, e.id)] ?? 0;
+  const fit = (e) => {
+    const p = !!current.pattern && e.pattern === current.pattern;
+    const r = !!current.region && e.region === current.region;
+    return p && r ? 0 : p ? 1 : r ? 2 : 3;
+  };
   const rank = (e) => [
     exerciseHistory(sessions, e.id).some((h) => h.sets.length) ? 0 : 1,
     e.equipment && e.equipment === current.equipment ? 1 : 0,
     -(e.secondary ?? []).filter((m) => sec.has(m)).length,
   ];
-  return all
+  const pool = all
     .filter((e) => e.primary === current.primary && e.id !== current.id && !excludeIds.has(e.id))
-    .map((e, i) => ({ e, i, r: rank(e) }))
-    .sort((a, b) => used(b.e) - used(a.e) || a.r[0] - b.r[0] || a.r[1] - b.r[1] || a.r[2] - b.r[2] || a.i - b.i)
+    .map((e, i) => ({ e, i, r: rank(e), f: fit(e), u: used(e) }));
+  // Close matches only (owner: "not the same back muscles"). Same pattern + region if 3+ exist, else same pattern; same region only if fewer than 2
+  // pattern matches; anything else only if nothing closer exists. Pairs the owner swapped before always stay.
+  // Untagged current (custom exercise): no filter.
+  const tagged = !!(current.pattern || current.region);
+  const n = (f) => pool.filter((x) => x.f <= f).length;
+  const maxFit = !tagged ? 3 : n(0) >= 3 ? 0 : n(1) >= 2 ? 1 : n(2) >= 1 ? 2 : 3;
+  return pool
+    .filter((x) => x.f <= maxFit || x.u > 0)
+    .sort((a, b) => b.u - a.u || a.f - b.f || a.r[0] - b.r[0] || a.r[1] - b.r[1] || a.r[2] - b.r[2] || a.i - b.i)
     .slice(0, limit)
     .map((x) => x.e);
+}
+
+// What the screens and swap sheet see of a library or custom entry. Keeps region + pattern: the swap ranking
+// needs them, and dropping them here once made every swap list wrong. The caller adds hint/howto.
+export function libraryView(e, byId) {
+  return (
+    e && {
+      id: e.id,
+      name: e.name,
+      primary: e.primary,
+      secondary: e.secondary ?? [],
+      images: e.images ?? 0,
+      img: byId.get(e.id)?.img,
+      ext: e.ext,
+      equipment: e.equipment,
+      timed: e.timed === true,
+      region: e.region,
+      pattern: e.pattern,
+    }
+  );
 }
 
 const topWeight = (sets) => Math.max(...sets.map((x) => x.weight));

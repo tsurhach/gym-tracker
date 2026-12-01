@@ -1,4 +1,6 @@
-// Rest timer: one bar fixed to the bottom of the page, outside the per-render screen root.
+// Rest timer: one bar that sits in the page flow, inside the screen's [data-rest-slot] (under the sets on the
+// exercise screen, at the top of the workout screen). Never position: fixed. paint() moves it into the slot after
+// every render, because a render replaces the screen root.
 import * as push from "./push.js";
 import { ltr, ltrText, t } from "./i18n/index.js";
 import { deleteBlob, getBlob, putBlob, SOUND_KEY } from "./media.js";
@@ -91,6 +93,14 @@ function cancelPush() {
   push.cancel();
 }
 
+// A "Rest over" banner already shown has done its job: take it out of Notification Center.
+function closeShown() {
+  navigator.serviceWorker?.ready
+    .then((reg) => reg.getNotifications({ tag: "rest" }))
+    .then((list) => list.forEach((n) => n.close()))
+    .catch(() => {});
+}
+
 function build() {
   bar = document.createElement("div");
   bar.id = "rest";
@@ -112,13 +122,14 @@ function build() {
     if (!b || !rest()) return;
     const d = Number(b.dataset.d);
     if (d) {
+      unlock(); // a tap: allowed to wake audio
       ctx.state.active.rest = adjust(rest(), d, Date.now());
       schedulePush(rest());
+      arm(rest().endsAt);
     } else clear();
     save();
     tick();
   });
-  document.body.append(bar);
 }
 
 async function wake(on) {
@@ -136,7 +147,14 @@ async function wake(on) {
 
 // Chime context. Creating it is allowed anywhere; resuming needs a tap (see unlock).
 function context() {
-  return (audio ??= new (window.AudioContext || window.webkitAudioContext)());
+  if (!audio) {
+    try {
+      // iOS 17+: let the sound mix with the user's music instead of pausing it.
+      if (navigator.audioSession) navigator.audioSession.type = "ambient";
+    } catch {}
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  return audio;
 }
 
 // The user's own sound, decoded; null -> play the chime.
@@ -149,16 +167,15 @@ export async function loadCustom() {
     const blob = await getBlob(SOUND_KEY);
     if (!blob) return;
     const buf = await context().decodeAudioData(await blob.arrayBuffer());
-    if (id === loadId) custom = buf;
+    if (id === loadId) {
+      custom = buf;
+      if (armed) arm(armed.endsAt); // the sound arrived after the rest was armed: swap it in
+    }
   } catch {} // undecodable or no IndexedDB: the chime plays
 }
 
 // Call inside a tap: iOS only lets audio start from one.
 function unlock() {
-  try {
-    // iOS 17+: let the sound mix with the user's music instead of pausing it.
-    if (navigator.audioSession) navigator.audioSession.type = "ambient";
-  } catch {}
   try {
     const a = context();
     a.resume?.();
@@ -189,6 +206,7 @@ export async function setCustomSound(blob) {
     else await deleteBlob(SOUND_KEY);
     loadId++; // a load still in flight must not overwrite this
     custom = buf;
+    if (armed) arm(armed.endsAt);
     return true;
   } catch {
     return false;
@@ -202,49 +220,108 @@ export async function testSound() {
   play();
 }
 
-function chime() {
+// The notes, scheduled on audio clock `a` at time `when`. Returns the nodes so they can be stopped.
+export function chimeAt(a, when) {
   // Owner-tuned: a square wave was irritating, a quiet beep was lost under music.
   // A rising three-note chime of pure tones with a soft start and a fading tail.
-  [784, 988, 1175].forEach((hz, i) => {
-    const t = audio.currentTime + i * 0.4;
-    const o = audio.createOscillator();
-    const g = audio.createGain();
+  return [784, 988, 1175].map((hz, i) => {
+    const t = when + i * 0.4;
+    const o = a.createOscillator();
+    const g = a.createGain();
     o.frequency.value = hz; // sine by default
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.93, t + 0.02);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
-    o.connect(g).connect(audio.destination);
+    o.connect(g).connect(a.destination);
     o.start(t);
     o.stop(t + 0.52);
+    return o;
   });
+}
+
+// The user's recording at `when`, at most 6 s, with a short fade when cut.
+export function customAt(a, buf, when) {
+  const d = playSeconds(buf.duration);
+  const src = a.createBufferSource();
+  const g = a.createGain();
+  src.buffer = buf;
+  const vol = 1.15; // owner-tuned: recordings come out quiet
+  g.gain.setValueAtTime(vol, when);
+  if (buf.duration > d) {
+    g.gain.setValueAtTime(vol, when + d - 0.2);
+    g.gain.linearRampToValueAtTime(0, when + d);
+  }
+  src.connect(g).connect(a.destination);
+  src.start(when);
+  src.stop(when + d);
+  return [src];
+}
+
+function soundAt(a, when) {
+  if (custom) {
+    try {
+      return customAt(a, custom, when);
+    } catch {} // fall through to the chime
+  }
+  return chimeAt(a, when);
 }
 
 function play() {
   try {
     context(); // reloaded mid-rest: there is no context yet
-    if (!audio) return;
-    if (custom) {
-      try {
-        const d = playSeconds(custom.duration);
-        const t = audio.currentTime;
-        const src = audio.createBufferSource();
-        const g = audio.createGain();
-        src.buffer = custom;
-        const vol = 1.15; // owner-tuned: recordings come out quiet
-        g.gain.setValueAtTime(vol, t);
-        if (custom.duration > d) {
-          g.gain.setValueAtTime(vol, t + d - 0.2); // cut at 6 s with a short fade
-          g.gain.linearRampToValueAtTime(0, t + d);
-        }
-        src.connect(g).connect(audio.destination);
-        src.start(t);
-        src.stop(t + d);
-        return;
-      } catch {} // fall through to the chime
-    }
-    chime();
+    if (audio) soundAt(audio, audio.currentTime);
   } catch {}
 }
+
+// Put the end-of-rest sound on the audio clock, `endsAt - now` from the audio clock's now, plus an
+// inaudible loop so iOS never idles the output before it. Null when there is nothing left to wait for.
+// WebKit schedules from the audio thread, so no JS timer or resume() is needed at the end.
+export function scheduleChime(a, endsAt, now, buf) {
+  const lead = (endsAt - now) / 1000;
+  if (lead < 0.05) return null;
+  const when = a.currentTime + lead;
+  const b = a.createBuffer(1, a.sampleRate, a.sampleRate);
+  b.getChannelData(0).fill(1e-5); // not pure zeros, so WebKit sees the page as playing
+  const keep = a.createBufferSource();
+  keep.buffer = b;
+  keep.loop = true;
+  keep.connect(a.destination);
+  keep.start();
+  keep.stop(when + 7);
+  const nodes = buf ? customAt(a, buf, when) : chimeAt(a, when);
+  return { nodes, keep, t0a: a.currentTime };
+}
+
+export function stopNodes(list) {
+  for (const n of list)
+    try {
+      n.stop();
+      n.disconnect();
+    } catch {}
+}
+
+// Armed chime for the current rest: { endsAt, nodes, keep, t0a, t0w }
+let armed = null;
+let noArmUntil = 0; // after a frozen-clock disarm, wait a bit before trying again
+// Call inside a tap (start, +-15) or while visible with a running context.
+function arm(endsAt) {
+  disarm();
+  const a = audio;
+  if (!a || a.state === "closed") return;
+  try {
+    const s = scheduleChime(a, endsAt, Date.now(), custom);
+    if (s) armed = { endsAt, nodes: s.nodes, keep: s.keep, t0a: s.t0a, t0w: performance.now() };
+  } catch {}
+}
+function disarm() {
+  if (armed) stopNodes([...armed.nodes, armed.keep]);
+  armed = null;
+}
+// The audio clock must run at wall speed. Frozen or lagging: the chime would play late.
+const clockOff = () =>
+  audio.state !== "running"
+    ? performance.now() - armed.t0w > 1500
+    : Math.abs(audio.currentTime - armed.t0a - (performance.now() - armed.t0w) / 1000) > 0.25;
 
 // Once, while visible. A suspended context is resumed first (its clock is frozen, so a sound
 // scheduled on it would play late); if that takes too long the end is only shown.
@@ -270,6 +347,7 @@ function stop() {
   clearInterval(timer);
   timer = 0;
   cancelPush();
+  disarm();
   wake(false);
   paint();
 }
@@ -280,13 +358,21 @@ function tick() {
   if (document.hidden) return; // away: keep the rest so the return can show it
   const now = Date.now();
   if (pushed && r.endsAt - now <= PUSH_CUT_MS) cancelPush(); // page is visible: no alert
+  if (now < r.endsAt) {
+    if (armed && (armed.endsAt !== r.endsAt || clockOff())) {
+      disarm();
+      noArmUntil = performance.now() + 2000;
+    }
+    if (!armed && audio?.state === "running" && performance.now() >= noArmUntil) arm(r.endsAt);
+  }
   if (now >= (graceFor === r.endsAt ? graceUntil : r.endsAt + OVER_MS)) {
     clear();
     return save();
   }
   if (now >= r.endsAt && beepedFor !== r.endsAt) {
     beepedFor = r.endsAt;
-    if (!isLate(r.endsAt, now)) beep(r.endsAt);
+    // armed: the sound is already on its way. Otherwise (reload mid-rest, no tap since) beep now.
+    if (armed?.endsAt !== r.endsAt && !isLate(r.endsAt, now)) beep(r.endsAt);
   }
   paint();
 }
@@ -294,9 +380,10 @@ function tick() {
 function paint() {
   if (!bar) return;
   const r = rest();
-  const show = !!r && SHOWN_ON.has(route);
+  const slot = r && SHOWN_ON.has(route) ? document.querySelector("[data-rest-slot]") : null;
+  if (slot && bar.parentNode !== slot) slot.append(bar);
+  const show = !!slot;
   bar.hidden = !show;
-  document.body.classList.toggle("resting", show);
   if (!show) return;
   const now = Date.now();
   const left = remaining(r.endsAt, now);
@@ -316,6 +403,7 @@ function run() {
 // Leaving the app: the 3 s cut-off may already have dropped the push, so send it again (the server
 // clamps a past time to now). Only while the rest runs or ended less than PUSH_CUT_MS ago.
 function away() {
+  disarm(); // the audio clock freezes while hidden: an armed chime would play late on return
   const r = rest();
   if (!r || !notify() || pushed || Date.now() - r.endsAt > PUSH_CUT_MS) return;
   pushed = true;
@@ -325,11 +413,8 @@ function away() {
 // Back in the foreground (visibilitychange, pageshow, focus): re-read the clock and repaint now.
 // A rest that ended while away shows "Rest over" for OVER_MS from now, without a late beep.
 function resume() {
-  // A "Rest over" banner already shown has done its job: take it out of Notification Center.
-  navigator.serviceWorker?.ready
-    .then((reg) => reg.getNotifications({ tag: "rest" }))
-    .then((list) => list.forEach((n) => n.close()))
-    .catch(() => {});
+  closeShown();
+  push.retryCancel(); // a cancel the server never confirmed is sent again
   const r = rest();
   if (!r) return;
   const now = Date.now();
@@ -354,6 +439,8 @@ export function sync(name, shellCtx) {
       if (document.visibilityState === "visible") resume();
       else away();
     });
+    window.addEventListener("online", push.retryCancel);
+    push.retryCancel(); // launched with a cancel still unconfirmed from last time
     window.addEventListener("pagehide", away);
     document.addEventListener("freeze", away);
     // iOS standalone does not always fire visibilitychange.
@@ -382,8 +469,19 @@ export function startRest(shellCtx, item) {
   unlock();
   ctx.state.active.rest = { endsAt: Date.now() + len * 1000, total: len };
   schedulePush(rest());
+  arm(rest().endsAt);
   run();
   paint();
+}
+
+// Finish or Discard workout: stop everything that belongs to the rest, whatever the flags say. The local timer,
+// chime and wake lock stop; a cancel goes to the server even when `pushed` is false or stale (retried until
+// confirmed, see push.js); a "Rest over" banner already shown is closed. The caller saves afterwards.
+export function endRest(shellCtx) {
+  ctx = shellCtx;
+  if (notify()) pushed = true; // force: the server may hold an alarm the flag does not know about
+  clear();
+  closeShown();
 }
 
 // Un-ticked a set: the caller saves.

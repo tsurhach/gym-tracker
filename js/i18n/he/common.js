@@ -151,6 +151,8 @@ export default {
   "app.overwrite": "למחוק ולהמשיך",
   "app.notNow": "לא עכשיו",
   "app.screenError": "משהו השתבש בהצגת המסך.",
+  "app.copyError": "העתקת הפרטים",
+  "app.reload": "טעינה מחדש",
   "app.recovered":
     "לא הצלחנו לקרוא את הנתונים השמורים, אז שמרנו אותם בצד והתחלנו מחדש.",
   "app.unreadable":

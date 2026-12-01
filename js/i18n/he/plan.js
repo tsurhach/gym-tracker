@@ -110,11 +110,11 @@ export default {
   "pf.err.sets.bad":
     "{e}: {v} סטים זה לא מספר תקין. צריך מספר שלם {מ|min} עד {max}.",
   "pf.err.reps.missing":
-    "{e}: חסרות חזרות. צריך שני מספרים, כמו [8, 12] (מספרים שלמים {מ|min} עד {max}).",
+    "{e}: חסרות חזרות. צריך לכתוב 10 או 8-12 (מספרים שלמים {מ|min} עד {max}); לזמן צריך לכתוב 45s.",
   "pf.err.reps.bad":
-    "{e}: אי אפשר להשתמש בחזרות {v}. צריך שני מספרים, כמו [8, 12] (מספרים שלמים {מ|min} עד {max}).",
-  "pf.err.reps.timed":
-    "{e}: אי אפשר להשתמש בחזרות {v}. צריך שני מספרים, כמו [8, 12] (מספרים שלמים {מ|min} עד {max}). תרגילים לפי זמן (שניות או דקות) לא נתמכים כאן, רק סטים וחזרות.",
+    "{e}: אי אפשר להשתמש בחזרות {v}. צריך לכתוב 10 או 8-12 (מספרים שלמים {מ|min} עד {max}); לזמן צריך לכתוב 45s.",
+  "pf.err.reps.timedlib":
+    "{e}: התרגיל הזה נספר בחזרות, ולכן אי אפשר לתת לו זמן. צריך לכתוב חזרות כמו 10 או 8-12.",
   "pf.err.reps.order":
     "{e}: אי אפשר להשתמש בחזרות {v}. המספר הראשון לא יכול להיות גדול מהשני.",
   "pf.err.step":
@@ -146,6 +146,10 @@ export default {
   "pf.fix.setslist": "{lab}: רשימה של {count} סטים נספרה כ־{count} סטים.",
   "pf.fix.reps.general": "חזרות נכתבו מחדש כטווח",
   "pf.fix.reps": "{lab}: החזרות {v} נקראו כ־[{lo}, {hi}].",
+  "pf.fix.repstime.general": "זמנים נקראו כשניות והתרגיל סומן כתרגיל לפי זמן",
+  "pf.fix.repstime": "{lab}: {v} נקרא כ־[{lo}, {hi}] שניות (תרגיל לפי זמן).",
+  "pf.fix.repsguess.general": "חזרות בלי מספר הוגדרו כ־8 עד 12",
+  "pf.fix.repsguess": "{lab}: בחזרות {v} אין מספר, ולכן נבחר [{lo}, {hi}].",
   "pf.fix.step.general": "קפיצות משקל לא תקינות הושמטו",
   "pf.fix.step":
     "{lab}: אי אפשר להשתמש בקפיצה {v}, אז נבחרה ברירת המחדל ({n} kg).",
@@ -260,7 +264,7 @@ export default {
     "הגיבוי הרגיל לא כולל את התמונות, הסרטונים והצליל שהוספת.",
   "plan.import": "ייבוא גיבוי",
   "plan.credits":
-    '<b>קרדיטים.</b> איורי התרגילים: <a href="https://everkinetic.com" target="_blank" rel="noopener">Everkinetic</a> (everkinetic.com) מאת Greg Priday, <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">github.com/everkinetic/data</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. חלק מהאיורים עובדו או צוירו מחדש באותו סגנון, וגם הם תחת CC BY-SA 4.0.',
+    '<b>קרדיטים.</b> איורי התרגילים: <a href="https://everkinetic.com" target="_blank" rel="noopener">Everkinetic</a> (everkinetic.com) מאת Greg Priday, <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">github.com/everkinetic/data</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. חלק מהאיורים שונו או צוירו מחדש באותו סגנון, וגם הם תחת CC BY-SA 4.0. איורים נוספים: <a href="https://github.com/AlexMollard/Open-Exercise-Art" target="_blank" rel="noopener">Open Exercise Art</a> מאת Alex Mollard, CC BY-SA 4.0, בצבעים ובגודל מותאמים. איורים בשני שלבים: <a href="https://github.com/bryllim/workout-guide" target="_blank" rel="noopener">Workout Guide</a> מאת Bryl Lim, CC BY-SA 4.0, בצבעים ובחיתוך מותאמים.',
   "plan.version": "גרסה {v}",
   "plan.version.none": "גרסה: לא מותקנת",
   "plan.goal.apply":

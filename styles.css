@@ -475,19 +475,14 @@ h2,
   padding: 8px 4px;
 }
 
-/* Rest timer: fixed above the home indicator, outside the screen root */
+/* Rest timer: part of the page, in the [data-rest-slot] of the exercise / workout screen. Never position: fixed:
+   iOS leaves fixed elements shifted after the keyboard closes. */
 #rest {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 20;
+  margin: var(--gap) 0;
   background: var(--surface2);
-  border-top: 1px solid var(--line);
-  padding-bottom: var(--safe-bottom);
-}
-body.resting #app {
-  padding-bottom: calc(var(--safe-bottom) + 32px + 84px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 .rest-prog {
   height: 3px;
@@ -503,9 +498,7 @@ body.resting #app {
   display: flex;
   align-items: center;
   gap: 8px;
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 10px var(--pad);
+  padding: 10px 12px;
 }
 .rest-time,
 .rest-msg {
@@ -1005,9 +998,6 @@ a.btn-primary {
 }
 .set.next:not(.done) input {
   border-color: var(--accent);
-}
-.set {
-  scroll-margin-bottom: 96px; /* keeps the next set above the rest bar */
 }
 [data-plates] {
   min-height: 1.3em;

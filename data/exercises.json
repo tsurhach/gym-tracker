@@ -955,7 +955,7 @@
       "Hamstrings"
     ],
     "equipment": "dumbbell",
-    "images": 1,
+    "images": 2,
     "howto": "Stand with one foot a long step in front, holding a dumbbell in each hand. Lower your back knee toward the floor, then push back up. Keep your torso upright and stay on the same spot.",
     "hint": "Lower straight down and stand back up. Your feet stay in place."
   },
@@ -1665,7 +1665,6 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "push-up",
     "howto": "Put your hands on a bench a little wider than your shoulders and walk your feet back into a straight line. Lower your chest to the edge, then push away. Easier than a floor push-up and hits the lower chest."
   },
   {
@@ -1819,7 +1818,6 @@
     ],
     "equipment": "dumbbell",
     "images": 2,
-    "img": "bent-over-two-dumbbell-row",
     "howto": "Lie face down on an incline bench with a dumbbell in each hand. Row the weights up toward your hips, squeeze, and lower under control. The bench removes lower-back swing."
   },
   {
@@ -1832,7 +1830,6 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "img": "pull-up",
     "howto": "Kneel or stand on the pad and set a counterweight, more weight makes it easier. Grab the handles and pull your chest up, then lower under control. Lower the assistance as you get stronger."
   },
   {
@@ -1860,7 +1857,6 @@
     ],
     "equipment": "barbell",
     "images": 2,
-    "img": "barbell-deadlift",
     "howto": "Take a wide stance with toes turned out and grip the bar inside your knees. Push your knees out, keep your chest up and stand tall. Lower the bar back along your legs."
   },
   {
@@ -1911,7 +1907,6 @@
     ],
     "equipment": "cable",
     "images": 2,
-    "img": "seated-cable-row",
     "howto": "Hold one handle and pull your elbow back past your ribs while keeping your torso still. Squeeze your lat, then reach forward again. Do not rotate your shoulders."
   },
   {
@@ -1924,7 +1919,6 @@
     ],
     "equipment": "barbell",
     "images": 2,
-    "img": "barbell-deadlift",
     "howto": "Set the bar on the rack at knee height. Grip it, tighten your back and stand up, pushing your hips forward. Lower the bar back down to the pins. A top-half deadlift for the upper back."
   },
   {
@@ -1963,7 +1957,6 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "img": "back-extension",
     "howto": "Lie face down with your hips at the edge and legs hanging. Squeeze your glutes and swing your legs up until in line with your body, then lower slowly. Do not swing with momentum."
   },
   {
@@ -2033,7 +2026,6 @@
     "secondary": [],
     "equipment": "cable",
     "images": 2,
-    "img": "cable-seated-lateral-raise",
     "howto": "Stand sideways to the pulley and hold the handle with the far hand. Raise your arm out to the side to shoulder height, then lower slowly. The cable keeps tension at the bottom."
   },
   {
@@ -2070,7 +2062,6 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "img": "overhead-press",
     "howto": "Sit under the bar with the bench upright and lower it to chin level. Press it straight up until your arms are almost straight. Control it on the way down."
   },
   {
@@ -2095,7 +2086,6 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "push-up",
     "howto": "Start in a push-up position then walk your feet in so your hips point to the ceiling. Bend your elbows to lower your head toward the floor, then push back up. A bodyweight shoulder press."
   },
   {
@@ -2104,8 +2094,7 @@
     "primary": "Shoulders",
     "secondary": [],
     "equipment": "machine",
-    "images": 2,
-    "img": "lateral-raise",
+    "images": 1,
     "howto": "Sit with your arms against the pads. Lift your arms out to the sides until about shoulder height, then lower slowly. Do not shrug."
   },
   {
@@ -2117,7 +2106,6 @@
     ],
     "equipment": "bands",
     "images": 2,
-    "img": "face-pull",
     "howto": "Hold a band in front of you at shoulder height with straight arms. Pull your hands apart until the band touches your chest, then return slowly. Squeeze your shoulder blades together."
   },
   {
@@ -2129,7 +2117,6 @@
     ],
     "equipment": "other",
     "images": 2,
-    "img": "front-dumbbell-raise",
     "howto": "Hold a plate with both hands at the bottom of your thighs. Raise it to eye level with straight arms, then lower slowly. Do not lean back."
   },
   {
@@ -2165,7 +2152,6 @@
     ],
     "equipment": "dumbbell",
     "images": 2,
-    "img": "dumbbell-bicep-curl",
     "howto": "Sit on an upright bench with a dumbbell in each hand. Curl them up one or both together and lower slowly. Seated means no body swing."
   },
   {
@@ -2189,7 +2175,6 @@
     ],
     "equipment": "cable",
     "images": 2,
-    "img": "cable-curl",
     "howto": "Hold a handle on a low pulley, elbow close to your side. Curl up, squeeze, and lower slowly. Do not swing."
   },
   {
@@ -2354,7 +2339,6 @@
     "secondary": [],
     "equipment": "body only",
     "images": 2,
-    "img": "hanging-leg-raise",
     "howto": "Hang from a bar and pull your knees up toward your chest, curling your hips. Lower slowly without swinging."
   },
   {
@@ -2364,7 +2348,6 @@
     "secondary": [],
     "equipment": "other",
     "images": 2,
-    "img": "hanging-leg-raise",
     "howto": "Support yourself on the pads with your back against the backrest. Raise your knees or straight legs up and lower slowly."
   },
   {
@@ -2373,8 +2356,7 @@
     "primary": "Abs",
     "secondary": [],
     "equipment": "body only",
-    "images": 2,
-    "img": "lying-leg-raise",
+    "images": 1,
     "timed": true,
     "hint": "Hold this position.",
     "howto": "Lie on your back and press your lower back into the floor. Lift your shoulders and legs a few inches and hold the banana shape."
@@ -2388,8 +2370,7 @@
       "Quads"
     ],
     "equipment": "body only",
-    "images": 2,
-    "img": "hanging-leg-raise",
+    "images": 1,
     "timed": true,
     "hint": "Hold this position.",
     "howto": "Support yourself on straight arms with your legs straight out in front, parallel to the floor. Press down and hold. Bend your knees to make it easier."
@@ -2401,7 +2382,6 @@
     "secondary": [],
     "equipment": "body only",
     "images": 2,
-    "img": "reverse-crunch",
     "howto": "Lie on your back with arms up and knees bent at 90 degrees. Lower the opposite arm and leg while your lower back stays flat, then switch. Move slowly."
   },
   {
@@ -2411,7 +2391,6 @@
     "secondary": [],
     "equipment": "body only",
     "images": 2,
-    "img": "sit-up",
     "howto": "Lie flat with arms overhead. Lift your legs and torso at the same time to touch your toes in a V shape, then lower."
   },
   {
@@ -2432,7 +2411,6 @@
     ],
     "equipment": "cable",
     "images": 2,
-    "img": "pallof-press",
     "howto": "Stand sideways to a high pulley, hold the handle with both hands. Pull diagonally down across your body, rotating your torso. Return slowly."
   },
   {
@@ -2444,8 +2422,7 @@
       "Shoulders"
     ],
     "equipment": "body only",
-    "images": 1,
-    "img": "plank",
+    "images": 2,
     "howto": "Start in a high plank. Drive one knee to your chest then switch quickly, like running in place. Keep hips low."
   },
   {
@@ -2458,7 +2435,6 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "superman",
     "howto": "On hands and knees, reach one arm forward and the opposite leg back. Hold briefly, return and switch. Keep your back flat."
   },
   {
@@ -2488,7 +2464,6 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "hanging-leg-raise",
     "howto": "Hang from a bar and lift your straight legs until your toes touch the bar. Lower with control. Advanced, build up with knee raises."
   },
   {
@@ -2500,8 +2475,7 @@
       "Hamstrings"
     ],
     "equipment": "dumbbell",
-    "images": 1,
-    "img": "split-squat-with-dumbbells",
+    "images": 2,
     "howto": "Put your rear foot on a bench, front foot far enough forward. Lower your back knee toward the floor, then drive up through your front foot. Hold dumbbells for extra load."
   },
   {
@@ -2512,8 +2486,7 @@
       "Glutes"
     ],
     "equipment": "body only",
-    "images": 2,
-    "img": "dumbbell-squat",
+    "images": 1,
     "timed": true,
     "hint": "Hold this position.",
     "howto": "Slide down a wall until your thighs are parallel to the floor. Keep your back flat and hold. Knees stay over ankles."
@@ -2527,7 +2500,6 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "dumbbell-squat",
     "howto": "Stand with feet shoulder width. Sit back and down until your thighs are parallel, then stand. Arms forward for balance."
   },
   {
@@ -2553,7 +2525,6 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "dumbbell-lunges",
     "howto": "Step wide to the side and sit back onto that leg while the other stays straight. Push back to start. Hold a weight for extra."
   },
   {
@@ -2566,7 +2537,6 @@
     ],
     "equipment": "body only",
     "images": 2,
-    "img": "dumbbell-squat",
     "howto": "Squat down then explode up into a jump. Land softly back into the squat."
   },
   {
@@ -2637,8 +2607,7 @@
       "Glutes"
     ],
     "equipment": "body only",
-    "images": 1,
-    "img": "split-squat-with-dumbbells",
+    "images": 2,
     "howto": "Stand on one leg with the other straight out front. Lower down as far as you can, then stand. Hold a support if needed."
   },
   {
@@ -2677,7 +2646,6 @@
     ],
     "equipment": "kettlebells",
     "images": 2,
-    "img": "pull-through",
     "howto": "Hinge back with the kettlebell between your legs. Snap your hips forward to swing it to chest height. Let it fall and hinge again."
   },
   {
@@ -2687,7 +2655,6 @@
     "secondary": [],
     "equipment": "body only",
     "images": 2,
-    "img": "glute-ham-raise",
     "howto": "Kneel with your feet anchored. Lower your body forward as slowly as you can, catching with your hands, then push back up."
   },
   {
@@ -2699,7 +2666,6 @@
     ],
     "equipment": "other",
     "images": 2,
-    "img": "single-leg-glute-bridge",
     "howto": "Lie on your back with heels on the ball. Lift your hips and curl the ball toward your bum, then extend."
   },
   {
@@ -2734,7 +2700,6 @@
     ],
     "equipment": "dumbbell",
     "images": 2,
-    "img": "barbell-hip-thrust",
     "howto": "Sit with your back against a bench and a dumbbell on your hips. Drive your hips up until your body is straight, squeeze, then lower."
   },
   {
@@ -2770,7 +2735,6 @@
     ],
     "equipment": "dumbbell",
     "images": 2,
-    "img": "dumbbell-lunges",
     "howto": "Step one foot behind and across the other as you lower. Push back up to standing."
   },
   {
@@ -2780,7 +2744,6 @@
     "secondary": [],
     "equipment": "bands",
     "images": 2,
-    "img": "dumbbell-squat",
     "howto": "Place a band around your knees or ankles. Take small steps sideways in a half squat."
   },
   {
@@ -2790,7 +2753,6 @@
     "secondary": [],
     "equipment": "cable",
     "images": 2,
-    "img": "cable-glute-kickback",
     "howto": "Attach a cuff to a low pulley and lift your leg out to the side. Return slowly."
   },
   {
@@ -2813,7 +2775,6 @@
     ],
     "equipment": "machine",
     "images": 2,
-    "img": "glute-kickback",
     "howto": "Stand and press your foot back against the pad. Squeeze at the end."
   },
   {
@@ -2845,7 +2806,6 @@
     "secondary": [],
     "equipment": "body only",
     "images": 2,
-    "img": "standing-calf-raise",
     "howto": "Stand on one foot on a step. Rise as high as you can and lower fully. Hold a rail for balance."
   },
   {
@@ -2865,7 +2825,6 @@
     "secondary": [],
     "equipment": "body only",
     "images": 2,
-    "img": "standing-calf-raise",
     "howto": "Lean against a wall with heels forward. Pull your toes up toward your shins, then lower."
   },
   {
@@ -2897,7 +2856,6 @@
     ],
     "equipment": "other",
     "images": 2,
-    "img": "standing-calf-raise",
     "timed": true,
     "hint": "Keep a steady rhythm.",
     "howto": "Jump with small hops using your wrists to turn the rope. Land softly on your toes."

@@ -1,7 +1,8 @@
 import { createStore } from "./store.js";
+import { libraryView } from "./logic.js";
 import { fixTimedPlans, linkCustomsToLibrary } from "./migrate.js";
 import { allMediaKeys } from "./media.js";
-import { confirmSheet, showBanner } from "./ui.js";
+import { confirmSheet, esc, preloadPictures, showBanner } from "./ui.js";
 import * as setup from "./screens/setup.js";
 import * as plan from "./screens/plan.js";
 import * as today from "./screens/today.js";
@@ -22,6 +23,14 @@ import { createShare } from "./share.js";
 import { createCalSync } from "./calendar.js";
 import * as passkey from "./passkey.js";
 import { applyLang, exHint, exHowto, heEnabled, setExHe, t } from "./i18n/index.js";
+
+function storeError(info) {
+  try {
+    localStorage.setItem("gymtracker.lastError", JSON.stringify({ at: Date.now(), info }));
+  } catch {}
+}
+window.addEventListener("error", (e) => storeError(`${e.message}\n${e.filename}:${e.lineno}`));
+window.addEventListener("unhandledrejection", (e) => storeError(`${e.reason?.message ?? e.reason}\n${String(e.reason?.stack ?? "").split("\n").slice(0, 4).join("\n")}`));
 
 const screens = {
   today,
@@ -135,6 +144,10 @@ async function main() {
     app.textContent = t("app.noLibrary");
     return;
   }
+  try {
+    const tags = await (await fetch("./data/exercise-tags.json")).json(); // region + pattern per id, used to rank swap suggestions
+    for (const e of library) Object.assign(e, tags[e.id]);
+  } catch {}
   const byId = new Map(library.map((e) => [e.id, e]));
   if (heEnabled()) {
     try {
@@ -170,21 +183,7 @@ async function main() {
     lookup(id) {
       const e =
         byId.get(id) ?? ctx.state.customExercises.find((c) => c.id === id);
-      return (
-        e && {
-          id: e.id,
-          name: e.name,
-          primary: e.primary,
-          secondary: e.secondary ?? [],
-          images: e.images ?? 0,
-          img: byId.get(id)?.img,
-          ext: e.ext,
-          hint: exHint(e.id, e.hint),
-          howto: exHowto(e.id, e.howto),
-          equipment: e.equipment,
-          timed: e.timed === true,
-        }
-      );
+      return e && { ...libraryView(e, byId), hint: exHint(e.id, e.hint), howto: exHowto(e.id, e.howto) };
     },
     go(hash) {
       location.hash = hash;
@@ -241,7 +240,14 @@ async function main() {
       screens[route.name].render(root, ctx);
     } catch (err) {
       console.error(err);
-      root.textContent = t("app.screenError");
+      const info = `${route.name}: ${err?.message ?? err}\n${String(err?.stack ?? "").split("\n").slice(0, 4).join("\n")}`;
+      storeError(info);
+      root.innerHTML = `<p>${t("app.screenError")}</p>
+        <pre class="muted small" style="white-space:pre-wrap;user-select:text">${esc(info)}</pre>
+        <button class="btn" data-act="copy-err">${t("app.copyError")}</button>
+        <button class="btn btn-primary" data-act="reload">${t("app.reload")}</button>`;
+      root.querySelector("[data-act=copy-err]").onclick = () => navigator.clipboard?.writeText(info).catch(() => {});
+      root.querySelector("[data-act=reload]").onclick = () => location.reload();
     }
 
     applyTabs();
@@ -279,6 +285,8 @@ async function main() {
   ctx.cal.changed(); // app start: send if the feed is out of date or old
   window.addEventListener("hashchange", render);
   render();
+  // A workout is already running (app reopened): make sure its pictures are on the phone.
+  if (ctx.state.active && ctx.state.settings.showPhotos !== false) preloadPictures(ctx.state.active.entries.map((e) => e.exerciseId), ctx.lookup);
   // Ask the browser not to evict our data; the answer does not matter.
   try {
     navigator.storage?.persist?.()?.catch?.(() => {});

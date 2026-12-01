@@ -18,8 +18,9 @@ export function imageFiles(root = ROOT, dir = "img/ex/") {
     .flatMap((e) => (e.isDirectory() ? imageFiles(root, `${dir}${e.name}/`) : [`${dir}${e.name}`]));
 }
 
-function hashFiles(files, root) {
+function hashFiles(files, root, salt = "") {
   const hash = createHash("sha256");
+  hash.update(salt);
   for (const file of files) {
     hash.update(file + "|", "latin1");
     hash.update(readFileSync(new URL(file, root)).toString("latin1").replaceAll(String.fromCharCode(13), ""), "latin1");
@@ -28,7 +29,9 @@ function hashFiles(files, root) {
 }
 
 // Hash of the exercise drawings only; names the image cache so changed drawings are re-downloaded.
-export const computeImageVersion = (root = ROOT) => hashFiles(imageFiles(root), root);
+// IMG_SALT: change it on purpose to make every phone fetch the drawings again (a cold image cache to test pictures on).
+const IMG_SALT = "2026-12-01 pictures cold-start test";
+export const computeImageVersion = (root = ROOT) => hashFiles(imageFiles(root), root, IMG_SALT);
 
 // SHA-256 over every precached file in list order plus every img/ex file, CRLF-normalised; first 12 hex chars.
 export function computeVersion(swText, root = ROOT) {

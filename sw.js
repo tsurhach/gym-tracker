@@ -2,7 +2,7 @@
 // VERSION is stamped by `npm run stamp` (content hash of the precached files and the exercise drawings); a release is a new VERSION.
 const VERSION = "ada6d616d1d7";
 const SHELL = `gym-tracker-shell-${VERSION}`;
-const IMG_VERSION = "eff24788d463";
+const IMG_VERSION = "915b59fe00f0";
 const IMAGES = `gym-tracker-img-${IMG_VERSION}`; // drawings are cached per IMG_VERSION (hash of img/ex), so changed drawings replace the old cache on activate
 
 const PRECACHE = [
@@ -12,6 +12,7 @@ const PRECACHE = [
   "./manifest.webmanifest",
   "./data/exercises.json",
   "./data/exercises.he.json",
+  "./data/exercise-tags.json",
   "./data/programs.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -172,8 +173,11 @@ self.addEventListener("notificationclick", (event) => {
 });
 
 // The page sends one message once the worker is active: fetch every exercise photo.
+// A second message while a run is going (two page loads) joins it instead of starting a second 13 MB download.
+let imagesRun = null;
 self.addEventListener("message", (event) => {
-  event.waitUntil(cacheExerciseImages().catch(() => {}));
+  imagesRun ??= cacheExerciseImages().catch(() => {}).finally(() => (imagesRun = null));
+  event.waitUntil(imagesRun);
 });
 
 async function cacheExerciseImages() {

@@ -83,6 +83,8 @@ export function supersetOf(active, exerciseId) {
 // Not in a superset: today's behaviour. Mid-round: go to the next member (rest only with "each").
 // Round over: rest, then the first member with open sets (maybe this one), or null when the superset is finished.
 export function afterSupersetSet(active, exerciseId) {
+  // Last open set of the whole workout: no "next set" to wait for, so no rest and no "Rest over" alert.
+  if (!active.entries.some((e) => e.sets.some((s) => !s.done))) return { rest: false, goTo: null };
   const g = supersetOf(active, exerciseId);
   if (!g) return { rest: true, goTo: null };
   const pending = (id) => active.entries.find((e) => e.exerciseId === id)?.sets.some((s) => !s.done);
