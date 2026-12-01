@@ -2,7 +2,7 @@ import { MUSCLES } from "../constants.js";
 import { kgHtml, minHtml, muscleName, muscleTally, nextWorkoutId, scheduleToday } from "../logic.js";
 import { t, weekday } from "../i18n/index.js";
 import { discardSession, startSession } from "../session.js";
-import { confirmSheet, esc, fmtKg } from "../ui.js";
+import { confirmSheet, esc, fmtKg, preloadPictures } from "../ui.js";
 import { dayNum, localDate } from "../weight.js";
 import { isInstalled, markSeen, seen } from "./help.js";
 import { endRest } from "../rest.js";
@@ -129,6 +129,7 @@ export function render(root, ctx) {
     if (!el) return;
     if (el.dataset.act === "start") {
       startSession(state, el.dataset.w, ctx.lookup, Date.now());
+      if (state.settings.showPhotos !== false) preloadPictures(state.active?.entries.map((x) => x.exerciseId) ?? [], ctx.lookup);
       ctx.go("#/workout");
       ctx.save();
     } else if (el.dataset.act === "discard") {

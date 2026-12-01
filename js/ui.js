@@ -37,24 +37,27 @@ export function photoHtml(ex) {
   return `<div class="photo${urls.length === 1 ? " still" : ""}">${imgs}</div>${hint}`;
 }
 
-// The cross-fade starts only once both drawings have loaded (second one still loading on a first
-// view showed a blank frame). Not img.decode(): WebKit never settles it for SVG (bug 198527).
-// Capped at 3 s so a drawing that never loads cannot keep the fade off.
+// The cross-fade starts only once both drawings have loaded, however late: a fade started against a frame
+// that is still downloading shows a blank picture. Until then frame 1 stays still. A drawing that fails to
+// load never starts the fade. Not img.decode(): WebKit never settles it for SVG (bug 198527).
 export function armPhotos(root) {
   for (const box of root.querySelectorAll(".photo:not(.still)")) {
     const loaded = (i) =>
-      i.complete
-        ? Promise.resolve()
-        : new Promise((r) => {
-            i.addEventListener("load", r, { once: true });
-            i.addEventListener("error", r, { once: true });
-          });
-    const imgs = [...box.querySelectorAll("img")];
-    Promise.race([
-      Promise.all(imgs.map(loaded)),
-      new Promise((r) => setTimeout(r, 3000)),
-    ]).then(() => box.classList.add("ready"));
+      i.complete ? Promise.resolve() : new Promise((r) => i.addEventListener("load", r, { once: true }));
+    Promise.all([...box.querySelectorAll("img")].map(loaded)).then(() => box.classList.add("ready"));
   }
+}
+
+// Start downloading every picture of these exercises (a workout that is starting), so each exercise screen
+// finds both frames already on the phone. Best effort; the service worker keeps what arrives.
+export function preloadPictures(ids, lookup, Img = globalThis.Image) {
+  try {
+    for (const id of ids)
+      for (const u of exImageUrls(lookup(id))) {
+        const im = new Img();
+        im.src = u;
+      }
+  } catch {}
 }
 
 // 57.5 -> "57.5", 50 -> "50", 1.25 -> "1.25"

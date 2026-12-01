@@ -173,8 +173,11 @@ self.addEventListener("notificationclick", (event) => {
 });
 
 // The page sends one message once the worker is active: fetch every exercise photo.
+// A second message while a run is going (two page loads) joins it instead of starting a second 13 MB download.
+let imagesRun = null;
 self.addEventListener("message", (event) => {
-  event.waitUntil(cacheExerciseImages().catch(() => {}));
+  imagesRun ??= cacheExerciseImages().catch(() => {}).finally(() => (imagesRun = null));
+  event.waitUntil(imagesRun);
 });
 
 async function cacheExerciseImages() {

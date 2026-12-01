@@ -2,7 +2,7 @@ import { createStore } from "./store.js";
 import { libraryView } from "./logic.js";
 import { fixTimedPlans, linkCustomsToLibrary } from "./migrate.js";
 import { allMediaKeys } from "./media.js";
-import { confirmSheet, esc, showBanner } from "./ui.js";
+import { confirmSheet, esc, preloadPictures, showBanner } from "./ui.js";
 import * as setup from "./screens/setup.js";
 import * as plan from "./screens/plan.js";
 import * as today from "./screens/today.js";
@@ -298,6 +298,8 @@ if (
     (location.hostname === "localhost" && location.search.includes("sw=1")))
 ) {
   reloadOnUpdate(!!navigator.serviceWorker.controller);
+  // A workout is already running (app reopened): make sure its pictures are on the phone.
+  if (ctx.state.active && ctx.state.settings.showPhotos !== false) preloadPictures(ctx.state.active.entries.map((e) => e.exerciseId), ctx.lookup);
   navigator.serviceWorker
     .register("./sw.js")
     .then((reg) => {

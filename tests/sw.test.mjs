@@ -187,6 +187,19 @@ test("images are cached on first fetch in the unversioned image cache", async ()
   assert.equal(w.net.length, 1);
 });
 
+test("two cache-images messages at once start one download run, not two", async () => {
+  const w = boot();
+  const waits = [];
+  const ev = { waitUntil: (p) => waits.push(p) };
+  w.listeners.message(ev);
+  w.listeners.message(ev);
+  await Promise.all(waits);
+  assert.equal(w.net.filter((u) => u.endsWith("data/exercises.json")).length, 1);
+  w.listeners.message(ev); // after the first run ended, a new one may start
+  await Promise.all(waits);
+  assert.equal(w.net.filter((u) => u.endsWith("data/exercises.json")).length, 2);
+});
+
 test("a new worker skips waiting only after the whole shell is cached", async () => {
   const w = boot();
   await w.fire("install");
