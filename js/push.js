@@ -7,6 +7,17 @@ export const VAPID_PUBLIC_KEY =
   "BHKtgaMJrKosNvPeNtGIjG0KJH4VY6GGk2FNsf3bXmNxit1luCZpmY4fGOag-JWkdr2JFioQeeBpvD_xpCHUcwc";
 export const DEVICE_KEY = "gymtracker.pushDevice";
 export const REG_KEY = "gymtracker.pushReg"; // the push endpoint the server last accepted
+export const PENDING_KEY = "gymtracker.pushCancelPending"; // a cancel the server has not confirmed yet
+const REQUEST_MS = 8000; // one call to the server
+const JOB_MS = 15000; // one queued job (subscription lookup + calls): a stuck one must not block the cancel behind it
+
+// Rejects after ms; the timer never keeps a process alive and is dropped when p settles.
+const within = (ms, p) =>
+  new Promise((res, rej) => {
+    const id = setTimeout(rej, ms);
+    id.unref?.();
+    Promise.resolve(p).then(res, rej).finally(() => clearTimeout(id));
+  });
 
 // Needs the installed app (iOS only offers PushManager there) with a working service worker.
 export const supported = () =>
@@ -38,18 +49,21 @@ export async function sendTo(
   sub,
   path,
   extra,
-  { fetchFn = fetch, store = localStorage } = {},
+  { fetchFn = fetch, store = localStorage, timeoutMs = REQUEST_MS } = {},
 ) {
   const device = deviceId(store);
   const post = async (p, x) =>
     (
-      await fetchFn(SERVER + p, {
-        method: "POST",
-        keepalive: true, // survives the page being frozen or closed
-        // text/plain keeps this a simple request (no preflight); the server reads the body as JSON.
-        headers: { "content-type": "text/plain" },
-        body: JSON.stringify({ device, ...x }),
-      })
+      await within(
+        timeoutMs,
+        fetchFn(SERVER + p, {
+          method: "POST",
+          keepalive: true, // survives the page being frozen or closed
+          // text/plain keeps this a simple request (no preflight); the server reads the body as JSON.
+          headers: { "content-type": "text/plain" },
+          body: JSON.stringify({ device, ...x }),
+        }),
+      )
     ).status;
   const register = async () => {
     const st = await post("/rest/register", { sub: sub.toJSON() });
@@ -88,26 +102,51 @@ export async function enable() {
   }
 }
 
-// One chain: schedule and cancel reach the server in the order they were made.
-let queue = Promise.resolve();
-const send = (path, extra) => {
+const canPush = () => supported() && Notification.permission === "granted";
+const flag = (on) => {
   try {
-    if (
-      !supported() ||
-      Notification.permission !== "granted" ||
-      navigator.onLine === false
-    )
-      return;
-    queue = queue
-      .then(() => navigator.serviceWorker.ready)
-      .then(async (r) => (await r.pushManager.getSubscription()) ?? r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key() })) // iOS can drop a subscription: make a new one (permission is already granted)
-      .then((sub) => sub && sendTo(sub, path, extra))
-      .catch(() => {});
+    if (on) localStorage.setItem(PENDING_KEY, "1");
+    else localStorage.removeItem(PENDING_KEY);
   } catch {}
 };
 
-export const schedule = (endsAt) => send("/rest/schedule", { endsAt });
-export const cancel = () => send("/rest/cancel");
+// One chain: schedule and cancel reach the server in the order they were made. Every job has a time limit,
+// so one stuck call cannot hold back a cancel. Returns true when the call was queued.
+let queue = Promise.resolve();
+const send = (path, extra) => {
+  try {
+    if (!canPush() || navigator.onLine === false) return false;
+    const job = () =>
+      navigator.serviceWorker.ready
+        .then(async (r) => (await r.pushManager.getSubscription()) ?? r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key() })) // iOS can drop a subscription: make a new one (permission is already granted)
+        .then((sub) => sub && sendTo(sub, path, extra));
+    queue = queue
+      .then(() => within(JOB_MS, job()))
+      .then((st) => {
+        if (path === "/rest/cancel" && (st === 200 || st === 404)) flag(false); // 404: the server holds nothing for us
+      })
+      .catch(() => {});
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+// A new schedule replaces whatever the server held, so an unconfirmed cancel is moot once it is queued.
+export const schedule = (endsAt) => {
+  if (send("/rest/schedule", { endsAt })) flag(false);
+};
+// Remembered until the server answers, so a lost cancel is tried again (back online, back in the app, next launch).
+export const cancel = () => {
+  if (!canPush()) return;
+  flag(true);
+  send("/rest/cancel");
+};
+export const retryCancel = () => {
+  try {
+    if (localStorage.getItem(PENDING_KEY)) send("/rest/cancel");
+  } catch {}
+};
 
 export async function disable() {
   try {

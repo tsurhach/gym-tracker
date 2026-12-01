@@ -5,6 +5,7 @@ import { discardSession, startSession } from "../session.js";
 import { confirmSheet, esc, fmtKg } from "../ui.js";
 import { dayNum, localDate } from "../weight.js";
 import { isInstalled, markSeen, seen } from "./help.js";
+import { endRest } from "../rest.js";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -138,6 +139,7 @@ export function render(root, ctx) {
         ))
       )
         return;
+      endRest(ctx);
       discardSession(state);
       ctx.save();
     } else if (el.dataset.act === "hide") {

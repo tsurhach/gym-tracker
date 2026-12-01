@@ -91,6 +91,14 @@ function cancelPush() {
   push.cancel();
 }
 
+// A "Rest over" banner already shown has done its job: take it out of Notification Center.
+function closeShown() {
+  navigator.serviceWorker?.ready
+    .then((reg) => reg.getNotifications({ tag: "rest" }))
+    .then((list) => list.forEach((n) => n.close()))
+    .catch(() => {});
+}
+
 function build() {
   bar = document.createElement("div");
   bar.id = "rest";
@@ -403,11 +411,8 @@ function away() {
 // Back in the foreground (visibilitychange, pageshow, focus): re-read the clock and repaint now.
 // A rest that ended while away shows "Rest over" for OVER_MS from now, without a late beep.
 function resume() {
-  // A "Rest over" banner already shown has done its job: take it out of Notification Center.
-  navigator.serviceWorker?.ready
-    .then((reg) => reg.getNotifications({ tag: "rest" }))
-    .then((list) => list.forEach((n) => n.close()))
-    .catch(() => {});
+  closeShown();
+  push.retryCancel(); // a cancel the server never confirmed is sent again
   const r = rest();
   if (!r) return;
   const now = Date.now();
@@ -428,15 +433,12 @@ export function sync(name, shellCtx) {
   route = name;
   if (!bar) {
     build();
-    // iOS 26+: after the keyboard closes, fixed elements can stay shifted up (stale visualViewport.offsetTop).
-    window.visualViewport?.addEventListener("resize", () => {
-      if (document.activeElement?.matches?.("input, textarea")) return; // keyboard still up: leave it
-      requestAnimationFrame(() => window.scrollTo(window.scrollX, window.scrollY)); // nudge: re-syncs the viewports
-    });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") resume();
       else away();
     });
+    window.addEventListener("online", push.retryCancel);
+    push.retryCancel(); // launched with a cancel still unconfirmed from last time
     window.addEventListener("pagehide", away);
     document.addEventListener("freeze", away);
     // iOS standalone does not always fire visibilitychange.
@@ -468,6 +470,16 @@ export function startRest(shellCtx, item) {
   arm(rest().endsAt);
   run();
   paint();
+}
+
+// Finish or Discard workout: stop everything that belongs to the rest, whatever the flags say. The local timer,
+// chime and wake lock stop; a cancel goes to the server even when `pushed` is false or stale (retried until
+// confirmed, see push.js); a "Rest over" banner already shown is closed. The caller saves afterwards.
+export function endRest(shellCtx) {
+  ctx = shellCtx;
+  if (notify()) pushed = true; // force: the server may hold an alarm the flag does not know about
+  clear();
+  closeShown();
 }
 
 // Un-ticked a set: the caller saves.

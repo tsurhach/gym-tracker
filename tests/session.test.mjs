@@ -351,7 +351,7 @@ test("afterSupersetSet: round, each, unequal sets, finished, non-member", () => 
   a = act("round", e("a", true, false, false), e("b", true));
   assert.deepEqual(afterSupersetSet(a, "a"), { rest: true, goTo: "a" }); // b is finished
   a = act("round", e("a", true), e("b", true));
-  assert.deepEqual(afterSupersetSet(a, "b"), { rest: true, goTo: null }); // all done
+  assert.deepEqual(afterSupersetSet(a, "b"), { rest: false, goTo: null }); // all done: no rest after the last set
   assert.deepEqual(
     afterSupersetSet(
       act("round", e("a", true), e("b", true), e("c", false)),
