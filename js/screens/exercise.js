@@ -271,6 +271,7 @@ export function render(root, ctx) {
       <input data-note dir="auto" maxlength="200" enterkeyhint="done" placeholder="${t("exercise.notePh")}" aria-label="${t("exercise.note")}" value="${esc(entry.note ?? "")}" style="margin-top:8px" />
     </section>
     <section class="card" data-sets>${setsInner(entry, past, timed)}</section>
+    <div data-rest-slot></div>
     <a class="btn btn-primary" href="#/workout" data-primary>${t("exercise.done")}</a>
     <button class="btn" data-act="swap" style="margin-top:var(--gap)">${t("exercise.swap")}</button>`;
 

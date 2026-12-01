@@ -95,7 +95,7 @@ export function render(root, ctx) {
     )
     .join("");
   const mins = Math.max(0, Math.floor((Date.now() - a.startedAt) / 60000));
-  root.innerHTML = `<div class="row">
+  root.innerHTML = `<div data-rest-slot></div><div class="row">
       <h1 class="title grow">${esc(a.workoutName)}</h1>
       <span class="muted">${minHtml(mins)}</span>
     </div>

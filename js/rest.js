@@ -1,4 +1,6 @@
-// Rest timer: one bar fixed to the bottom of the page, outside the per-render screen root.
+// Rest timer: one bar that sits in the page flow, inside the screen's [data-rest-slot] (under the sets on the
+// exercise screen, at the top of the workout screen). Never position: fixed. paint() moves it into the slot after
+// every render, because a render replaces the screen root.
 import * as push from "./push.js";
 import { ltr, ltrText, t } from "./i18n/index.js";
 import { deleteBlob, getBlob, putBlob, SOUND_KEY } from "./media.js";
@@ -128,7 +130,6 @@ function build() {
     save();
     tick();
   });
-  document.body.append(bar);
 }
 
 async function wake(on) {
@@ -379,9 +380,10 @@ function tick() {
 function paint() {
   if (!bar) return;
   const r = rest();
-  const show = !!r && SHOWN_ON.has(route);
+  const slot = r && SHOWN_ON.has(route) ? document.querySelector("[data-rest-slot]") : null;
+  if (slot && bar.parentNode !== slot) slot.append(bar);
+  const show = !!slot;
   bar.hidden = !show;
-  document.body.classList.toggle("resting", show);
   if (!show) return;
   const now = Date.now();
   const left = remaining(r.endsAt, now);
