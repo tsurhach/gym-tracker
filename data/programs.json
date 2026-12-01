@@ -153,7 +153,7 @@
     "name": "Upper / Lower",
     "goal": "muscle",
     "notes": "Four sessions a week, in this order: Upper A, Lower A, Upper B, Lower B, then back to Upper A. The A days are heavier, the B days use more reps.",
-    "he": {"name":"עליון / תחתון","notes":"ארבעה אימונים בשבוע, בסדר הזה: עליון A, תחתון A, עליון B, תחתון B, ואז שוב עליון A. ימי A כבדים יותר, ובימי B עושים יותר חזרות.","days":["עליון A","תחתון A","עליון B","תחתון B"]},
+    "he": {"name":"פלג גוף עליון / תחתון","notes":"ארבעה אימונים בשבוע, בסדר הזה: פלג גוף עליון A, פלג גוף תחתון A, פלג גוף עליון B, פלג גוף תחתון B, ואז שוב פלג גוף עליון A. ימי A כבדים יותר, ובימי B עושים יותר חזרות.","days":["פלג גוף עליון A","פלג גוף תחתון A","פלג גוף עליון B","פלג גוף תחתון B"]},
     "days": [
       {
         "name": "Upper A",

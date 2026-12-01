@@ -21,7 +21,7 @@ export default {
   "equip.kettlebells": "קטלבל",
   "equip.bands": "גומיות",
   "goal.strength": "כוח",
-  "goal.muscle": "מסת שריר",
+  "goal.muscle": "בניית שריר",
   "goal.endurance": "סיבולת",
   "help.install.title": "התקנה במסך הבית",
   "help.install.sub": "ככה היא נפתחת כמו כל אפליקציה אחרת.",
