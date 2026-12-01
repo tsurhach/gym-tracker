@@ -285,6 +285,8 @@ async function main() {
   ctx.cal.changed(); // app start: send if the feed is out of date or old
   window.addEventListener("hashchange", render);
   render();
+  // A workout is already running (app reopened): make sure its pictures are on the phone.
+  if (ctx.state.active && ctx.state.settings.showPhotos !== false) preloadPictures(ctx.state.active.entries.map((e) => e.exerciseId), ctx.lookup);
   // Ask the browser not to evict our data; the answer does not matter.
   try {
     navigator.storage?.persist?.()?.catch?.(() => {});
@@ -298,8 +300,6 @@ if (
     (location.hostname === "localhost" && location.search.includes("sw=1")))
 ) {
   reloadOnUpdate(!!navigator.serviceWorker.controller);
-  // A workout is already running (app reopened): make sure its pictures are on the phone.
-  if (ctx.state.active && ctx.state.settings.showPhotos !== false) preloadPictures(ctx.state.active.entries.map((e) => e.exerciseId), ctx.lookup);
   navigator.serviceWorker
     .register("./sw.js")
     .then((reg) => {

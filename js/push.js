@@ -52,19 +52,25 @@ export async function sendTo(
   { fetchFn = fetch, store = localStorage, timeoutMs = REQUEST_MS } = {},
 ) {
   const device = deviceId(store);
-  const post = async (p, x) =>
-    (
+  const post = async (p, x) => {
+    const ac = new AbortController(); // a timed-out call is really abandoned, not left running
+    return (
       await within(
         timeoutMs,
         fetchFn(SERVER + p, {
+          signal: ac.signal,
           method: "POST",
           keepalive: true, // survives the page being frozen or closed
           // text/plain keeps this a simple request (no preflight); the server reads the body as JSON.
           headers: { "content-type": "text/plain" },
           body: JSON.stringify({ device, ...x }),
         }),
-      )
+      ).catch((e) => {
+        ac.abort();
+        throw e;
+      })
     ).status;
+  };
   const register = async () => {
     const st = await post("/rest/register", { sub: sub.toJSON() });
     if (st === 200) store.setItem(REG_KEY, sub.endpoint);
