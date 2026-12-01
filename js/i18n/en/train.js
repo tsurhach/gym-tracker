@@ -60,6 +60,7 @@ export default {
   "today.stripAria": "Workouts in the last 7 days",
   "today.dayDone": "trained",
   "today.dayNone": "no workout",
+  "today.dayLater": "later this week",
   "today.addApp": "Add this app to your home screen",
   "today.dismissTip": "Dismiss home screen tip",
   "today.newHere": "New here? See how it works",

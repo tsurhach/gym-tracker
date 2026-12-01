@@ -56,14 +56,18 @@ test("today chip: days trained this week until the week goal is hit, then weeks 
   assert.equal(weeklyGoal({ settings: { schedule: { days: { 1: "next", 3: "next", 5: "next" } } }, workouts: [{}, {}] }), 3);
   assert.equal(weeklyGoal({ settings: {}, workouts: [{}, {}] }), 2);
   assert.equal(weeklyGoal({}), 1);
-  const strip = weekStrip(s(at(2026, 12, 2), at(2026, 11, 30)), now);
-  assert.equal(strip.length, 7);
-  assert.deepEqual(
-    strip.map((d) => d.done),
-    [false, false, false, false, true, false, true],
-  );
-  assert.equal(strip[6].today, true);
-  assert.equal(strip[6].dow, 3);
+  // 7-day strip = the current calendar week; days after today are future and never done
+  const sess = s(at(2026, 12, 2), at(2026, 11, 30), at(2026, 12, 4));
+  const mon = weekStrip(sess, now, 1); // Mon 30 Nov .. Sun 6 Dec
+  assert.equal(mon.length, 7);
+  assert.deepEqual(mon.map((d) => d.dow), [1, 2, 3, 4, 5, 6, 0]);
+  assert.deepEqual(mon.map((d) => d.done), [true, false, true, false, false, false, false]); // Friday is after today
+  assert.deepEqual(mon.map((d) => d.future), [false, false, false, true, true, true, true]);
+  assert.equal(mon[2].today, true);
+  const sun = weekStrip(sess, now, 0); // Sun 29 Nov .. Sat 5 Dec
+  assert.deepEqual(sun.map((d) => d.dow), [0, 1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(sun.map((d) => d.done), [false, true, false, true, false, false, false]);
+  assert.equal(sun[3].today, true);
 });
 
 test("fonts: Hebrew titles use Heebo with no uppercase or letter-spacing", () => {

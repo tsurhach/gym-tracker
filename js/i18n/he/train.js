@@ -74,6 +74,7 @@ export default {
   "today.stripAria": "אימונים ב-7 הימים האחרונים",
   "today.dayDone": "התאמנת",
   "today.dayNone": "בלי אימון",
+  "today.dayLater": "בהמשך השבוע",
   "today.addApp": "התקנת האפליקציה במסך הבית",
   "today.dismissTip": "סגירת הטיפ על מסך הבית",
   "today.newHere": "חדשים פה? ככה זה עובד",

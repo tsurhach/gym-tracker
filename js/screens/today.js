@@ -18,10 +18,10 @@ const dayLetter = (d) => {
 function hero(state, now, head, name, meta, action) {
   const chip = weekChip(state.sessions, now, goalAt(state, firstDayOf(state.settings)), firstDayOf(state.settings));
   const n = chip.n;
-  const strip = weekStrip(state.sessions, now)
+  const strip = weekStrip(state.sessions, now, firstDayOf(state.settings))
     .map(
       (d) =>
-        `<span class="day${d.done ? " done" : ""}${d.today ? " today" : ""}"><i role="img" aria-label="${t(d.done ? "today.dayDone" : "today.dayNone")}"></i>${dayLetter(d.dow)}</span>`,
+        `<span class="day${d.done ? " done" : ""}${d.today ? " today" : ""}${d.future ? " future" : ""}"><i role="img" aria-label="${t(d.done ? "today.dayDone" : d.future ? "today.dayLater" : "today.dayNone")}"></i>${dayLetter(d.dow)}</span>`,
     )
     .join("");
   return `<section class="hero">

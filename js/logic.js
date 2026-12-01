@@ -348,13 +348,20 @@ export function scheduleToday(state, date = new Date()) {
   return { kind: "none" };
 }
 
-// The 7 days ending today, oldest first: { dow: 0-6 (Sun=0), today, done } (done = at least one session started that local day).
-export function weekStrip(sessions, now) {
+// The current calendar week, first = first day of the week (0 Sun .. 6 Sat): { dow, today, done, future }.
+// Days after today are future: shown dimmed and never done.
+export function weekStrip(sessions, now, first = 1) {
   const days = new Set(sessions.map((s) => localDate(new Date(s.startedAt))));
+  const today = localDate(new Date(now));
+  const start = new Date(now);
+  start.setHours(12, 0, 0, 0);
+  start.setDate(start.getDate() - ((start.getDay() - first + 7) % 7));
   return Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(now);
-    d.setDate(d.getDate() - (6 - i));
-    return { dow: d.getDay(), today: i === 6, done: days.has(localDate(d)) };
+    const d = new Date(start);
+    d.setDate(d.getDate() + i);
+    const k = localDate(d);
+    const future = k > today;
+    return { dow: d.getDay(), today: k === today, done: !future && days.has(k), future };
   });
 }
 

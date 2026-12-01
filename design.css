@@ -198,6 +198,9 @@ h3 {
 .strip .day.today {
   opacity: 1;
 }
+.strip .day.future {
+  opacity: 0.4;
+}
 .hero .btn {
   background: var(--on-accent);
   color: var(--accent);
