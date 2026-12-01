@@ -1,5 +1,5 @@
 // Shared words and shell strings (tabs, banners, sheets, errors, Help). Owner: common area.
-export const addressesUser = ["help.install.body","help.plan.body","help.workout.body","help.supersets.body","help.heavier.body","help.extras.body","help.progress.body","help.sync.body","help.backup.body","help.sharing.body","friendly.offline","app.calRefused","app.overwriteAsk"]; // Help bodies talk to the reader
+export const addressesUser = ["help.install.body","help.plan.body","help.workout.body","help.supersets.body","help.heavier.body","help.extras.body","help.settings.body","help.progress.body","help.sync.body","help.backup.body","help.sharing.body","friendly.offline","app.calRefused","app.overwriteAsk"]; // Help bodies talk to the reader
 export default {
   "muscle.Chest": "Chest",
   "muscle.Back": "Back",
@@ -60,9 +60,9 @@ export default {
       <li>After each set, tap the <b>✓</b> to confirm it.</li>
       <li>To change a number, tap it and type. A weight you type on the first set is copied to the sets below it.</li>
       <li>Want to remember something, like the seat setting? Type it in the note box. It shows again next time.</li>
-      <li>Machine taken? On the exercise, tap <b>Swap exercise</b> to switch to a similar one. Ones you picked before show <b>★ Usual</b>.</li>
+      <li>Machine taken? On the exercise, tap <b>Swap exercise</b>. The app lists up to 5 close matches: the same muscle and a similar move. Ones you picked before show <b>★ Usual</b>. Tap <b>Show all</b> to see every exercise for that muscle. Tick <b>Also change it in my plan</b> to swap it in your plan too.</li>
       <li>Plank and other holds count time, not reps. Tap <b>▶</b> on a set to time it, and <b>■</b> to stop. Or type the seconds. Your own exercises can count time too (Plan, Your exercises).</li>
-      <li>When all sets are ticked, tap <b>Next</b> to go to the next exercise, or <b>Done, back to list</b>.</li>
+      <li>When all sets are ticked, tap <b>Next</b> to go to the next exercise, or <b>Done, back to list</b>. No rest starts after the very last set of the workout.</li>
       <li>At the end, tap <b>Finish workout</b>.</li>
     </ol>`,
   "help.supersets.title": "Supersets (optional)",
@@ -80,11 +80,33 @@ export default {
     <p>It is only a suggestion. Use the weight that feels right.</p>`,
   "help.extras.title": "Rest timer, photos, sound",
   "help.extras.sub": "Small helpers while you train.",
-  "help.extras.body": `<p><b>Rest timer:</b> after you tick a set, a countdown starts. Tap <b>−15s</b> or <b>+15s</b> to change it, or <b>Skip</b>. Set its length in <b>Plan</b>, then <b>Settings</b>.</p>
+  "help.extras.body": `<p><b>Rest timer:</b> after you tick a set, a countdown starts. It sits on the page, under your sets, and scrolls with them. Tap <b>−15s</b> or <b>+15s</b> to change it, or <b>Skip</b>. After the last set of the workout no rest starts. Set its length in <b>Plan</b>, then <b>Settings</b>.</p>
     <p><b>Rest-over sound:</b> in <b>Settings</b> you can record your own sound or pick an audio file. Turn on <b>Rest alert when I leave the app</b> to get a notification when rest ends and the phone is locked or the app is closed. It needs internet (Wi-Fi is fine) and uses the phone's normal notification sound. If your connection was weak when you skipped a rest, that alert may still arrive.</p>
+    <p><b>Pictures:</b> each exercise has a line drawing with two frames, the start and the end of the move. They fade into each other. Turn them off with <b>Show exercise photos</b> in <b>Settings</b>.</p>
     <p><b>Your own photo or video:</b> on an exercise you added yourself, tap <b>Add photo or video</b>.</p>
     <p><b>Plates per side:</b> for bar exercises the app shows which plates to put on each side.</p>
     <p><b>New best:</b> a 🏆 shows when a set is heavier than ever, or has more reps than ever at that weight. When you finish, you see a short summary with your new bests.</p>`,
+  "help.settings.title": "Settings, one by one",
+  "help.settings.sub": "Look, language, rest, photos and more.",
+  "help.settings.body": `<p>Go to <b>Plan</b>, then open <b>Settings</b>. Every change saves at once, and syncs if sync is on.</p>
+    <ul>
+      <li><b>Appearance:</b> <b>Mode</b> is Light, Dark or Match phone. <b>Theme</b> is Lime, Violet, Red, Blue, Orange, Light or Custom. For Custom, pick any colour with the colour picker or tap a swatch. The app chooses black or white for the text on buttons so it stays easy to read, and nudges a colour that would be hard to see on the background. <b>Reset to Lime</b> brings back the default. Lime is the default look, and you can change it any time.</li>
+      <li><b>Language / שפה:</b> Auto (phone), English or עברית. The words, and the direction of the screen, change at once. Your data and exercise names stay as they are. In Hebrew, <b>Wording</b> sets how the app speaks to you: Neutral, Male or Female.</li>
+      <li><b>Show exercise photos:</b> turns the pictures on or off everywhere. Each picture has two frames, the start and the end of the move, and they fade into each other. On an exercise, the <b>Show picture</b> and <b>Show how-to</b> ticks show or hide the picture and the written steps.</li>
+      <li><b>Body-weight suggestions:</b> the "add a rep or two" tips on push-ups and similar moves.</li>
+      <li><b>Stuck reminder:</b> a gentle note when your numbers stayed the same for 3 workouts.</li>
+      <li><b>Rest between sets:</b> minutes and seconds. 0:00 turns the rest timer off.</li>
+      <li><b>Rest alert when I leave the app:</b> a notification when rest ends and the app is closed or the phone is locked.</li>
+      <li><b>Rest-over sound:</b> the chime that plays when rest ends while the app is open. Record your own or choose a file.</li>
+    </ul>
+    <p>More choices live in other parts of Plan:</p>
+    <ul>
+      <li><b>Default sets and reps:</b> Strength, Build muscle or Endurance. New exercises start with these sets and reps.</li>
+      <li><b>Weekly schedule:</b> your training days. <b>Show my training days in my calendar</b> puts them in Apple or Google Calendar.</li>
+      <li><b>Plate sizes:</b> the plates your gym has, so the plate line is right.</li>
+      <li><b>Backup and export:</b> save a backup file or load one. See "Backup file".</li>
+      <li><b>People:</b> <b>Your name for others</b> and <b>Show my body weight to my coach</b>. See "Coach and friends".</li>
+    </ul>`,
   "help.progress.title": "History, Muscles, Body weight",
   "help.progress.sub": "See how you are doing.",
   "help.progress.body": `<p><b>History:</b> every past workout. Tap one to fix a mistake. Tap an exercise name for its chart.</p>

@@ -69,6 +69,12 @@ const sections = () => [
     t("help.extras.body"),
   ],
   [
+    "settings",
+    t("help.settings.title"),
+    t("help.settings.sub"),
+    t("help.settings.body"),
+  ],
+  [
     "progress",
     t("help.progress.title"),
     t("help.progress.sub"),
