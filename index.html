@@ -40,10 +40,10 @@
       try {
         var st = JSON.parse(localStorage.getItem("gymtracker.v1")).settings;
         window.gymTheme(st.theme);
-        window.gymLang(st.lang);
+        window.gymLang(st.lang == null ? "en" : st.lang);
       } catch (e) {
         window.gymTheme();
-        window.gymLang();
+        window.gymLang("auto");
       }
     </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />

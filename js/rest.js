@@ -112,8 +112,8 @@ function build() {
       <div class="rest-time" aria-live="off">0:00</div>
       <div class="rest-msg" aria-live="polite"></div>
       <div class="rest-btns">
-        <button type="button" data-d="-15">${ltr(t("rest.minus15"))}</button>
-        <button type="button" data-d="15">${ltr(t("rest.plus15"))}</button>
+        <button type="button" data-d="-15">${t("rest.minus15")}</button>
+        <button type="button" data-d="15">${t("rest.plus15")}</button>
         <button type="button" data-d="0">${t("rest.skip")}</button>
       </div>
     </div>`;

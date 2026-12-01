@@ -816,7 +816,7 @@ function languageHtml(settings) {
     `<div class="seg">${opts.map(([m, l]) => `<button class="chip" data-act="${act}" data-mode="${m}" aria-pressed="${cur === m}">${l}</button>`).join("")}</div>`;
   const langRow = `<div class="setting-group" role="group" aria-label="Language / שפה">
     <div>Language / שפה</div>
-    ${seg("lang", settings.lang ?? "auto", [["auto", tr("settings.lang.auto")], ["en", "English"], ["he", "עברית"]])}
+    ${seg("lang", settings.lang ?? "en", [["auto", tr("settings.lang.auto")], ["en", "English"], ["he", "עברית"]])}
   </div>`;
   if (lang() !== "he") return langRow;
   return `${langRow}<div class="setting-group" role="group" aria-label="${esc(tr("settings.wording"))}">

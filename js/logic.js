@@ -7,8 +7,8 @@ import { ltr, ltrText, t, tk } from "./i18n/index.js";
 // n is already formatted. *Text for textContent / aria-label, *Html for html (n holds no markup).
 export const kgText = (n) => ltrText(t("logic.kg", { n }));
 export const kgHtml = (n) => ltr(t("logic.kg", { n }));
-export const minText = (n) => ltrText(t("logic.min", { n }));
-export const minHtml = (n) => ltr(t("logic.min", { n }));
+export const minText = (n) => t("logic.min", { n: ltrText(String(n)) });
+export const minHtml = (n) => t("logic.min", { n: ltr(String(n)) });
 // Equipment name for display ("body only" etc.); anything else stays as stored.
 export const equipName = (v) => {
   const s = tk("equip", v);

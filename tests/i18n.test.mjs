@@ -42,7 +42,7 @@ test("t: gender variants fall back to the neutral key", () => {
 
 test("resolveLang: auto follows the phone, explicit wins, Hebrew needs the flag", () => {
   assert.equal(resolveLang("auto", "he-IL", true), "he");
-  assert.equal(resolveLang(undefined, "he", true), "he");
+  assert.equal(resolveLang(undefined, "he", true), "en"); // saved before Hebrew existed
   assert.equal(resolveLang("auto", "en-US", true), "en");
   assert.equal(resolveLang("en", "he-IL", true), "en");
   assert.equal(resolveLang("he", "en-US", true), "he");
@@ -92,9 +92,9 @@ function boot(settings, { search = "?he=1", navLang = "en-US" } = {}) {
 test("head script sets html lang and dir (Hebrew only with the flag)", () => {
   assert.deepEqual([boot({ lang: "he" }).lang, boot({ lang: "he" }).dir], ["he", "rtl"]);
   assert.deepEqual([boot({ lang: "en" }, { navLang: "he-IL" }).lang, boot({ lang: "en" }).dir], ["en", "ltr"]);
-  assert.equal(boot({}, { navLang: "he-IL" }).dir, "rtl"); // auto
-  assert.equal(boot({}, { search: "", navLang: "en-US" }).dir, "ltr"); // English phone, auto: English
-  assert.equal(boot({}, { search: "", navLang: "he-IL" }).dir, "rtl"); // Hebrew phone, auto: Hebrew
+  assert.equal(boot({ lang: "auto" }, { navLang: "he-IL" }).dir, "rtl"); // auto
+  assert.equal(boot({ lang: "auto" }, { search: "", navLang: "en-US" }).dir, "ltr"); // English phone, auto: English
+  assert.equal(boot({ lang: "auto" }, { search: "", navLang: "he-IL" }).dir, "rtl"); // Hebrew phone, auto: Hebrew
   assert.equal(boot(null).lang, "en");
 });
 
@@ -138,4 +138,14 @@ test("every muscle, goal and equipment value has a key", () => {
 
 test("every plural value has one and other", () => {
   for (const [k, v] of Object.entries(en)) if (v && typeof v === "object") assert.ok(typeof v.one === "string" && typeof v.other === "string", k);
+});
+
+// Owner: "My app stays in English after the update even though my phone is in Hebrew."
+test("existing app without a saved language stays English on a Hebrew phone; new installs follow the phone", async () => {
+  const { emptyState } = await import("../js/store.js");
+  assert.equal(resolveLang(undefined, "he-IL", true), "en");
+  assert.equal(resolveLang("auto", "he-IL", true), "he");
+  assert.equal(boot({}, { navLang: "he-IL" }).dir, "ltr");
+  assert.equal(boot(null, { navLang: "he-IL" }).dir, "rtl");
+  assert.equal(emptyState().settings.lang, "auto");
 });

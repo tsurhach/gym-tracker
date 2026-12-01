@@ -1498,6 +1498,10 @@ details.help .sec-body li {
 [dir="rtl"] .xmain[aria-expanded="true"] .xchev {
   transform: rotate(-90deg);
 }
+/* Section arrows: closed points left in RTL (open still points down). */
+[dir="rtl"] details.sec:not([open]) > summary::after {
+  transform: rotate(135deg);
+}
 /* Numbers, units, timers and charts keep left-to-right order (never mirrored). */
 .ltr,
 [dir="rtl"] input[inputmode="numeric"],

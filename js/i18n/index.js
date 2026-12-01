@@ -12,6 +12,7 @@ export const GENDERS = ["neutral", "male", "female"];
 
 // settings.lang + the phone's language -> "en" | "he". Unknown/missing = auto; Hebrew only when enabled.
 export function resolveLang(setting, navLang = "", enabled = heEnabled()) {
+  if (setting == null) return "en"; // saved before Hebrew existed: stays English. New installs save "auto".
   const pick = setting === "en" || setting === "he" ? setting : String(navLang).toLowerCase().startsWith("he") ? "he" : "en";
   return pick === "he" && enabled ? "he" : "en";
 }

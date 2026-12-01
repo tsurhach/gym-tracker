@@ -8,7 +8,7 @@ export const CORRUPT_KEY = "gymtracker.corrupt";
 export function emptyState() {
   return {
     version: 1,
-    settings: { goal: "muscle", showPhotos: true, lastExportAt: null },
+    settings: { goal: "muscle", showPhotos: true, lastExportAt: null, lang: "auto" },
     customExercises: [],
     workouts: [],
     active: null,
@@ -209,7 +209,7 @@ export function createStore(storage) {
         const parsed = JSON.parse(raw);
         if (isValidState(parsed)) {
           for (const w of parsed.workouts) w.id ??= crypto.randomUUID();
-          // Unknown language or wording values count as "not set" (Auto / neutral).
+          // Unknown language values are deleted and so count as English (a missing lang = saved before Hebrew existed); unknown wording counts as neutral.
           if (parsed.settings.lang !== undefined && !["auto", "en", "he"].includes(parsed.settings.lang)) delete parsed.settings.lang;
           if (parsed.settings.gender !== undefined && !["neutral", "male", "female"].includes(parsed.settings.gender)) delete parsed.settings.gender;
           snap = snapshotOf(parsed);

@@ -50,7 +50,7 @@ test("constants and emptyState", () => {
   assert.equal(CORRUPT_KEY, "gymtracker.corrupt");
   assert.deepEqual(emptyState(), {
     version: 1,
-    settings: { goal: "muscle", showPhotos: true, lastExportAt: null },
+    settings: { goal: "muscle", showPhotos: true, lastExportAt: null, lang: "auto" },
     customExercises: [],
     workouts: [],
     active: null,

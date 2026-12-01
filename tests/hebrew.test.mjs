@@ -120,7 +120,7 @@ test("index.html head script HE_READY equals the exported flag", () => {
 });
 
 test("Help: every bold UI label equals the real value of the key it names (English and Hebrew)", () => {
-  const strip = (s) => s.replace(/[:\s]+$/, "").trim();
+  const strip = (s) => s.replace(/[⁦⁩]/g, "").replace(/[:s]+$/, "").trim(); // bidi isolates are invisible
   const byValue = new Map(); // English value -> keys
   for (const [k, v] of Object.entries(en)) if (typeof v === "string" && !k.startsWith("help.")) (byValue.get(strip(v.replace(/<[^>]+>/g, ""))) ?? byValue.set(strip(v.replace(/<[^>]+>/g, "")), []).get(strip(v.replace(/<[^>]+>/g, "")))).push(k);
   const bolds = (s) => [...s.matchAll(/<b>(.*?)<\/b>/g)].map((m) => strip(m[1]));

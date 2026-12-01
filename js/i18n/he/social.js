@@ -126,7 +126,7 @@ export default {
   "cal.offline": "אין חיבור לשרת. כדאי לנסות שוב כשיש אינטרנט.",
   "cal.tip1": "היומן לא שולח תזכורות מעצמו. כדי לקבל התראות:",
   "cal.tip2":
-    "iPhone: הגדרות ← יומן ← זמני התראה כברירת מחדל (Settings → Calendar → Default Alert Times), או לוחצים על האירוע ← התראה.",
+    "iPhone: הגדרות ← לוח שנה ← זמני התראה כברירת מחדל (Settings → Calendar → Default Alert Times), או לוחצים על האירוע ← התראה.",
   "cal.tip3": "Google Calendar: ייתכן שאי אפשר להגדיר התראות ליומן מקושר.",
   "cal.tip4": "Outlook: האירוע ← תזכורת.",
   "cal.show": "הצגת ימי האימון שלי ביומן",
