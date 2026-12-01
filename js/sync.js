@@ -58,6 +58,11 @@ export function merge(local, remote) {
     ...newer(local.settings, remote.settings, settingsSig),
     lastExportAt: local.settings.lastExportAt ?? null,
   };
+  // goalLog (weekly-goal history) only grows: union by date, the winning settings' entry first on a clash.
+  const log = new Map();
+  const [lo, hi] = newer(local.settings, remote.settings, settingsSig) === local.settings ? [remote.settings, local.settings] : [local.settings, remote.settings];
+  for (const e of [...(lo.goalLog ?? []), ...(hi.goalLog ?? [])]) if (e?.from) log.set(e.from, e);
+  if (log.size) out.settings.goalLog = [...log.values()].sort((p, q) => p.from.localeCompare(q.from));
   // Photo and sound references: per key the later one wins; { id: null } is a delete.
   if (local.mediaRefs || remote.mediaRefs) {
     out.mediaRefs = {};

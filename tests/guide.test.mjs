@@ -39,11 +39,12 @@ const DOC = {
   plates: ["plan.sec.plates"],
   shareName: ["people.yourName"],
   shareWeight: ["people.showWeight"],
+  weekStart: ["plan.set.weekstart"],
   lastExportAt: ["plan.sec.backup"],
   backupNudgeDismissedAt: ["plan.sec.backup"],
 };
 // Not something the owner sets: bookkeeping or the old light/dark value (now appearance.mode).
-const INTERNAL = new Set(["theme", "updatedAt", "timedFixed"]);
+const INTERNAL = new Set(["theme", "updatedAt", "timedFixed", "goalLog"]);
 
 function settingsKeysInCode() {
   const keys = new Set(Object.keys(emptyState().settings));

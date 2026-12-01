@@ -72,3 +72,53 @@ test("fonts: Hebrew titles use Heebo with no uppercase or letter-spacing", () =>
   assert.match(rule, /text-transform:\s*none/);
   assert.match(rule, /letter-spacing:\s*0/);
 });
+
+test("streak: raising the schedule from 3 to 4 days mid-streak does not break the past weeks that met 3", async () => {
+  const { weekChip, goalAt, noteGoal } = await import("../js/logic.js");
+  const at = (y, m, d) => new Date(y, m - 1, d, 10).getTime();
+  const now = at(2026, 12, 2); // Wednesday
+  const days = { 1: "next", 3: "next", 5: "next" };
+  const state = { settings: { schedule: { days } }, workouts: [{}] };
+  noteGoal(state, at(2026, 11, 2)); // goal 3 saved a month ago
+  days[6] = "next"; // now 4 days a week
+  assert.equal(noteGoal(state, at(2026, 12, 2)), true);
+  assert.deepEqual(state.settings.goalLog, [{ from: "2026-11-02", goal: 3 }, { from: "2026-12-02", goal: 4 }]);
+  const wk = (mon) => [mon, mon + 1, mon + 2].map((d) => ({ startedAt: at(2026, 11, d) }));
+  const sessions = [...wk(9), ...wk(16), ...wk(23), { startedAt: at(2026, 12, 1) }];
+  assert.deepEqual(weekChip(sessions, now, goalAt(state, 1), 1), { kind: "weeks", n: 3 });
+  // the new goal of 4 applies to this week: 3 days is not enough yet, 4 is
+  const three = [...sessions, { startedAt: at(2026, 12, 2) }, { startedAt: at(2026, 11, 30) }];
+  assert.deepEqual(weekChip(three, now, goalAt(state, 1), 1), { kind: "weeks", n: 3 });
+  assert.deepEqual(weekChip([...three, { startedAt: at(2026, 12, 3) }], at(2026, 12, 3), goalAt(state, 1), 1), { kind: "weeks", n: 4 });
+});
+
+test("week start: a Sunday-start locale counts Sun-Sat, a Monday-start locale Mon-Sun, the manual override wins over Auto", async () => {
+  const { firstDayOf, weekChip } = await import("../js/logic.js");
+  const at = (y, m, d) => new Date(y, m - 1, d, 10).getTime();
+  assert.equal(firstDayOf({}, "he-IL"), 0);
+  assert.equal(firstDayOf({}, "en-US"), 0);
+  assert.equal(firstDayOf({}, "de-DE"), 1);
+  assert.equal(firstDayOf({}, "en-GB"), 1);
+  assert.equal(firstDayOf({}, ""), 1); // nothing known: Monday
+  assert.equal(firstDayOf({ weekStart: "mon" }, "he-IL"), 1);
+  assert.equal(firstDayOf({ weekStart: "sun" }, "de-DE"), 0);
+  assert.equal(firstDayOf({ weekStart: "auto" }, "he-IL"), 0);
+  // Sun 29 Nov, Mon 30 Nov, Tue 1 Dec with goal 3, now = Wed 2 Dec
+  const s = [at(2026, 11, 29), at(2026, 11, 30), at(2026, 12, 1)].map((startedAt) => ({ startedAt }));
+  const now = at(2026, 12, 2);
+  assert.deepEqual(weekChip(s, now, 3, 0), { kind: "weeks", n: 1 }); // Sun-Sat: all three in this week
+  assert.deepEqual(weekChip(s, now, 3, 1), { kind: "days", n: 2 }); // Mon-Sun: Sunday belongs to last week
+});
+
+test("sync: goalLog survives a merge from an older device", async () => {
+  const { merge } = await import("../js/sync.js");
+  const { emptyState } = await import("../js/store.js");
+  const mk = (settings) => ({ ...emptyState(), settings: { ...emptyState().settings, ...settings } });
+  const mine = mk({ updatedAt: 9, goalLog: [{ from: "2026-11-02", goal: 3 }, { from: "2026-12-02", goal: 4 }] });
+  const older = mk({ updatedAt: 5 }); // never had a goalLog
+  assert.deepEqual(merge(mine, older).state.settings.goalLog, mine.settings.goalLog);
+  const olderBack = merge(older, mine).state.settings.goalLog; // the old device pulls from the new one
+  assert.deepEqual(olderBack, mine.settings.goalLog);
+  const other = mk({ updatedAt: 12, goalLog: [{ from: "2026-11-02", goal: 3 }, { from: "2026-11-20", goal: 2 }] });
+  assert.deepEqual(merge(mine, other).state.settings.goalLog.map((e) => e.from), ["2026-11-02", "2026-11-20", "2026-12-02"]);
+});

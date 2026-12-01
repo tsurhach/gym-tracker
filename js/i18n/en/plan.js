@@ -295,6 +295,11 @@ export default {
   "plan.set.bodyadvice": "Body-weight suggestions",
   "plan.set.bodyadvice.sub":
     'Tips like "add a rep or two" on push-ups and other body-weight moves.',
+  "plan.set.weekstart": "Week starts on",
+  "plan.set.weekstart.auto": "Auto (phone)",
+  "plan.set.weekstart.sun": "Sunday",
+  "plan.set.weekstart.mon": "Monday",
+  "plan.set.weekstart.sub": "Sets which days make up a week for your streak. Auto follows your phone's region.",
   "plan.set.stuck": "Stuck reminder",
   "plan.set.stuck.sub":
     "A gentle note when your numbers have stayed the same for {n} workouts.",

@@ -1,5 +1,5 @@
 import { MUSCLES } from "../constants.js";
-import { kgHtml, minHtml, muscleName, muscleTally, nextWorkoutId, scheduleToday, weekChip, weeklyGoal, weekStrip } from "../logic.js";
+import { kgHtml, minHtml, muscleName, muscleTally, nextWorkoutId, scheduleToday, firstDayOf, goalAt, weekChip, weekStrip } from "../logic.js";
 import { t, weekday } from "../i18n/index.js";
 import { discardSession, startSession } from "../session.js";
 import { confirmSheet, esc, fmtKg, preloadPictures } from "../ui.js";
@@ -16,7 +16,7 @@ const dayLetter = (d) => {
 
 // Accent card: streak chip, the day's workout, the last 7 days, and the start button inside it.
 function hero(state, now, head, name, meta, action) {
-  const chip = weekChip(state.sessions, now, weeklyGoal(state));
+  const chip = weekChip(state.sessions, now, goalAt(state, firstDayOf(state.settings)), firstDayOf(state.settings));
   const n = chip.n;
   const strip = weekStrip(state.sessions, now)
     .map(

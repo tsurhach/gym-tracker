@@ -380,6 +380,7 @@ export function render(root, ctx) {
       tr("plan.sec.settings"),
       `<div class="setting-group" data-appearance role="group" aria-label="${tr("plan.set.appearance")}">${appearanceHtml(settings)}</div>
       ${languageHtml(settings)}
+      ${weekStartHtml(settings)}
       <label class="setting">${tr("plan.set.photos")}
         <input type="checkbox" data-field="showPhotos"${settings.showPhotos ? " checked" : ""} />
       </label>
@@ -458,6 +459,12 @@ export function render(root, ctx) {
     if (!t) return;
     const { w, xi } = find(t);
     switch (t.dataset.act) {
+      case "weekstart": {
+        if (t.dataset.mode === "auto") delete settings.weekStart;
+        else settings.weekStart = t.dataset.mode;
+        await ctx.save();
+        return;
+      }
       case "lang":
       case "gender": {
         settings[t.dataset.act] = t.dataset.mode;
@@ -910,6 +917,15 @@ function applyField(ctx, t) {
 }
 
 // Language (always bilingual, so a wrong language can be undone) and, in Hebrew, the wording choice. Hidden until Hebrew is enabled.
+function weekStartHtml(settings) {
+  const cur = settings.weekStart ?? "auto";
+  return `<div class="setting-group" role="group" aria-label="${tr("plan.set.weekstart")}">
+    <div>${tr("plan.set.weekstart")}</div>
+    <div class="seg">${[["auto", "plan.set.weekstart.auto"], ["sun", "plan.set.weekstart.sun"], ["mon", "plan.set.weekstart.mon"]].map(([m, k]) => `<button class="chip" data-act="weekstart" data-mode="${m}" aria-pressed="${cur === m}">${tr(k)}</button>`).join("")}</div>
+    <p class="muted small">${tr("plan.set.weekstart.sub")}</p>
+  </div>`;
+}
+
 function languageHtml(settings) {
   if (!heEnabled()) return "";
   const seg = (act, cur, opts) =>

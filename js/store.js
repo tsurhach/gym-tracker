@@ -123,6 +123,15 @@ export function isValidState(o) {
     typeof o.settings.shareWeight !== "boolean"
   )
     return false;
+  // Weekly-goal history and first day of the week (both optional; junk is dropped on load).
+  if (
+    o.settings.goalLog !== undefined &&
+    !(
+      Array.isArray(o.settings.goalLog) &&
+      o.settings.goalLog.every((e) => isObj(e) && str(e.from) && Number.isInteger(e.goal))
+    )
+  )
+    return false;
   // Calendar subscription (optional): feed id + write token, and the person's time choice. Extra keys are tolerated.
   const cal = o.settings.calendar;
   if (
@@ -250,6 +259,8 @@ export function createStore(storage) {
             !isObj(parsed.settings.appearance)
           )
             delete parsed.settings.appearance; // applyTheme ignores unknown values inside
+          if (![undefined, "auto", "sun", "mon"].includes(parsed.settings.weekStart))
+            delete parsed.settings.weekStart;
           if (
             parsed.settings.gender !== undefined &&
             !["neutral", "male", "female"].includes(parsed.settings.gender)

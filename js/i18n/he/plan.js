@@ -260,6 +260,11 @@ export default {
   "plan.set.bodyadvice": "הצעות בתרגילי משקל גוף",
   "plan.set.bodyadvice.sub":
     'טיפים כמו "להוסיף חזרה או שתיים" בשכיבות סמיכה ובשאר תרגילי משקל הגוף.',
+  "plan.set.weekstart": "השבוע מתחיל ב",
+  "plan.set.weekstart.auto": "אוטומטי (טלפון)",
+  "plan.set.weekstart.sun": "ראשון",
+  "plan.set.weekstart.mon": "שני",
+  "plan.set.weekstart.sub": "קובע אילו ימים הם שבוע לצורך הרצף. אוטומטי הולך לפי האזור של הטלפון.",
   "plan.set.stuck": "תזכורת כשנתקעים",
   "plan.set.stuck.sub": "הערה עדינה כשהמספרים לא זזים {n} אימונים ברצף.",
   "plan.set.rest": "מנוחה בין סטים",

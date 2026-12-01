@@ -1,5 +1,5 @@
 import { appearanceOf, createStore } from "./store.js";
-import { libraryView } from "./logic.js";
+import { libraryView, noteGoal } from "./logic.js";
 import { fixTimedPlans, linkCustomsToLibrary } from "./migrate.js";
 import { allMediaKeys } from "./media.js";
 import { confirmSheet, esc, preloadPictures, showBanner } from "./ui.js";
@@ -175,6 +175,7 @@ async function main() {
       }
     } catch {}
   }
+  if (loaded.kept && !loaded.recovered && noteGoal(loaded.state)) store.save(loaded.state);
   let blocked = false; // unreadable data that could not be set aside: no save until confirmed
 
   const ctx = {
@@ -200,6 +201,7 @@ async function main() {
         return false;
       }
       blocked = false;
+      noteGoal(ctx.state);
       const saved = store.save(ctx.state, { resetSnapshot });
       if (!saved) {
         showBanner(

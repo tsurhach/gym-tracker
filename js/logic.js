@@ -358,6 +358,66 @@ export function weekStrip(sessions, now) {
   });
 }
 
+// First day of the week (0 Sun .. 6 Sat): the Settings choice, else the phone's region (Intl weekInfo), else by region, else Monday.
+// A web app cannot read iOS Calendar's own "Start week on" setting, so Auto follows the phone's region.
+const SUN_REGIONS = "US CA MX BR JP IL KR TW HK IN PH ZA SA CO PE VE PA DO GT HN NI SV PR".split(" ");
+export function firstDayOf(settings, locale = globalThis.navigator?.language) {
+  if (settings?.weekStart === "sun") return 0;
+  if (settings?.weekStart === "mon") return 1;
+  try {
+    const loc = new Intl.Locale(locale);
+    const info = loc.getWeekInfo?.() ?? loc.weekInfo;
+    if (info && Number.isInteger(info.firstDay)) return info.firstDay % 7;
+    const region = loc.maximize().region;
+    if (["EG", "AF", "IR"].includes(region)) return 6;
+    if (SUN_REGIONS.includes(region)) return 0;
+  } catch {}
+  return 1;
+}
+
+const goalEntries = (state) =>
+  (Array.isArray(state?.settings?.goalLog) ? state.settings.goalLog : [])
+    .filter((e) => e && /^\d{4}-\d\d-\d\d$/.test(e.from) && Number.isInteger(e.goal) && e.goal > 0)
+    .sort((p, q) => p.from.localeCompare(q.from));
+
+// Remember a change of the weekly goal (settings.goalLog = [{ from: "YYYY-MM-DD", goal }]). Call before every save; true when it wrote.
+export function noteGoal(state, now = Date.now()) {
+  if (!state?.settings) return false;
+  const g = weeklyGoal(state);
+  const log = goalEntries(state);
+  const today = localDate(new Date(now));
+  const last = log[log.length - 1];
+  if (last?.goal === g) return false;
+  if (last?.from === today) {
+    last.goal = g;
+    if (log.length > 1 && log[log.length - 2].goal === g) log.pop();
+  } else log.push({ from: today, goal: g });
+  state.settings.goalLog = log;
+  return true;
+}
+
+const weekStartOf = (ms, first) => {
+  const d = new Date(ms);
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() - first + 7) % 7));
+  return d;
+};
+
+// goalOf(weekStart "YYYY-MM-DD") = the goal in force when that week started. A change counts from the week it was made in,
+// so earlier weeks keep the goal they had. Weeks before the first entry use the first entry's goal.
+export function goalAt(state, first = 1) {
+  const log = goalEntries(state);
+  if (!log.length) return () => weeklyGoal(state);
+  return (ws) => {
+    let g = log[0].goal;
+    for (const e of log) {
+      const [y, m, d] = e.from.split("-").map(Number);
+      if (localDate(weekStartOf(new Date(y, m - 1, d).getTime(), first)) <= ws) g = e.goal;
+    }
+    return g;
+  };
+}
+
 // Weekly goal = training days in the weekly schedule; no schedule = one per workout in the plan (max 7); none = 1.
 export function weeklyGoal(state) {
   const raw = state?.settings?.schedule?.days;
@@ -369,32 +429,29 @@ export function weeklyGoal(state) {
   return Math.max(1, Math.min(7, sched || plan));
 }
 
-// Today chip. Days trained this week until the goal is hit; then weeks in a row (Monday to Sunday, local) that met the goal.
-// The current week only counts once it is met, but is never "broken" while it is still running. A past week below goal ends the run.
-// -> { kind: "days" | "weeks", n } (n 0 = show nothing)
-export function weekChip(sessions, now, goal) {
-  const monday = (ms) => {
-    const d = new Date(ms);
-    d.setHours(12, 0, 0, 0);
-    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-    return d;
-  };
+// Today chip. Days trained this week until the goal is hit; then weeks in a row (first = first day of the week, local) that met the goal.
+// goal = a number or goalAt(...). The current week only counts once it is met, but is never "broken" while it is still running.
+// A past week below its goal ends the run. -> { kind: "days" | "weeks", n } (n 0 = show nothing)
+export function weekChip(sessions, now, goal, first = 1) {
+  const goalOf = typeof goal === "function" ? goal : () => goal;
   const perWeek = new Map();
   for (const s of sessions) {
-    const k = localDate(monday(s.startedAt));
+    const k = localDate(weekStartOf(s.startedAt, first));
     if (!perWeek.has(k)) perWeek.set(k, new Set());
     perWeek.get(k).add(localDate(new Date(s.startedAt)));
   }
   const days = (d) => perWeek.get(localDate(d))?.size || 0;
-  const d = monday(now);
+  const met = (d) => days(d) >= goalOf(localDate(d));
+  const d = weekStartOf(now, first);
   const thisWeek = days(d);
+  const thisMet = met(d);
   let n = 0;
   d.setDate(d.getDate() - 7);
-  while (days(d) >= goal) {
+  while (met(d)) {
     n++;
     d.setDate(d.getDate() - 7);
   }
-  if (thisWeek >= goal) return { kind: "weeks", n: n + 1 };
+  if (thisMet) return { kind: "weeks", n: n + 1 };
   return n ? { kind: "weeks", n } : { kind: "days", n: thisWeek };
 }
 
