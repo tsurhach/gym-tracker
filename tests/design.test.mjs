@@ -48,6 +48,10 @@ test("today chip: days trained this week until the week goal is hit, then weeks 
   assert.deepEqual(chip([...met(9), ...met(16), ...met(23), at(2026, 12, 1)]), { kind: "weeks", n: 3 });
   // a missed past week: back to days
   assert.deepEqual(chip([...met(9), at(2026, 11, 17), ...met(23).slice(0, 2), at(2026, 12, 1)]), { kind: "days", n: 1 });
+  // plan says Mon/Wed/Fri, user trains Mon/Thu/Sat (rest day used): the weekday does not matter, the streak holds
+  const plan = { settings: { schedule: { days: { 1: "next", 3: "next", 5: "next" } } }, workouts: [{}] };
+  const monThuSat = (mon) => [mon, mon + 3, mon + 5].map((d) => at(2026, 11, d));
+  assert.deepEqual(weekChip(s(...monThuSat(16), ...monThuSat(23), at(2026, 12, 1)), now, weeklyGoal(plan)), { kind: "weeks", n: 2 });
   // goal comes from the weekly schedule, else the plan
   assert.equal(weeklyGoal({ settings: { schedule: { days: { 1: "next", 3: "next", 5: "next" } } }, workouts: [{}, {}] }), 3);
   assert.equal(weeklyGoal({ settings: {}, workouts: [{}, {}] }), 2);
