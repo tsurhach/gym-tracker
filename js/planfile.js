@@ -444,7 +444,7 @@ const NEW_ALIASES = {
   "trx-row": ["suspension row","ring row"],
   "cable-shrug": ["cable shrugs","standing cable shrug"],
   "smith-machine-shrug": ["smith shrug"],
-  "lat-pulldown-machine": ["plate loaded pulldown","hammer strength pulldown","iso lateral pulldown"],
+  "lat-pulldown-machine": ["pulldown machine","pulldown - machine","machine pulldown","plate loaded pulldown","hammer strength pulldown","iso lateral pulldown"],
   "single-arm-cable-lateral-raise": ["cable side raise","one arm cable lateral raise","cable lateral raise behind"],
   "push-press": ["barbell push press"],
   "landmine-press": ["half kneeling landmine press","single arm landmine press"],

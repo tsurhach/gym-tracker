@@ -1,4 +1,5 @@
 import { createStore } from "./store.js";
+import { libraryView } from "./logic.js";
 import { fixTimedPlans, linkCustomsToLibrary } from "./migrate.js";
 import { allMediaKeys } from "./media.js";
 import { confirmSheet, esc, showBanner } from "./ui.js";
@@ -182,21 +183,7 @@ async function main() {
     lookup(id) {
       const e =
         byId.get(id) ?? ctx.state.customExercises.find((c) => c.id === id);
-      return (
-        e && {
-          id: e.id,
-          name: e.name,
-          primary: e.primary,
-          secondary: e.secondary ?? [],
-          images: e.images ?? 0,
-          img: byId.get(id)?.img,
-          ext: e.ext,
-          hint: exHint(e.id, e.hint),
-          howto: exHowto(e.id, e.howto),
-          equipment: e.equipment,
-          timed: e.timed === true,
-        }
-      );
+      return e && { ...libraryView(e, byId), hint: exHint(e.id, e.hint), howto: exHowto(e.id, e.howto) };
     },
     go(hash) {
       location.hash = hash;
