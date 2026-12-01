@@ -8,7 +8,13 @@ export const CORRUPT_KEY = "gymtracker.corrupt";
 export function emptyState() {
   return {
     version: 1,
-    settings: { goal: "muscle", showPhotos: true, lastExportAt: null, lang: "auto" },
+    settings: {
+      goal: "muscle",
+      showPhotos: true,
+      lastExportAt: null,
+      lang: "auto",
+      appearance: { mode: "dark", theme: "lime", accent: "#c8f04a" },
+    },
     customExercises: [],
     workouts: [],
     active: null,
@@ -79,7 +85,12 @@ export function isValidState(o) {
   // Photo and sound references used by sync: { [mediaKey]: { id: sealed-file id or null (deleted), updatedAt } }.
   if (
     o.mediaRefs !== undefined &&
-    !(isObj(o.mediaRefs) && Object.values(o.mediaRefs).every((m) => isObj(m) && (m.id === null || str(m.id)) && num(m.updatedAt)))
+    !(
+      isObj(o.mediaRefs) &&
+      Object.values(o.mediaRefs).every(
+        (m) => isObj(m) && (m.id === null || str(m.id)) && num(m.updatedAt),
+      )
+    )
   )
     return false;
   if (
@@ -105,8 +116,13 @@ export function isValidState(o) {
   if (o.settings.updatedAt !== undefined && !num(o.settings.updatedAt))
     return false;
   // Sharing (all optional): the name others see, and the one switch for body weight to a coach.
-  if (o.settings.shareName !== undefined && !str(o.settings.shareName)) return false;
-  if (o.settings.shareWeight !== undefined && typeof o.settings.shareWeight !== "boolean") return false;
+  if (o.settings.shareName !== undefined && !str(o.settings.shareName))
+    return false;
+  if (
+    o.settings.shareWeight !== undefined &&
+    typeof o.settings.shareWeight !== "boolean"
+  )
+    return false;
   // Calendar subscription (optional): feed id + write token, and the person's time choice. Extra keys are tolerated.
   const cal = o.settings.calendar;
   if (
@@ -115,8 +131,11 @@ export function isValidState(o) {
       isObj(cal) &&
       /^[A-Za-z0-9_-]{22}$/.test(cal.id) &&
       /^[A-Za-z0-9_-]{43}$/.test(cal.token) &&
-      (cal.time === null || (str(cal.time) && /^([01]\d|2[0-3]):[0-5]\d$/.test(cal.time))) &&
-      Number.isInteger(cal.mins) && cal.mins >= 15 && cal.mins <= 240 &&
+      (cal.time === null ||
+        (str(cal.time) && /^([01]\d|2[0-3]):[0-5]\d$/.test(cal.time))) &&
+      Number.isInteger(cal.mins) &&
+      cal.mins >= 15 &&
+      cal.mins <= 240 &&
       typeof cal.autoMins === "boolean" &&
       typeof cal.alarm === "boolean"
     )
@@ -125,7 +144,11 @@ export function isValidState(o) {
   if (o.swapCounts !== undefined && !isObj(o.swapCounts)) return false;
   if (
     o.workoutOrder !== undefined &&
-    !(isObj(o.workoutOrder) && Array.isArray(o.workoutOrder.ids) && (o.workoutOrder.updatedAt === undefined || num(o.workoutOrder.updatedAt)))
+    !(
+      isObj(o.workoutOrder) &&
+      Array.isArray(o.workoutOrder.ids) &&
+      (o.workoutOrder.updatedAt === undefined || num(o.workoutOrder.updatedAt))
+    )
   )
     return false;
   if (o.swapCounts?.updatedAt !== undefined && !num(o.swapCounts.updatedAt))
@@ -178,7 +201,10 @@ function snapshotOf(state, prev = null) {
   const ids = state.workouts.map((w) => w.id).filter(Boolean);
   m.order = sig(ids);
   if (prev && prev.order !== m.order)
-    state.workoutOrder = { ids, updatedAt: Math.max(now, (state.workoutOrder?.updatedAt ?? 0) + 1) };
+    state.workoutOrder = {
+      ids,
+      updatedAt: Math.max(now, (state.workoutOrder?.updatedAt ?? 0) + 1),
+    };
   // swapCounts is one small map, synced like settings (whole map, later edit wins); created on first swap.
   if (state.swapCounts) add("swapCounts", state.swapCounts, sig);
   for (const c of COLLECTIONS)
@@ -186,7 +212,11 @@ function snapshotOf(state, prev = null) {
   if (prev)
     for (const id of prev.keys())
       if (!m.has(id))
-        (state.deleted ??= {})[id] = Math.max(now, (prev.upd?.get(id) ?? 0) + 1, state.deleted?.[id] ?? 0);
+        (state.deleted ??= {})[id] = Math.max(
+          now,
+          (prev.upd?.get(id) ?? 0) + 1,
+          state.deleted?.[id] ?? 0,
+        );
   return m;
 }
 
@@ -210,8 +240,21 @@ export function createStore(storage) {
         if (isValidState(parsed)) {
           for (const w of parsed.workouts) w.id ??= crypto.randomUUID();
           // Unknown language values are deleted and so count as English (a missing lang = saved before Hebrew existed); unknown wording counts as neutral.
-          if (parsed.settings.lang !== undefined && !["auto", "en", "he"].includes(parsed.settings.lang)) delete parsed.settings.lang;
-          if (parsed.settings.gender !== undefined && !["neutral", "male", "female"].includes(parsed.settings.gender)) delete parsed.settings.gender;
+          if (
+            parsed.settings.lang !== undefined &&
+            !["auto", "en", "he"].includes(parsed.settings.lang)
+          )
+            delete parsed.settings.lang;
+          if (
+            parsed.settings.appearance !== undefined &&
+            !isObj(parsed.settings.appearance)
+          )
+            delete parsed.settings.appearance; // applyTheme ignores unknown values inside
+          if (
+            parsed.settings.gender !== undefined &&
+            !["neutral", "male", "female"].includes(parsed.settings.gender)
+          )
+            delete parsed.settings.gender;
           snap = snapshotOf(parsed);
           return { state: parsed, recovered: false, kept: true };
         }
@@ -254,7 +297,9 @@ const txt = (v) => (/^[=+\-@]/.test(String(v)) ? `'${v}` : v);
 // One row per confirmed set of finished workouts, for a spreadsheet.
 // timedOf(exerciseId): true when that exercise logs seconds in the reps column.
 export function exportCsv(state, timedOf = () => false) {
-  const rows = [["date", "workout", "exercise", "set", "weight_kg", "reps", "unit"]];
+  const rows = [
+    ["date", "workout", "exercise", "set", "weight_kg", "reps", "unit"],
+  ];
   for (const s of state.sessions)
     for (const e of s.entries)
       e.sets
@@ -278,7 +323,13 @@ export function importJson(text) {
   try {
     parsed = JSON.parse(text);
   } catch {}
-  if (!isValidState(parsed))
-    throw new Error(t("store.notBackup"));
+  if (!isValidState(parsed)) throw new Error(t("store.notBackup"));
   return parsed;
 }
+
+// The Appearance setting with every missing part filled in. A phone that saved only the old light/dark/auto `theme` keeps that mode.
+export const appearanceOf = (settings) => ({
+  mode: settings.appearance?.mode ?? settings.theme ?? "dark",
+  theme: settings.appearance?.theme ?? "lime",
+  accent: settings.appearance?.accent ?? "#c8f04a",
+});

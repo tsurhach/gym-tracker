@@ -9,23 +9,93 @@
     <meta name="theme-color" content="#0f1115" />
     <meta name="color-scheme" content="dark" />
     <script>
-      // Runs before first paint. Dark unless the saved setting says light or auto. Never throws.
-      window.gymTheme = function (mode) {
-        try {
-          var light =
-            mode === "light" ||
-            (mode === "auto" && matchMedia("(prefers-color-scheme: light)").matches);
-          var d = document, root = d.documentElement;
-          root.dataset.theme = light ? "light" : "dark";
-          var set = function (n, v) {
-            var m = d.querySelector('meta[name="' + n + '"]');
-            if (m) m.content = v;
+      // Appearance, applied before first paint (and again on every change). Never throws.
+      // appearance = { mode: auto|light|dark, theme: lime|violet|red|blue|orange|light|custom, accent: "#rrggbb" (custom only) }
+      (function () {
+        var DARK = { // bg, surface, surface2, text, muted, accent
+          lime: ["#0f1115", "#1a1d24", "#262a33", "#f2f3f5", "#9aa0ac", "#c8f04a"],
+          violet: ["#110e19", "#1b1627", "#281f3a", "#f4f1fa", "#a99fc0", "#a78bfa"],
+          red: ["#140e10", "#201619", "#2f2125", "#f6f1f2", "#b0a0a4", "#ff4d5a"],
+          blue: ["#0b1017", "#131b26", "#1d2837", "#eff4fa", "#97a5b8", "#3d9bff"],
+          orange: ["#130f0b", "#1f1812", "#2d231a", "#f7f2ec", "#b0a393", "#ff8a1f"],
+        };
+        var LIGHT = ["#f2f2f7", "#ffffff", "#e8e8ee", "#121217", "#666672"];
+        var LIGHT_ACCENT = "#6d3df0";
+        var NAMES = ["lime", "violet", "red", "blue", "orange", "light", "custom"];
+        var rgb = function (h) {
+          var n = parseInt(h.slice(1), 16);
+          return [n >> 16, (n >> 8) & 255, n & 255];
+        };
+        var hex = function (c) {
+          return "#" + c.map(function (v) { return ("0" + Math.round(v).toString(16)).slice(-2); }).join("");
+        };
+        var lum = function (h) {
+          var c = rgb(h).map(function (v) {
+            v /= 255;
+            return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+          });
+          return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+        };
+        var contrast = function (a, b) {
+          var x = lum(a), y = lum(b);
+          return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+        };
+        // Near-black or white, whichever reads better on the accent.
+        var accentText = function (a) {
+          return contrast(a, "#10130a") >= contrast(a, "#ffffff") ? "#10130a" : "#ffffff";
+        };
+        var hsl = function (h) {
+          var c = rgb(h).map(function (v) { return v / 255; });
+          var mx = Math.max.apply(0, c), mn = Math.min.apply(0, c), l = (mx + mn) / 2, d = mx - mn, s = 0, hh = 0;
+          if (d) {
+            s = d / (1 - Math.abs(2 * l - 1));
+            hh = mx === c[0] ? ((c[1] - c[2]) / d + 6) % 6 : mx === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4;
+          }
+          return [hh * 60, s, l];
+        };
+        var fromHsl = function (v) {
+          var h = v[0], s = v[1], l = v[2], a = s * Math.min(l, 1 - l);
+          var f = function (n) {
+            var k = (n + h / 30) % 12;
+            return (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255;
           };
-          set("theme-color", light ? "#f4f2ee" : "#0f1115");
-          set("color-scheme", light ? "light" : "dark");
-          set("apple-mobile-web-app-status-bar-style", light ? "default" : "black-translucent");
-        } catch (e) {}
-      };
+          return hex([f(0), f(8), f(4)]);
+        };
+        // Contrast guard: if the accent is under 3:1 against the background, nudge its lightness until it is not.
+        var guard = function (acc, bg) {
+          var v = hsl(acc), dir = lum(bg) > 0.4 ? -1 : 1, i = 0;
+          while (contrast(acc, bg) < 3 && i++ < 60) {
+            v[2] = Math.max(0, Math.min(1, v[2] + dir * 0.02));
+            acc = fromHsl(v);
+          }
+          return acc;
+        };
+        var HEX = /^#[0-9a-fA-F]{6}$/;
+        window.gymColor = { contrast: contrast, accentText: accentText, guard: guard };
+        window.applyTheme = function (a) {
+          try {
+            a = a || {};
+            var theme = NAMES.indexOf(a.theme) >= 0 ? a.theme : "lime";
+            var mode = a.mode === "light" || a.mode === "auto" ? a.mode : "dark";
+            var light = theme === "light" || mode === "light" ||
+              (mode === "auto" && matchMedia("(prefers-color-scheme: light)").matches);
+            var base = light ? LIGHT : (DARK[theme] || DARK.lime);
+            var acc = theme === "light" ? LIGHT_ACCENT : theme === "custom" ? (HEX.test(a.accent) ? a.accent.toLowerCase() : DARK.lime[5]) : DARK[theme] ? DARK[theme][5] : DARK.lime[5];
+            acc = guard(acc, base[0]);
+            var d = document, root = d.documentElement;
+            root.dataset.theme = light ? "light" : "dark";
+            var vars = { bg: base[0], surface: base[1], surface2: base[2], text: base[3], muted: base[4], accent: acc, "on-accent": accentText(acc) };
+            for (var k in vars) root.style.setProperty("--" + k, vars[k]);
+            var set = function (n, v) {
+              var m = d.querySelector('meta[name="' + n + '"]');
+              if (m) m.content = v;
+            };
+            set("theme-color", base[0]);
+            set("color-scheme", light ? "light" : "dark");
+            set("apple-mobile-web-app-status-bar-style", light ? "default" : "black-translucent");
+          } catch (e) {}
+        };
+      })();
       // Page language and direction before first paint. Hebrew only when enabled (js/i18n/index.js HE_READY, or ?he=1).
       var HE_READY = true; // keep equal to HE_READY in js/i18n/index.js (a test checks)
       window.gymLang = function (setting) {
@@ -39,10 +109,10 @@
       };
       try {
         var st = JSON.parse(localStorage.getItem("gymtracker.v1")).settings;
-        window.gymTheme(st.theme);
+        window.applyTheme(st.appearance || { mode: st.theme });
         window.gymLang(st.lang == null ? "en" : st.lang);
       } catch (e) {
-        window.gymTheme();
+        window.applyTheme();
         window.gymLang("auto");
       }
     </script>

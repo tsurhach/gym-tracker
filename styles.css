@@ -2,18 +2,20 @@
   --bg: #0f1115;
   --surface: #1a1d24;
   --surface2: #262a33;
-  --line: #343944;
   --text: #f2f3f5;
   --muted: #9aa0ac;
   --accent: #c8f04a;
   --on-accent: #10130a;
+  /* Base tokens (--bg --surface --surface2 --text --muted --accent --on-accent) are set by applyTheme() in index.html;
+     the values here are the Lime fallback if that script cannot run. */
+  --line: color-mix(in srgb, var(--text) 16%, var(--surface2));
+  --press: var(--line);
+  --accent-press: color-mix(in srgb, var(--accent) 82%, #000);
+  --accent-hover: color-mix(in srgb, var(--accent) 82%, #fff);
+  --tag-text: color-mix(in srgb, var(--text) 85%, var(--surface));
   --warning: #f0b84a;
   --radius: 14px;
   --radius-sm: 10px;
-  --press: #343944;
-  --accent-press: #a9cc3a;
-  --accent-hover: #d6f76b;
-  --tag-text: #c9cdd6;
   --fs-sm: 13px;
   --fs-lg: 20px;
   --fs-xl: 28px;
@@ -25,21 +27,9 @@
   color-scheme: dark;
 }
 
-/* Light theme. --surface matches the inverted drawing fill (#1a1d24 -> see .photo img filter). */
+/* Light mode: only what the tokens do not cover. */
 :root[data-theme="light"] {
-  --bg: #f4f2ee;
-  --surface: #e5e2db;
-  --surface2: #d6d2c9;
-  --line: #beb9ae;
-  --text: #1a1814;
-  --muted: #57524a;
-  --accent: #46610a;
-  --on-accent: #ffffff;
   --warning: #8a5300;
-  --press: #beb9ae;
-  --accent-press: #364c06;
-  --accent-hover: #3a520a;
-  --tag-text: #35312a;
   color-scheme: light;
 }
 :root[data-theme="light"] .photo img[src$=".png"],
@@ -49,7 +39,7 @@
 }
 :root[data-theme="light"] .photo img[src$=".svg"],
 :root[data-theme="light"] .pick-thumb[src$=".svg"] {
-  filter: invert(1); /* #1a1d24 fill becomes #e5e2db, which is --surface */
+  filter: invert(1); /* #1a1d24 fill becomes #e5e2db */
 }
 
 * {

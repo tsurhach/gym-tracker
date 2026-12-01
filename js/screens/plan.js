@@ -2,12 +2,20 @@ import { GOALS, MUSCLES } from "../constants.js";
 import { PLATE_SIZES, gymPlates, parseNum, plateRule } from "../logic.js";
 import { blankWorkouts } from "../proposal.js";
 import { applyGoal, deleteCustomExercise, setCustomTimed } from "../session.js";
-import { exportCsv, exportJson } from "../store.js";
+import { appearanceOf, exportCsv, exportJson } from "../store.js";
 import { addBackup } from "../sync.js";
 import { buildFullBackup, fmtSize, readBackup } from "../backup.js";
 import { openPicker } from "../picker.js";
 import { openSwap } from "../swapsheet.js";
-import { addMany, duplicateWorkout, moveItem, orderItems, renameInSupersets, summaryText, supersetsOf } from "../planbuild.js";
+import {
+  addMany,
+  duplicateWorkout,
+  moveItem,
+  orderItems,
+  renameInSupersets,
+  summaryText,
+  supersetsOf,
+} from "../planbuild.js";
 import { openSuperset, ssLetter } from "../supersheet.js";
 import { calHtml, bindCal } from "./calui.js";
 import {
@@ -29,7 +37,17 @@ import {
 } from "../rest.js";
 import * as push from "../push.js";
 import { confirmSheet, esc, fmtKg, showBanner } from "../ui.js";
-import { applyLang, heEnabled, lang, ltr, ltrText, t as tr, tk, weekday, exTwo } from "../i18n/index.js";
+import {
+  applyLang,
+  heEnabled,
+  lang,
+  ltr,
+  ltrText,
+  t as tr,
+  tk,
+  weekday,
+  exTwo,
+} from "../i18n/index.js";
 import { runningVersion } from "../update.js";
 
 const isoDay = (d = new Date()) =>
@@ -89,9 +107,13 @@ function itemHtml(it, ctx, i, n, wid) {
     <label class="setting">${tr("plan.x.plates")}
       <input type="checkbox" data-field="uses"${rule.on ? " checked" : ""} />
     </label>
-    ${rule.on ? `<div class="setting">${tr("plan.x.empty")}
+    ${
+      rule.on
+        ? `<div class="setting">${tr("plan.x.empty")}
       <span class="rest-in"><input data-field="emptyKg" inputmode="decimal" aria-label="${tr("plan.x.empty.aria")}" value="${esc(fmtKg(rule.empty))}" /> kg</span>
-    </div>` : ""}
+    </div>`
+        : ""
+    }
   </div>`
         : ""
     }
@@ -102,9 +124,16 @@ const itemsHtml = (w, ctx) =>
   w.items.map((it, j) => itemHtml(it, ctx, j, w.items.length, w.id)).join("") ||
   `<li class="empty muted">${tr("plan.noex")}</li>`;
 
-const countText = (k) => `· ${k ? tr("plan.count", { n: k, num: ltrText(k) }) : tr("plan.count.none")}`;
-const musclesText = (w) => tr("plan.muscles", { list: w.muscles.map((m) => tk("muscle", m)).join(", ") || tr("plan.muscles.any") });
-const dayEl = (root, wid) => root.querySelector(`[data-w="${CSS.escape(wid)}"]`);
+const countText = (k) =>
+  `· ${k ? tr("plan.count", { n: k, num: ltrText(k) }) : tr("plan.count.none")}`;
+const musclesText = (w) =>
+  tr("plan.muscles", {
+    list:
+      w.muscles.map((m) => tk("muscle", m)).join(", ") ||
+      tr("plan.muscles.any"),
+  });
+const dayEl = (root, wid) =>
+  root.querySelector(`[data-w="${CSS.escape(wid)}"]`);
 const itemEl = (day, id) => day?.querySelector(`[data-x="${CSS.escape(id)}"]`);
 
 // Redraw one day's list and count in place (no full redraw, so nothing else loses focus or scroll).
@@ -119,7 +148,8 @@ function paintDay(root, ctx, w) {
 function paintItem(root, ctx, w, id) {
   const li = itemEl(dayEl(root, w.id), id);
   const i = w.items.findIndex((x) => x.exerciseId === id);
-  if (li && i >= 0) li.outerHTML = itemHtml(w.items[i], ctx, i, w.items.length, w.id);
+  if (li && i >= 0)
+    li.outerHTML = itemHtml(w.items[i], ctx, i, w.items.length, w.id);
 }
 
 // Drag a line by its handle (Pointer Events: touch, pen and mouse). The line follows the finger and the
@@ -161,7 +191,12 @@ function startDrag(e, root, ctx) {
   const loop = () => {
     const edge = 90;
     const low = innerHeight - 150; // above the tab bar
-    const dy = y < edge ? -Math.ceil((edge - y) / 6) : y > low ? Math.ceil((y - low) / 6) : 0;
+    const dy =
+      y < edge
+        ? -Math.ceil((edge - y) / 6)
+        : y > low
+          ? Math.ceil((y - low) / 6)
+          : 0;
     if (dy) {
       scrollBy(0, dy);
       place();
@@ -179,7 +214,10 @@ function startDrag(e, root, ctx) {
     li.style.transform = "";
     const id = li.dataset.x;
     if (commit) {
-      const next = orderItems(w.items, [...ul.children].map((c) => c.dataset.x));
+      const next = orderItems(
+        w.items,
+        [...ul.children].map((c) => c.dataset.x),
+      );
       if (next.some((it, i) => it !== w.items[i])) {
         w.items.splice(0, w.items.length, ...next);
         ctx.save({ render: false });
@@ -207,7 +245,9 @@ const OPEN_KEY = "gymtracker.planOpen";
 const openSet = (() => {
   try {
     const v = JSON.parse(localStorage.getItem(OPEN_KEY));
-    return new Set(Array.isArray(v) ? v.filter((k) => typeof k === "string") : []);
+    return new Set(
+      Array.isArray(v) ? v.filter((k) => typeof k === "string") : [],
+    );
   } catch {
     return new Set();
   }
@@ -219,7 +259,12 @@ function rememberOpen(key, on) {
     localStorage.setItem(OPEN_KEY, JSON.stringify([...openSet]));
   } catch {}
 }
-const section = (key, title, body, { count = "", attrs = "", force = false, auto = false } = {}) =>
+const section = (
+  key,
+  title,
+  body,
+  { count = "", attrs = "", force = false, auto = false } = {},
+) =>
   `<details class="card sec" data-sec="${esc(key)}"${attrs}${force || openSet.has(key) ? " open" : ""}>
     <summary><span class="sec-title"${auto ? ' dir="auto"' : ""}>${esc(title)}</span>${count ? `<span class="sec-count muted">· ${esc(count)}</span>` : ""}</summary>
     <div class="sec-body">${body}</div>
@@ -334,8 +379,15 @@ export function render(root, ctx) {
       tr("plan.sec.settings"),
       `<div class="setting-group" role="group" aria-label="${tr("plan.set.appearance")}">
         <div>${tr("plan.set.appearance")}</div>
-        <div class="seg">${[["dark", tr("plan.theme.dark")], ["light", tr("plan.theme.light")], ["auto", tr("plan.theme.auto")]]
-          .map(([m, l]) => `<button class="chip" data-act="theme" data-mode="${m}" aria-pressed="${(settings.theme ?? "dark") === m}">${l}</button>`)
+        <div class="seg">${[
+          ["dark", tr("plan.theme.dark")],
+          ["light", tr("plan.theme.light")],
+          ["auto", tr("plan.theme.auto")],
+        ]
+          .map(
+            ([m, l]) =>
+              `<button class="chip" data-act="theme" data-mode="${m}" aria-pressed="${appearanceOf(settings).mode === m}">${l}</button>`,
+          )
           .join("")}</div>
       </div>
       ${languageHtml(settings)}
@@ -387,7 +439,9 @@ export function render(root, ctx) {
       <p class="muted small" id="credits">${tr("plan.credits")}</p>`,
     )}`;
   runningVersion().then((v) => {
-    versionText = v ? tr("plan.version", { v: ltrText(v) }) : tr("plan.version.none");
+    versionText = v
+      ? tr("plan.version", { v: ltrText(v) })
+      : tr("plan.version.none");
     const el = root.querySelector("#app-version");
     if (el) el.textContent = versionText; // no redraw: typed values stay put
   });
@@ -416,9 +470,13 @@ export function render(root, ctx) {
     const { w, xi } = find(t);
     switch (t.dataset.act) {
       case "theme": {
-        settings.theme = t.dataset.mode;
-        globalThis.gymTheme?.(settings.theme);
-        for (const b of t.parentElement.children) b.setAttribute("aria-pressed", String(b === t));
+        settings.appearance = {
+          ...appearanceOf(settings),
+          mode: t.dataset.mode,
+        };
+        globalThis.applyTheme?.(settings.appearance);
+        for (const b of t.parentElement.children)
+          b.setAttribute("aria-pressed", String(b === t));
         await ctx.save({ render: false }); // no redraw: the owner may be typing in a field
         return;
       }
@@ -436,7 +494,10 @@ export function render(root, ctx) {
         const all =
           hasItems &&
           (await confirmSheet(
-            tr("plan.goal.apply", { range: ltrText(`${GOALS[g].repMin}–${GOALS[g].repMax}`), sets: ltrText(GOALS[g].sets) }),
+            tr("plan.goal.apply", {
+              range: ltrText(`${GOALS[g].repMin}–${GOALS[g].repMax}`),
+              sets: ltrText(GOALS[g].sets),
+            }),
             tr("plan.goal.apply.all"),
             tr("plan.goal.apply.new"),
           ));
@@ -455,7 +516,9 @@ export function render(root, ctx) {
         const copy = duplicateWorkout(state, w);
         rememberOpen(`w:${copy.id}`, true);
         await ctx.save();
-        document.querySelector(`[data-w="${CSS.escape(copy.id)}"]`)?.scrollIntoView({ block: "start" }); // the new screen, not the old root
+        document
+          .querySelector(`[data-w="${CSS.escape(copy.id)}"]`)
+          ?.scrollIntoView({ block: "start" }); // the new screen, not the old root
         return;
       }
       case "w-del":
@@ -475,7 +538,8 @@ export function render(root, ctx) {
           m === t.dataset.m ? !w.muscles.includes(m) : w.muscles.includes(m),
         );
         t.setAttribute("aria-pressed", String(w.muscles.includes(t.dataset.m)));
-        dayEl(root, w.id).querySelector("[data-muscles]").textContent = musclesText(w);
+        dayEl(root, w.id).querySelector("[data-muscles]").textContent =
+          musclesText(w);
         ctx.save({ render: false });
         return;
       case "add-ex":
@@ -498,9 +562,18 @@ export function render(root, ctx) {
         const key = `${w.id}|${it.exerciseId}`;
         const prev = openX?.split("|");
         openX = openX === key ? null : key;
-        if (prev) paintItem(root, ctx, state.workouts.find((x) => x.id === prev[0]) ?? w, prev[1]);
+        if (prev)
+          paintItem(
+            root,
+            ctx,
+            state.workouts.find((x) => x.id === prev[0]) ?? w,
+            prev[1],
+          );
         paintItem(root, ctx, w, it.exerciseId);
-        if (openX) itemEl(dayEl(root, w.id), it.exerciseId)?.scrollIntoView({ block: "nearest" });
+        if (openX)
+          itemEl(dayEl(root, w.id), it.exerciseId)?.scrollIntoView({
+            block: "nearest",
+          });
         return;
       }
       case "x-up":
@@ -522,7 +595,12 @@ export function render(root, ctx) {
       case "ss-edit": {
         const edit = t.dataset.act === "ss-edit";
         const id = w?.items[xi]?.exerciseId;
-        const group = edit && supersetsOf(w.supersets, w.items.map((it) => it.exerciseId)).find((g) => g.ids.includes(id));
+        const group =
+          edit &&
+          supersetsOf(
+            w.supersets,
+            w.items.map((it) => it.exerciseId),
+          ).find((g) => g.ids.includes(id));
         if (!w || (edit && !group)) return;
         openSuperset(ctx, w, group || null, () => {
           paintDay(root, ctx, w);
@@ -536,16 +614,23 @@ export function render(root, ctx) {
         const ex = ctx.lookup(it.exerciseId);
         openSwap(
           ctx,
-          { exerciseId: it.exerciseId, name: ex?.name ?? tr("plan.swap.this"), primary: ex?.primary },
+          {
+            exerciseId: it.exerciseId,
+            name: ex?.name ?? tr("plan.swap.this"),
+            primary: ex?.primary,
+          },
           {
             taken: new Set(w.items.map((x) => x.exerciseId)),
             onSwap: (id) => {
               if (w.items.some((x) => x.exerciseId === id)) return;
               if (openX === `${w.id}|${it.exerciseId}`) openX = `${w.id}|${id}`;
-              if (w.supersets) w.supersets = renameInSupersets(w.supersets, it.exerciseId, id);
+              if (w.supersets)
+                w.supersets = renameInSupersets(w.supersets, it.exerciseId, id);
               it.exerciseId = id;
               paintDay(root, ctx, w);
-              itemEl(dayEl(root, w.id), id)?.scrollIntoView({ block: "nearest" });
+              itemEl(dayEl(root, w.id), id)?.scrollIntoView({
+                block: "nearest",
+              });
               ctx.save({ render: false });
             },
           },
@@ -555,7 +640,13 @@ export function render(root, ctx) {
       case "cx-timed": {
         const c = state.customExercises.find((x) => x.id === t.dataset.id);
         if (!c) return;
-        if (!(await confirmSheet(tr("plan.cx.timed.confirm", { name: c.name }), tr("plan.cx.timed.go")))) return;
+        if (
+          !(await confirmSheet(
+            tr("plan.cx.timed.confirm", { name: c.name }),
+            tr("plan.cx.timed.go"),
+          ))
+        )
+          return;
         setCustomTimed(state, c, c.timed !== true);
         await ctx.save();
         return;
@@ -569,7 +660,9 @@ export function render(root, ctx) {
         ).length;
         if (
           !(await confirmSheet(
-            n ? tr("plan.cx.confirm.some", { n, num: ltrText(n), name: c.name }) : tr("plan.cx.confirm.none", { name: c.name }),
+            n
+              ? tr("plan.cx.confirm.some", { n, num: ltrText(n), name: c.name })
+              : tr("plan.cx.confirm.none", { name: c.name }),
             tr("plan.cx.del"),
           ))
         )
@@ -587,17 +680,15 @@ export function render(root, ctx) {
         });
         break;
       case "redo":
-        if (
-          await confirmSheet(
-            tr("plan.redo.confirm"),
-            tr("plan.redo"),
-          )
-        )
+        if (await confirmSheet(tr("plan.redo.confirm"), tr("plan.redo")))
           ctx.go("#/setup");
         return;
       case "export": {
         settings.lastExportAt = Date.now();
-        download(`gym-tracker-backup-${isoDay()}.json`, new Blob([exportJson(state)], { type: "application/json" }));
+        download(
+          `gym-tracker-backup-${isoDay()}.json`,
+          new Blob([exportJson(state)], { type: "application/json" }),
+        );
         break;
       }
       case "export-full": {
@@ -606,7 +697,11 @@ export function render(root, ctx) {
         settings.lastExportAt = Date.now(); // the file itself then records it, like the plain backup
         let size;
         try {
-          const blob = await buildFullBackup(state, await allMediaKeys(), readMedia);
+          const blob = await buildFullBackup(
+            state,
+            await allMediaKeys(),
+            readMedia,
+          );
           // Check the file would import, unless it is too big to read back safely on a phone.
           if (blob.size <= VERIFY_MAX) readBackup(await blob.text());
           size = blob.size;
@@ -619,11 +714,23 @@ export function render(root, ctx) {
         }
         await ctx.save({ render: false }); // no redraw: the owner may have started typing meanwhile
         t.disabled = false;
-        showBanner(tr("plan.export.full.done", { size: ltrText(fmtSize(size)) }), { kind: "ok" });
+        showBanner(
+          tr("plan.export.full.done", { size: ltrText(fmtSize(size)) }),
+          { kind: "ok" },
+        );
         return;
       }
       case "export-csv":
-        download(`gym-tracker-sets-${isoDay()}.csv`, new Blob(["\uFEFF", exportCsv(state, (id) => ctx.lookup(id)?.timed === true)], { type: "text/csv;charset=utf-8" }) /* BOM: Excel reads Hebrew names as UTF-8 */);
+        download(
+          `gym-tracker-sets-${isoDay()}.csv`,
+          new Blob(
+            [
+              "\uFEFF",
+              exportCsv(state, (id) => ctx.lookup(id)?.timed === true),
+            ],
+            { type: "text/csv;charset=utf-8" },
+          ) /* BOM: Excel reads Hebrew names as UTF-8 */,
+        );
         return;
       default:
         return;
@@ -635,7 +742,11 @@ export function render(root, ctx) {
 
   root.addEventListener("pointerdown", (e) => startDrag(e, root, ctx));
   // Tapping a number box selects its content, so typing replaces it.
-  root.addEventListener("focusin", (e) => e.target.matches?.(".fields input, .rest-in input") && e.target.select());
+  root.addEventListener(
+    "focusin",
+    (e) =>
+      e.target.matches?.(".fields input, .rest-in input") && e.target.select(),
+  );
   // Keyboard and screen reader fallback for the drag handle.
   root.addEventListener("keydown", (e) => {
     const h = e.target.closest?.("[data-handle]");
@@ -659,9 +770,11 @@ export function render(root, ctx) {
       if (Object.hasOwn(days, t.dataset.d)) delete days[t.dataset.d];
       else days[t.dataset.d] = "next";
     } else if (t.dataset.sch === "sel") days[t.dataset.d] = t.value;
-    if (t.dataset.sch === "clear" || !Object.keys(days).length) delete settings.schedule;
+    if (t.dataset.sch === "clear" || !Object.keys(days).length)
+      delete settings.schedule;
     else settings.schedule = { days };
-    if (t.dataset.sch !== "sel") root.querySelector("[data-schedule]").innerHTML = scheduleHtml(state);
+    if (t.dataset.sch !== "sel")
+      root.querySelector("[data-schedule]").innerHTML = scheduleHtml(state);
     ctx.save({ render: false });
   };
   root.addEventListener("click", schedule);
@@ -684,10 +797,13 @@ export function render(root, ctx) {
     if (!field) return;
 
     if (field === "showPhotos") settings.showPhotos = t.checked;
-    else if (field === "bodyAdvice" || field === "stuckNote") settings[field] = t.checked;
+    else if (field === "bodyAdvice" || field === "stuckNote")
+      settings[field] = t.checked;
     else if (field === "plate")
       settings.plates = PLATE_SIZES.filter((k) =>
-        k === Number(t.dataset.kg) ? t.checked : gymPlates(settings).includes(k),
+        k === Number(t.dataset.kg)
+          ? t.checked
+          : gymPlates(settings).includes(k),
       );
     else if (field === "uses") {
       const { w, xi } = findIn(ctx.state, t);
@@ -696,13 +812,11 @@ export function render(root, ctx) {
         paintItem(root, ctx, w, w.items[xi].exerciseId); // shows or hides "Empty weight"
         return ctx.save({ render: false });
       }
-    }
-    else if (field === "notifyRest") {
+    } else if (field === "notifyRest") {
       // enable() must start inside this tap, so nothing is awaited before it.
       if (t.checked) {
         settings.notifyRest = await push.enable();
-        if (!settings.notifyRest)
-          showBanner(tr("plan.notify.blocked"));
+        if (!settings.notifyRest) showBanner(tr("plan.notify.blocked"));
       } else {
         settings.notifyRest = false;
         push.disable();
@@ -719,7 +833,9 @@ export function render(root, ctx) {
       if (field === "wname") {
         const w = findIn(state, t).w;
         if (w) t.value = w.name; // blank keeps the old name
-        dayEl(root, w?.id ?? "")?.querySelector(".sec-title")?.replaceChildren(w?.name ?? "");
+        dayEl(root, w?.id ?? "")
+          ?.querySelector(".sec-title")
+          ?.replaceChildren(w?.name ?? "");
       }
       paintSums();
       return ctx.save({ render: false });
@@ -739,7 +855,8 @@ function shownValue(ctx, t) {
   if (f === "wname") return w?.name ?? "";
   if (!it) return t.value;
   if (f === "step") return fmtKg(it.step);
-  if (f === "emptyKg") return fmtKg(plateRule(it, ctx.lookup(it.exerciseId)).empty);
+  if (f === "emptyKg")
+    return fmtKg(plateRule(it, ctx.lookup(it.exerciseId)).empty);
   return String(it[f] ?? "");
 }
 
@@ -749,7 +866,10 @@ function paintSums() {
   for (const li of current.root.querySelectorAll(".xlist [data-x]")) {
     const { w, xi } = findIn(current.ctx.state, li);
     const sum = li.querySelector(".xsum");
-    if (sum && w?.items[xi]) sum.textContent = ltrText(summaryText(w.items[xi], current.ctx.lookup(w.items[xi].exerciseId)));
+    if (sum && w?.items[xi])
+      sum.textContent = ltrText(
+        summaryText(w.items[xi], current.ctx.lookup(w.items[xi].exerciseId)),
+      );
   }
 }
 
@@ -778,7 +898,8 @@ function applyField(ctx, t) {
   const it = w.items[xi];
   if (!it) return null;
   if (field === "xRestMin" || field === "xRestSec") {
-    const q = (f) => t.closest("[data-x]").querySelector(`[data-field="${f}"]`).value;
+    const q = (f) =>
+      t.closest("[data-x]").querySelector(`[data-field="${f}"]`).value;
     if (!q("xRestMin").trim() && !q("xRestSec").trim()) delete it.restSec;
     else it.restSec = parseRest(q("xRestMin"), q("xRestSec"));
     return null;
@@ -801,12 +922,12 @@ function applyField(ctx, t) {
   return field === "emptyKg"
     ? tr("plan.err.empty")
     : field === "step"
-    ? tr("plan.err.step")
-    : field === "sets"
-      ? tr("plan.err.sets")
-      : ctx.lookup(it.exerciseId)?.timed === true
-        ? tr("plan.err.secs")
-        : tr("plan.err.reps");
+      ? tr("plan.err.step")
+      : field === "sets"
+        ? tr("plan.err.sets")
+        : ctx.lookup(it.exerciseId)?.timed === true
+          ? tr("plan.err.secs")
+          : tr("plan.err.reps");
 }
 
 // Language (always bilingual, so a wrong language can be undone) and, in Hebrew, the wording choice. Hidden until Hebrew is enabled.
@@ -816,16 +937,33 @@ function languageHtml(settings) {
     `<div class="seg">${opts.map(([m, l]) => `<button class="chip" data-act="${act}" data-mode="${m}" aria-pressed="${cur === m}">${l}</button>`).join("")}</div>`;
   const langRow = `<div class="setting-group" role="group" aria-label="Language / שפה">
     <div>Language / שפה</div>
-    ${seg("lang", settings.lang ?? "en", [["auto", tr("settings.lang.auto")], ["en", "English"], ["he", "עברית"]])}
+    ${seg("lang", settings.lang ?? "en", [
+      ["auto", tr("settings.lang.auto")],
+      ["en", "English"],
+      ["he", "עברית"],
+    ])}
   </div>`;
   if (lang() !== "he") return langRow;
   return `${langRow}<div class="setting-group" role="group" aria-label="${esc(tr("settings.wording"))}">
     <div>${esc(tr("settings.wording"))}</div>
-    ${seg("gender", settings.gender ?? "neutral", [["neutral", tr("settings.gender.neutral")], ["male", tr("settings.gender.male")], ["female", tr("settings.gender.female")]])}
+    ${seg("gender", settings.gender ?? "neutral", [
+      ["neutral", tr("settings.gender.neutral")],
+      ["male", tr("settings.gender.male")],
+      ["female", tr("settings.gender.female")],
+    ])}
   </div>`;
 }
 
-const EDITABLE = new Set(["wname", "sets", "repMin", "repMax", "step", "emptyKg", "xRestMin", "xRestSec"]);
+const EDITABLE = new Set([
+  "wname",
+  "sets",
+  "repMin",
+  "repMax",
+  "step",
+  "emptyKg",
+  "xRestMin",
+  "xRestSec",
+]);
 
 // Rest length from its two fields (blank counts as 0).
 function syncRest(ctx) {
@@ -889,8 +1027,7 @@ function paintSound() {
 }
 
 async function useSound(blob) {
-  if (!(await setCustomSound(blob)))
-    showBanner(tr("plan.snd.bad"));
+  if (!(await setCustomSound(blob))) showBanner(tr("plan.snd.bad"));
   snd.custom = !!(await getBlob(SOUND_KEY));
   paintSound();
 }
@@ -905,12 +1042,7 @@ function chooseSound(input) {
 }
 
 async function removeSound() {
-  if (
-    await confirmSheet(
-      tr("plan.snd.reset"),
-      tr("plan.snd.default"),
-    )
-  )
+  if (await confirmSheet(tr("plan.snd.reset"), tr("plan.snd.default")))
     useSound(null);
 }
 
@@ -1004,7 +1136,9 @@ async function importFile(input, ctx) {
     !(await confirmSheet(
       adding
         ? tr("plan.imp.add")
-        : ctx.state.active ? tr("plan.imp.replace.active") : tr("plan.imp.replace"),
+        : ctx.state.active
+          ? tr("plan.imp.replace.active")
+          : tr("plan.imp.replace"),
       adding ? tr("plan.imp.add.label") : tr("plan.imp.replace.label"),
     ))
   )
@@ -1028,8 +1162,5 @@ async function importFile(input, ctx) {
   loadCustom(); // pick up a restored rest-over sound
   window.dispatchEvent(new HashChangeEvent("hashchange")); // app.js re-renders on this
   if (mediaOk) showBanner(tr("plan.imp.ok"), { kind: "ok" });
-  else
-    showBanner(
-      tr("plan.imp.partial"),
-    );
+  else showBanner(tr("plan.imp.partial"));
 }

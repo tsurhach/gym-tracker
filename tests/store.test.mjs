@@ -50,7 +50,13 @@ test("constants and emptyState", () => {
   assert.equal(CORRUPT_KEY, "gymtracker.corrupt");
   assert.deepEqual(emptyState(), {
     version: 1,
-    settings: { goal: "muscle", showPhotos: true, lastExportAt: null, lang: "auto" },
+    settings: {
+      goal: "muscle",
+      showPhotos: true,
+      lastExportAt: null,
+      lang: "auto",
+      appearance: { mode: "dark", theme: "lime", accent: "#c8f04a" },
+    },
     customExercises: [],
     workouts: [],
     active: null,
@@ -67,7 +73,11 @@ test("save then load round-trips", () => {
   const st = mem(fake());
   const store = createStore(st);
   assert.equal(store.save(sample()), true);
-  assert.deepEqual(store.load(), { state: sample(), recovered: false, kept: true });
+  assert.deepEqual(store.load(), {
+    state: sample(),
+    recovered: false,
+    kept: true,
+  });
 });
 
 test("corrupt JSON is preserved and replaced", () => {
@@ -119,7 +129,11 @@ test("load reports kept: false when the corrupt copy cannot be written", () => {
       throw new Error("quota");
     },
   });
-  assert.deepEqual(store.load(), { state: emptyState(), recovered: true, kept: false });
+  assert.deepEqual(store.load(), {
+    state: emptyState(),
+    recovered: true,
+    kept: false,
+  });
 });
 
 test("importJson rejects an unknown goal, a null workout and a string item field", () => {
@@ -133,12 +147,19 @@ test("importJson rejects an unknown goal, a null workout and a string item field
     })(),
     { ...sample(), customExercises: [{ id: "c1", name: "X" }] },
   ];
-  for (const s of bad) assert.throws(() => importJson(JSON.stringify(s)), { message: MSG });
+  for (const s of bad)
+    assert.throws(() => importJson(JSON.stringify(s)), { message: MSG });
 });
 
 test("a full valid state with custom exercises still round-trips", () => {
   const s = sample();
-  s.customExercises.push({ id: "custom-1", name: "Zottman", primary: "Biceps", secondary: [], images: 0 });
+  s.customExercises.push({
+    id: "custom-1",
+    name: "Zottman",
+    primary: "Biceps",
+    secondary: [],
+    images: 0,
+  });
   assert.deepEqual(importJson(exportJson(s)), s);
 });
 
@@ -157,7 +178,11 @@ test("load treats a throwing getItem as unreadable and blocks overwrite", () => 
     },
     setItem() {},
   });
-  assert.deepEqual(store.load(), { state: emptyState(), recovered: true, kept: false });
+  assert.deepEqual(store.load(), {
+    state: emptyState(),
+    recovered: true,
+    kept: false,
+  });
 });
 
 test("isValidState accepts empty, fresh-plan and in-progress states (null prefilled weight)", async () => {
@@ -172,7 +197,12 @@ test("isValidState accepts empty, fresh-plan and in-progress states (null prefil
     startedAt: 5,
     finishedAt: null,
     entries: [
-      { exerciseId: "e1", name: "Bench", primary: "Chest", sets: [{ weight: null, reps: 8, done: false }] },
+      {
+        exerciseId: "e1",
+        name: "Bench",
+        primary: "Chest",
+        sets: [{ weight: null, reps: 8, done: false }],
+      },
     ],
   };
   assert.equal(isValidState(s), true);
@@ -187,9 +217,15 @@ test("importJson rejects a bad active, a session without id and a string seconda
     { ...sample(), active: 5 },
     { ...sample(), active: { entries: "x" } },
     noId,
-    { ...sample(), customExercises: [{ id: "c1", name: "X", primary: "Chest", secondary: "Chest" }] },
+    {
+      ...sample(),
+      customExercises: [
+        { id: "c1", name: "X", primary: "Chest", secondary: "Chest" },
+      ],
+    },
   ];
-  for (const s of bad) assert.throws(() => importJson(JSON.stringify(s)), { message: MSG });
+  for (const s of bad)
+    assert.throws(() => importJson(JSON.stringify(s)), { message: MSG });
 });
 
 test("exportCsv: header, one row per confirmed set, quoting", async () => {
@@ -200,31 +236,71 @@ test("exportCsv: header, one row per confirmed set, quoting", async () => {
     workoutName: 'Push, "A"',
     startedAt: new Date(2026, 10, 5, 0, 30).getTime(),
     entries: [
-      { exerciseId: "x", name: "Bench\nPress", sets: [{ weight: 50, reps: 8, done: true }, { weight: 52.5, reps: 6, done: false }, { weight: 55, reps: 5, done: true }] },
+      {
+        exerciseId: "x",
+        name: "Bench\nPress",
+        sets: [
+          { weight: 50, reps: 8, done: true },
+          { weight: 52.5, reps: 6, done: false },
+          { weight: 55, reps: 5, done: true },
+        ],
+      },
     ],
   });
   assert.equal(
     exportCsv(s),
     'date,workout,exercise,set,weight_kg,reps,unit\r\n2026-11-05,"Push, ""A""","Bench\nPress",1,50,8,reps\r\n2026-11-05,"Push, ""A""","Bench\nPress",2,55,5,reps\r\n',
   );
-  assert.equal(exportCsv(emptyState()), "date,workout,exercise,set,weight_kg,reps,unit\r\n");
-  assert.match(exportCsv(s, (id) => id === "x"), /,50,8,sec\r\n/); // a timed exercise: seconds, labelled
+  assert.equal(
+    exportCsv(emptyState()),
+    "date,workout,exercise,set,weight_kg,reps,unit\r\n",
+  );
+  assert.match(
+    exportCsv(s, (id) => id === "x"),
+    /,50,8,sec\r\n/,
+  ); // a timed exercise: seconds, labelled
 });
 
 test("exportCsv: names starting with = + - @ are made text, numbers untouched", async () => {
   const { exportCsv } = await import("../js/store.js");
   const s = emptyState();
   s.sessions.push({
-    id: "a", workoutName: "=SUM(A1)", startedAt: new Date(2026, 10, 5, 12).getTime(),
-    entries: [{ exerciseId: "x", name: "-Curl", sets: [{ weight: -5, reps: 8, done: true }] }],
+    id: "a",
+    workoutName: "=SUM(A1)",
+    startedAt: new Date(2026, 10, 5, 12).getTime(),
+    entries: [
+      {
+        exerciseId: "x",
+        name: "-Curl",
+        sets: [{ weight: -5, reps: 8, done: true }],
+      },
+    ],
   });
-  assert.equal(exportCsv(s), "date,workout,exercise,set,weight_kg,reps,unit\r\n2026-11-05,'=SUM(A1),'-Curl,1,-5,8,reps\r\n");
+  assert.equal(
+    exportCsv(s),
+    "date,workout,exercise,set,weight_kg,reps,unit\r\n2026-11-05,'=SUM(A1),'-Curl,1,-5,8,reps\r\n",
+  );
 });
 test("plate settings survive export/import and are optional", () => {
   const s = sample();
   assert.equal(importJson(exportJson(s)).settings.plates, undefined);
   s.settings.plates = [20, 10];
-  s.workouts.push({ id: "w", name: "W", muscles: [], items: [{ exerciseId: "x", sets: 3, repMin: 8, repMax: 12, step: 2.5, plates: true, emptyKg: 0 }] });
+  s.workouts.push({
+    id: "w",
+    name: "W",
+    muscles: [],
+    items: [
+      {
+        exerciseId: "x",
+        sets: 3,
+        repMin: 8,
+        repMax: 12,
+        step: 2.5,
+        plates: true,
+        emptyKg: 0,
+      },
+    ],
+  });
   assert.deepEqual(importJson(exportJson(s)), s);
 });
 
@@ -334,7 +410,12 @@ test("a failed write does not move the snapshot", () => {
   let fail = false;
   const store = createStore({
     getItem: (k) => m.get(k) ?? null,
-    setItem: (k, v) => (fail ? (() => { throw new Error("full"); })() : void m.set(k, v)),
+    setItem: (k, v) =>
+      fail
+        ? (() => {
+            throw new Error("full");
+          })()
+        : void m.set(k, v),
   });
   const state = store.load().state;
   state.sessions.pop();
@@ -437,5 +518,9 @@ test("swapCounts is stamped like settings: only when it changes, and bad stamps 
   assert.ok(saved(m).swapCounts.updatedAt > t);
   assert.equal(saved(m).deleted, undefined);
   assert.ok(importJson(exportJson(state)));
-  assert.throws(() => importJson(JSON.stringify({ ...state, swapCounts: { updatedAt: "x" } })), /not a Gym Tracker backup/);
+  assert.throws(
+    () =>
+      importJson(JSON.stringify({ ...state, swapCounts: { updatedAt: "x" } })),
+    /not a Gym Tracker backup/,
+  );
 });
