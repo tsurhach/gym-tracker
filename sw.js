@@ -9,6 +9,12 @@ const PRECACHE = [
   "./",
   "./index.html",
   "./styles.css",
+  "./design.css",
+  "./fonts/barlow-condensed-600.woff2",
+  "./fonts/barlow-condensed-700.woff2",
+  "./fonts/barlow-condensed-800.woff2",
+  "./fonts/heebo-800-hebrew.woff2",
+  "./fonts/heebo-800-latin.woff2",
   "./manifest.webmanifest",
   "./data/exercises.json",
   "./data/exercises.he.json",
@@ -95,7 +101,11 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => (k.startsWith("gym-tracker-shell-") && k !== SHELL) || (k.startsWith("gym-tracker-img-") && k !== IMAGES))
+            .filter(
+              (k) =>
+                (k.startsWith("gym-tracker-shell-") && k !== SHELL) ||
+                (k.startsWith("gym-tracker-img-") && k !== IMAGES),
+            )
             .map((k) => caches.delete(k)),
         ),
       )
@@ -138,7 +148,7 @@ self.addEventListener("fetch", (event) => {
   if (/\/img\/ex\//.test(url.pathname)) event.respondWith(imageFirst(event));
   else if (
     request.mode === "navigate" ||
-    /\.(html|css|js|json|webmanifest)$|\/icons\//.test(url.pathname)
+    /\.(html|css|js|json|webmanifest|woff2)$|\/icons\//.test(url.pathname)
   )
     event.respondWith(shellFirst(event));
 });
@@ -153,12 +163,15 @@ self.addEventListener("push", (event) => {
         const r = await (await caches.open("gym-prefs")).match("./__lang");
         he = r ? (await r.text()) === "he" : false;
       } catch {}
-      await self.registration.showNotification(he ? "המנוחה הסתיימה" : "Rest over", {
-        body: he ? "הזמן לסט הבא." : "Time for your next set.",
-        tag: "rest",
-        renotify: true,
-        icon: "./icons/icon-192.png",
-      });
+      await self.registration.showNotification(
+        he ? "המנוחה הסתיימה" : "Rest over",
+        {
+          body: he ? "הזמן לסט הבא." : "Time for your next set.",
+          tag: "rest",
+          renotify: true,
+          icon: "./icons/icon-192.png",
+        },
+      );
     })(),
   );
 });
@@ -176,7 +189,9 @@ self.addEventListener("notificationclick", (event) => {
 // A second message while a run is going (two page loads) joins it instead of starting a second 13 MB download.
 let imagesRun = null;
 self.addEventListener("message", (event) => {
-  imagesRun ??= cacheExerciseImages().catch(() => {}).finally(() => (imagesRun = null));
+  imagesRun ??= cacheExerciseImages()
+    .catch(() => {})
+    .finally(() => (imagesRun = null));
   event.waitUntil(imagesRun);
 });
 
@@ -188,7 +203,14 @@ async function cacheExerciseImages() {
     (await fetch("./data/exercises.json"));
   const library = await res.json();
   const urls = [
-    ...new Set(library.flatMap((e) => Array.from({ length: e.images || 0 }, (_, i) => `./img/ex/${e.img || e.id}/${i}.${e.ext || "svg"}`))),
+    ...new Set(
+      library.flatMap((e) =>
+        Array.from(
+          { length: e.images || 0 },
+          (_, i) => `./img/ex/${e.img || e.id}/${i}.${e.ext || "svg"}`,
+        ),
+      ),
+    ),
   ];
   for (let i = 0; i < urls.length; i += IMAGE_BATCH) {
     await Promise.all(
