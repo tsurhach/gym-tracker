@@ -71,7 +71,7 @@ export default {
     two: "שבועיים ברצף",
     other: "{n} שבועות ברצף",
   },
-  "today.stripAria": "אימונים ב-7 הימים האחרונים",
+  "today.stripAria": "אימונים השבוע",
   "today.dayDone": "התאמנת",
   "today.dayNone": "בלי אימון",
   "today.dayLater": "בהמשך השבוע",

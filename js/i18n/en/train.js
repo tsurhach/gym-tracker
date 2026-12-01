@@ -57,7 +57,7 @@ export default {
   "today.title": "Today",
   "today.days": { one: "{n} day this week", other: "{n} days this week" },
   "today.streak": { one: "{n}-week streak", other: "{n}-week streak" },
-  "today.stripAria": "Workouts in the last 7 days",
+  "today.stripAria": "Workouts this week",
   "today.dayDone": "trained",
   "today.dayNone": "no workout",
   "today.dayLater": "later this week",

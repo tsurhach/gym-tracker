@@ -14,7 +14,7 @@ const dayLetter = (d) => {
   return /^[A-Za-z]+$/.test(s) ? s[0] : s;
 };
 
-// Accent card: streak chip, the day's workout, the last 7 days, and the start button inside it.
+// Accent card: streak chip, the day's workout, this calendar week, and the start button inside it.
 function hero(state, now, head, name, meta, action) {
   const chip = weekChip(state.sessions, now, goalAt(state, firstDayOf(state.settings)), firstDayOf(state.settings));
   const n = chip.n;

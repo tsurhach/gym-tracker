@@ -916,7 +916,7 @@ function applyField(ctx, t) {
           : tr("plan.err.reps");
 }
 
-// Language (always bilingual, so a wrong language can be undone) and, in Hebrew, the wording choice. Hidden until Hebrew is enabled.
+// Week start: Auto (phone region) / Sunday / Monday.
 function weekStartHtml(settings) {
   const cur = settings.weekStart ?? "auto";
   return `<div class="setting-group" role="group" aria-label="${tr("plan.set.weekstart")}">
@@ -926,6 +926,7 @@ function weekStartHtml(settings) {
   </div>`;
 }
 
+// Language (always bilingual, so a wrong language can be undone) and, in Hebrew, the wording choice. Hidden until Hebrew is enabled.
 function languageHtml(settings) {
   if (!heEnabled()) return "";
   const seg = (act, cur, opts) =>
