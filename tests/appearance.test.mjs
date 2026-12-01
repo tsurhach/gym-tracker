@@ -103,7 +103,7 @@ test("appearance: the Light theme and the mode buttons never contradict", async 
   assert.equal(state.settings.appearance.mode, "light");
   assert.equal(state.settings.appearance.theme, "light");
   await tap("mode", "dark");
-  assert.equal(state.settings.appearance.theme, "violet");
+  assert.equal(state.settings.appearance.theme, "lime");
   assert.equal(state.settings.appearance.mode, "dark");
   await tap("theme", "red");
   await tap("mode", "light"); // other themes keep their theme in light mode
