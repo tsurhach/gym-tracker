@@ -1,5 +1,5 @@
 import { MUSCLES } from "../constants.js";
-import { kgHtml, minHtml, muscleName, muscleTally, nextWorkoutId, scheduleToday } from "../logic.js";
+import { kgHtml, minHtml, muscleName, muscleTally, nextWorkoutId, scheduleToday, weekStreak, weekStrip } from "../logic.js";
 import { t, weekday } from "../i18n/index.js";
 import { discardSession, startSession } from "../session.js";
 import { confirmSheet, esc, fmtKg, preloadPictures } from "../ui.js";
@@ -8,6 +8,29 @@ import { isInstalled, markSeen, seen } from "./help.js";
 import { endRest } from "../rest.js";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+const dayLetter = (d) => {
+  const s = weekday(d, "narrow");
+  return /^[A-Za-z]+$/.test(s) ? s[0] : s;
+};
+
+// Accent card: streak chip, the day's workout, the last 7 days, and the start button inside it.
+function hero(state, now, head, name, meta, action) {
+  const n = weekStreak(state.sessions, now);
+  const strip = weekStrip(state.sessions, now)
+    .map(
+      (d) =>
+        `<span class="day${d.done ? " done" : ""}${d.today ? " today" : ""}"><i role="img" aria-label="${t(d.done ? "today.dayDone" : "today.dayNone")}"></i>${dayLetter(d.dow)}</span>`,
+    )
+    .join("");
+  return `<section class="hero">
+      <div class="hero-top">${n ? `<span class="streak">${t("today.streak", { n })}</span>` : ""}<span class="hero-head">${head}</span></div>
+      ${name}
+      ${meta}
+      <div class="strip" role="group" aria-label="${t("today.stripAria")}">${strip}</div>
+      ${action}
+    </section>`;
+}
 
 function startBtn(w, primary) {
   return `<button class="btn${primary ? " btn-primary start" : ""}" data-act="start" data-w="${esc(w.id)}">${t("today.start", { name: esc(w.name) })}</button>`;
@@ -35,12 +58,14 @@ export function render(root, ctx) {
     const all = a.entries.flatMap((e) => e.sets);
     const done = all.filter((s) => s.done).length;
     const mins = Math.max(0, Math.floor((now - a.startedAt) / 60000));
-    main = `<section class="card">
-        <h3 style="margin-top:0">${t("today.inProgress")}</h3>
-        <h2>${esc(a.workoutName)}</h2>
-        <p class="muted">${t("today.progressLine", { n: done, mins: minHtml(mins) })}</p>
-      </section>
-      <a class="btn btn-primary start" href="#/workout">${t("today.resume")}</a>
+    main = `${hero(
+        state,
+        now,
+        t("today.inProgress"),
+        `<h2 class="hero-name">${esc(a.workoutName)}</h2>`,
+        `<p class="hero-meta">${t("today.progressLine", { n: done, mins: minHtml(mins) })}</p>`,
+        `<a class="btn btn-primary start" href="#/workout">${t("today.resume")}</a>`,
+      )}
       <button class="btn btn-warn" data-act="discard">${t("today.discardBtn")}</button>`;
   } else {
     const sch = scheduleToday(state);
@@ -50,17 +75,22 @@ export function render(root, ctx) {
     const others = state.workouts.filter((w) => w !== next);
     const heading = { none: t("today.upNext"), train: sch.done ? t("today.doneToday") : t("today.today"), rest: t("today.restDay") }[sch.kind];
     const count = t("today.exercises", { n: next.items.length });
-    main = `<section class="card">
-        <h3 style="margin-top:0">${heading}</h3>
-        ${
-          sch.kind === "rest"
-            ? `<h2>${t("today.nextOn", { name: esc(next.name), day: weekday(sch.next.weekday) })}</h2>`
-            : `<h2${sch.done ? ` class="muted"` : ""}>${esc(next.name)}</h2>
-        <div class="tags">${tags(next)}</div>
-        <p class="muted small">${count}</p>`
-        }
-      </section>
-      ${sch.kind === "train" && sch.done ? "" : sch.kind === "rest" ? `<button class="btn" data-act="start" data-w="${esc(next.id)}">${t("today.trainAnyway", { name: esc(next.name) })}</button>` : startBtn(next, true)}
+    const action =
+      sch.kind === "train" && sch.done
+        ? ""
+        : sch.kind === "rest"
+          ? `<button class="btn" data-act="start" data-w="${esc(next.id)}">${t("today.trainAnyway", { name: esc(next.name) })}</button>`
+          : startBtn(next, true);
+    main = `${hero(
+      state,
+      now,
+      heading,
+      sch.kind === "rest"
+        ? `<h2 class="hero-name">${t("today.nextOn", { name: esc(next.name), day: weekday(sch.next.weekday) })}</h2>`
+        : `<h2 class="hero-name${sch.done ? " muted" : ""}">${esc(next.name)}</h2>`,
+      sch.kind === "rest" ? "" : `<p class="hero-meta">${count} · ${next.muscles.map((m) => esc(muscleName(m))).join(", ")}</p>`,
+      action,
+    )}
       ${
         others.length
           ? `<h3>${t("today.another")}</h3>${others

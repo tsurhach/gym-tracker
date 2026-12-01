@@ -43,11 +43,17 @@
 .title {
   font-family: var(--display);
   font-weight: 800;
-  font-size: 44px;
+  font-size: 40px;
   line-height: 1.02;
   text-transform: uppercase;
   letter-spacing: 0.01em;
   margin: 4px 0 8px;
+  overflow-wrap: anywhere;
+}
+.set input::placeholder {
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
 }
 .stat b,
 .rest-time,
@@ -81,4 +87,191 @@
 :lang(he) h3 {
   text-transform: none;
   letter-spacing: 0;
+}
+
+/* ---- Components: iOS-style inset groups, accent hero, frosted tab bar, sheets, press states ---- */
+.card {
+  border-radius: 18px;
+}
+h3 {
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-inline: 4px;
+}
+.card > h3:first-child {
+  margin-inline: 0;
+}
+
+/* Accent hero card on Today */
+.hero {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 24px;
+  padding: 18px var(--pad) var(--pad);
+  margin-bottom: var(--gap);
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -60px;
+  inset-inline-end: -60px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 26px;
+}
+.streak {
+  background: var(--on-accent);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.hero-head {
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.72;
+}
+.hero-name {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.02;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 8px 0 4px;
+}
+:lang(he) .hero-name {
+  font-family: Heebo, system-ui, sans-serif;
+  font-size: 32px;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.hero-name.muted {
+  color: inherit;
+  opacity: 0.6;
+}
+.hero-meta {
+  opacity: 0.75;
+  font-size: 14px;
+}
+.strip {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 2px 14px;
+}
+.strip .day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+.strip .day i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--on-accent) 55%, transparent);
+}
+.strip .day.done i {
+  background: var(--on-accent);
+  border-color: var(--on-accent);
+}
+.strip .day.today {
+  opacity: 1;
+}
+.hero .btn {
+  background: var(--on-accent);
+  color: var(--accent);
+  margin-bottom: 0;
+  min-height: 54px;
+  font-size: 17px;
+}
+.hero .btn:active {
+  background: var(--on-accent);
+  filter: brightness(1.3);
+}
+
+/* Frosted tab bar with line icons */
+#tabs {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-top: 0.5px solid var(--line);
+}
+#tabs a {
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  transition:
+    transform 100ms ease-out,
+    opacity 100ms;
+}
+#tabs a svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#tabs a:active {
+  background: transparent;
+  transform: scale(0.92);
+  opacity: 0.7;
+}
+#tabs a[aria-current="page"] {
+  font-weight: 700;
+}
+
+/* Sheets: grabber, rounder corners */
+.sheet {
+  border-radius: 24px 24px 0 0;
+  position: relative;
+  padding-top: 26px;
+}
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: 38px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+/* Press states: visual only (iOS PWAs have no vibrate) */
+.icon-btn:active,
+.confirm:active,
+.chip:active {
+  transform: scale(0.92);
+}
+.btn-primary,
+.hero .btn {
+  font-weight: 700;
+}
+.set.next:not(.done) input {
+  box-shadow: 0 0 0 1px var(--accent);
 }

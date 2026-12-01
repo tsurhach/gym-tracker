@@ -67,7 +67,7 @@ export function applyTabs() {
   const nav = document.getElementById("tabs");
   nav.setAttribute("aria-label", t("tab.aria"));
   const label = { today: t("tab.today"), history: t("tab.history"), muscles: t("tab.muscles"), plan: t("tab.plan") };
-  for (const a of nav.querySelectorAll("a[data-tab]")) a.textContent = label[a.dataset.tab];
+  for (const a of nav.querySelectorAll("a[data-tab]")) a.querySelector("span").textContent = label[a.dataset.tab];
 }
 
 function parseHash(hash) {

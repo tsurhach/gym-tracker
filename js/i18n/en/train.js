@@ -1,24 +1,28 @@
 // Strings for the training screens (Today, workout, exercise, History, Muscles, body weight, rest bar, pickers) and the plain logic messages.
 // Plural value { one, other }; {placeholders}. Keys in addressesUser address the user (Hebrew gets .m/.f variants in chunk 3).
-export const addressesUser = [
-];
+export const addressesUser = [];
 export default {
   "logic.kg": "{n} kg",
   "logic.min": "{n} min",
-  "logic.firstBody": "First time. Body weight. Do as many good reps as you can.",
+  "logic.firstBody":
+    "First time. Body weight. Do as many good reps as you can.",
   "logic.firstPick": "First time. Pick a starting weight.",
-  "logic.hitAddRep": "You hit {reps} on every set. Add a rep or two, or add {kg} (belt or vest) if you have it.",
+  "logic.hitAddRep":
+    "You hit {reps} on every set. Add a rep or two, or add {kg} (belt or vest) if you have it.",
   "logic.beatReps": "Beat your reps from last time.",
   "logic.hitTry": "You hit {reps} on every set. Try {kg} today.",
   "logic.stay": "Stay at {kg} and beat your reps.",
   "logic.sec": "{n} s",
   "logic.firstTimed": "First time. Hold as long as you can with good form.",
-  "logic.hitAddSec": "You held {sec} on every set. Hold a few seconds longer, or add {kg} if you can.",
+  "logic.hitAddSec":
+    "You held {sec} on every set. Hold a few seconds longer, or add {kg} if you can.",
   "logic.beatTime": "Beat your hold time from last time.",
   "logic.hitTryTimed": "You held {sec} on every set. Try {kg} today.",
   "logic.stayTimed": "Stay at {kg} and hold longer.",
-  "logic.stuckTimed": "Same numbers for the last 3 sessions. That happens. Aim to hold a few seconds longer today.",
-  "logic.stuck": "Same numbers for the last 3 sessions. That happens. Aim for one more rep today.",
+  "logic.stuckTimed":
+    "Same numbers for the last 3 sessions. That happens. Aim to hold a few seconds longer today.",
+  "logic.stuck":
+    "Same numbers for the last 3 sessions. That happens. Aim for one more rep today.",
   "logic.plateBelow": "Below the empty weight ({kg})",
   "logic.plateEach": "each side: {plates}",
   "logic.plateBar": "just the bar",
@@ -36,7 +40,10 @@ export default {
   "today.agoDays": { one: "{n} day ago", other: "{n} days ago" },
   "today.weightLine": "{kg} · {ago}",
   "today.inProgress": "Workout in progress",
-  "today.progressLine": { one: "{mins} · {n} set logged", other: "{mins} · {n} sets logged" },
+  "today.progressLine": {
+    one: "{mins} · {n} set logged",
+    other: "{mins} · {n} sets logged",
+  },
   "today.resume": "Resume workout",
   "today.discardBtn": "Discard workout",
   "today.upNext": "Up next",
@@ -48,12 +55,17 @@ export default {
   "today.trainAnyway": "Train anyway: Start {name}",
   "today.another": "Or start another",
   "today.title": "Today",
+  "today.streak": { one: "{n}-week streak", other: "{n}-week streak" },
+  "today.stripAria": "Workouts in the last 7 days",
+  "today.dayDone": "trained",
+  "today.dayNone": "no workout",
   "today.addApp": "Add this app to your home screen",
   "today.dismissTip": "Dismiss home screen tip",
   "today.newHere": "New here? See how it works",
   "today.shortGuide": "A short guide.",
   "today.dismissNew": "Dismiss new here card",
-  "today.remindSync": "Keep your workouts safe: turn on sync or save a backup file.",
+  "today.remindSync":
+    "Keep your workouts safe: turn on sync or save a backup file.",
   "today.remindBackup": "Back up your data: export a backup file from Plan.",
   "today.dismissReminder": "Dismiss reminder",
   "today.last7": "Last 7 days",
@@ -77,11 +89,16 @@ export default {
   "workout.ssRound": "Superset · rest after the round",
   "workout.subtitle": "Tap any exercise. Do them in any order.",
   "workout.empty": "No exercises yet.",
-  "workout.emptyHint": "Tap \"Add another exercise\" below to build this workout.",
+  "workout.emptyHint":
+    'Tap "Add another exercise" below to build this workout.',
   "workout.add": "+ Add another exercise",
   "workout.finish": "Finish workout",
-  "workout.noneConfirmed": "No sets are confirmed, so nothing will be saved and this workout will be discarded.",
-  "workout.openAsk": { one: "{n} set is not confirmed and will be dropped. Finish anyway?", other: "{n} sets are not confirmed and will be dropped. Finish anyway?" },
+  "workout.noneConfirmed":
+    "No sets are confirmed, so nothing will be saved and this workout will be discarded.",
+  "workout.openAsk": {
+    one: "{n} set is not confirmed and will be dropped. Finish anyway?",
+    other: "{n} sets are not confirmed and will be dropped. Finish anyway?",
+  },
   "muscles.sets": { one: "{n} set", other: "{n} sets" },
   "muscles.notTrained": "Not trained in the last 7 days",
   "muscles.none": "No sets in the last 7 days.",
@@ -148,15 +165,23 @@ export default {
   "exercise.remove": "Remove",
   "exercise.removeSetAsk": "Remove confirmed set {n}?",
   "history.summary": { one: "{min} · {n} set", other: "{min} · {n} sets" },
-  "history.summaryLifted": { one: "{min} · {n} set · {kg} lifted", other: "{min} · {n} sets · {kg} lifted" },
+  "history.summaryLifted": {
+    one: "{min} · {n} set · {kg} lifted",
+    other: "{min} · {n} sets · {kg} lifted",
+  },
   "history.summaryAria": "Workout summary",
-  "history.bests": { one: "{n} new best: {list}", other: "{n} new bests: {list}" },
+  "history.bests": {
+    one: "{n} new best: {list}",
+    other: "{n} new bests: {list}",
+  },
   "history.progStuck": "{kg} · stuck",
   "history.progRange": "{a} → {b} kg",
   "history.chartTimeOne": "Longest hold: {t} in 1 session.",
-  "history.chartTimeMany": "Longest hold per session: {first} first, {last} latest, over {n} sessions.",
+  "history.chartTimeMany":
+    "Longest hold per session: {first} first, {last} latest, over {n} sessions.",
   "history.chartOne": "Heaviest weight: {kg} in 1 session.",
-  "history.chartMany": "Heaviest weight per session: {first} first, {last} latest, over {n} sessions.",
+  "history.chartMany":
+    "Heaviest weight per session: {first} first, {last} latest, over {n} sessions.",
   "history.needTwo": "Needs two sessions to draw a line.",
   "history.none": "No workouts yet.",
   "history.noneHint": "Finish a workout and it shows up here.",
@@ -164,17 +189,21 @@ export default {
   "history.exercises": { one: "{n} exercise", other: "{n} exercises" },
   "history.sets": { one: "{n} set", other: "{n} sets" },
   "history.tapExercise": "Tap an exercise to see its progress",
-  "history.badSet": "Weight needs a number and reps a whole number. That set was not changed.",
+  "history.badSet":
+    "Weight needs a number and reps a whole number. That set was not changed.",
   "history.deleteSet": "Delete set {n}",
   "history.back": "History",
   "history.deleteWorkout": "Delete workout",
   "history.thisExercise": "this exercise",
   "history.deleteSetAsk": "Delete set {n} of {name}?",
   "history.delete": "Delete",
-  "history.deleteWorkoutAsk": "Delete this workout? It is removed from History, progress and Muscles.",
-  "history.noteStuck": "Stuck: neither of your last two sessions beat the one before it, in weight or total reps.",
+  "history.deleteWorkoutAsk":
+    "Delete this workout? It is removed from History, progress and Muscles.",
+  "history.noteStuck":
+    "Stuck: neither of your last two sessions beat the one before it, in weight or total reps.",
   "history.noteFew": "Not stuck: it takes at least 3 sessions to tell.",
-  "history.noteOk": "Not stuck: one of your last two sessions beat the one before it.",
+  "history.noteOk":
+    "Not stuck: one of your last two sessions beat the one before it.",
   "history.title": "History",
   "history.subtitle": "Every workout, newest first",
   "rest.timer": "Rest timer",
@@ -202,9 +231,11 @@ export default {
   "picker.otherGroups": "Other muscle groups",
   "picker.other": "Other",
   "picker.noMatch": "No exercises match.",
-  "picker.noMatchTap": "No exercises match. Tap \"Show all muscle groups\" above.",
+  "picker.noMatchTap":
+    'No exercises match. Tap "Show all muscle groups" above.',
   "picker.none": "No exercises for these muscle groups.",
-  "picker.noneTap": "No exercises for these muscle groups. Tap \"Show all muscle groups\" above.",
+  "picker.noneTap":
+    'No exercises for these muscle groups. Tap "Show all muscle groups" above.',
   "picker.chosen": "Chosen: {name}",
   "picker.needName": "Give the exercise a name.",
   "swap.aria": "Swap {name}",
@@ -246,7 +277,8 @@ export default {
   "rate.feel.1": "Bad",
   "rate.feel.2": "OK",
   "rate.feel.3": "Good",
-  "rate.afterHint": "You can add this later from the workout in History, up to 7 days.",
+  "rate.afterHint":
+    "You can add this later from the workout in History, up to 7 days.",
   "rate.why": "What got in the way?",
   "rate.why.sleep": "Poor sleep",
   "rate.why.tired": "Tired",
@@ -267,7 +299,8 @@ export default {
   "rate.trend.title": "How your workouts felt",
   "rate.trend.effort": "Effort",
   "rate.trend.lifts": "Lifts felt",
-  "rate.trend.note": "Weekly average, last 8 weeks. Taller means harder effort or stronger lifts.",
+  "rate.trend.note":
+    "Weekly average, last 8 weeks. Taller means harder effort or stronger lifts.",
   "rate.trend.aria": "{name} by week, oldest first: {list}",
   "rate.trend.vs": "Last 7 days vs your 28-day average: {parts}",
   "rate.trend.part": "{name} {a} vs {b}",

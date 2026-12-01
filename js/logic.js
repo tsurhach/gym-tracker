@@ -39,14 +39,18 @@ export const isTimed = (ex) => ex?.timed === true;
 
 // "45" -> 45 s, "1:30" -> 90 s. Anything else (or over 60:00) -> null. Plain digits suit the numeric keypad.
 export function parseTime(text) {
-  const m = /^(?:(\d{1,2}):([0-5]?\d)|(\d{1,4}))$/.exec(String(text ?? "").trim());
+  const m = /^(?:(\d{1,2}):([0-5]?\d)|(\d{1,4}))$/.exec(
+    String(text ?? "").trim(),
+  );
   if (!m) return null;
-  const s = m[3] !== undefined ? Number(m[3]) : Number(m[1]) * 60 + Number(m[2]);
+  const s =
+    m[3] !== undefined ? Number(m[3]) : Number(m[1]) * 60 + Number(m[2]);
   return s <= LIMITS.seconds[1] ? s : null;
 }
 
 // 45 -> "0:45", 90 -> "1:30"
-export const fmtTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+export const fmtTime = (s) =>
+  `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 export const validSet = (weight, reps) =>
   typeof weight === "number" &&
@@ -76,7 +80,14 @@ export function exerciseHistory(sessions, exerciseId) {
 // (same pattern + same region, same pattern, same region, rest; untagged = rest), done before, different equipment (custom counts as different), shared secondary muscles; ties keep list order.
 export const pairKey = (a, b) => [a, b].sort().join("|");
 
-export function alternatives(current, all, sessions, excludeIds = new Set(), limit = 5, counts = {}) {
+export function alternatives(
+  current,
+  all,
+  sessions,
+  excludeIds = new Set(),
+  limit = 5,
+  counts = {},
+) {
   const sec = new Set(current.secondary ?? []);
   const used = (e) => counts[pairKey(current.id, e.id)] ?? 0;
   const fit = (e) => {
@@ -90,17 +101,38 @@ export function alternatives(current, all, sessions, excludeIds = new Set(), lim
     -(e.secondary ?? []).filter((m) => sec.has(m)).length,
   ];
   const pool = all
-    .filter((e) => e.primary === current.primary && e.id !== current.id && !excludeIds.has(e.id))
+    .filter(
+      (e) =>
+        e.primary === current.primary &&
+        e.id !== current.id &&
+        !excludeIds.has(e.id),
+    )
     .map((e, i) => ({ e, i, r: rank(e), f: fit(e), u: used(e) }));
   // Close matches only (owner: "not the same back muscles"). Same pattern + region if 3+ exist, else same pattern; same region only if fewer than 2
   // pattern matches; anything else only if nothing closer exists. Pairs the owner swapped before always stay.
   // Untagged current (custom exercise): no filter.
   const tagged = !!(current.pattern || current.region);
   const n = (f) => pool.filter((x) => x.f <= f).length;
-  const maxFit = !tagged ? 3 : n(0) >= 3 ? 0 : n(1) >= 2 ? 1 : n(2) >= 1 ? 2 : 3;
+  const maxFit = !tagged
+    ? 3
+    : n(0) >= 3
+      ? 0
+      : n(1) >= 2
+        ? 1
+        : n(2) >= 1
+          ? 2
+          : 3;
   return pool
     .filter((x) => x.f <= maxFit || x.u > 0)
-    .sort((a, b) => b.u - a.u || a.f - b.f || a.r[0] - b.r[0] || a.r[1] - b.r[1] || a.r[2] - b.r[2] || a.i - b.i)
+    .sort(
+      (a, b) =>
+        b.u - a.u ||
+        a.f - b.f ||
+        a.r[0] - b.r[0] ||
+        a.r[1] - b.r[1] ||
+        a.r[2] - b.r[2] ||
+        a.i - b.i,
+    )
     .slice(0, limit)
     .map((x) => x.e);
 }
@@ -145,15 +177,20 @@ export function advice(prevSets, item, ex, settings) {
   const quiet = settings?.bodyAdvice === false;
   const timed = isTimed(ex);
   if (!prevSets || prevSets.length === 0) {
-    if (timed) return { kind: "first", weight: 0, message: quiet ? "" : t("logic.firstTimed") };
+    if (timed)
+      return {
+        kind: "first",
+        weight: 0,
+        message: quiet ? "" : t("logic.firstTimed"),
+      };
     if (isBodyOnly(ex))
       return quiet
         ? { kind: "first", weight: 0, message: "" }
         : {
-        kind: "first",
-        weight: 0,
-        message: t("logic.firstBody"),
-      };
+            kind: "first",
+            weight: 0,
+            message: t("logic.firstBody"),
+          };
     return {
       kind: "first",
       weight: null,
@@ -165,13 +202,23 @@ export function advice(prevSets, item, ex, settings) {
     if (quiet) return { kind: "stay", weight: 0, message: "" };
     if (timed)
       return heavier
-        ? { kind: "heavier", weight: 0, message: t("logic.hitAddSec", { sec: t("logic.sec", { n: item.repMax }), kg: kgText(round2(item.step)) }) }
+        ? {
+            kind: "heavier",
+            weight: 0,
+            message: t("logic.hitAddSec", {
+              sec: t("logic.sec", { n: item.repMax }),
+              kg: kgText(round2(item.step)),
+            }),
+          }
         : { kind: "stay", weight: 0, message: t("logic.beatTime") };
     return heavier
       ? {
           kind: "heavier",
           weight: 0,
-          message: t("logic.hitAddRep", { reps: item.repMax, kg: kgText(round2(item.step)) }),
+          message: t("logic.hitAddRep", {
+            reps: item.repMax,
+            kg: kgText(round2(item.step)),
+          }),
         }
       : { kind: "stay", weight: 0, message: t("logic.beatReps") };
   }
@@ -181,28 +228,38 @@ export function advice(prevSets, item, ex, settings) {
       kind: "heavier",
       weight,
       message: timed
-        ? t("logic.hitTryTimed", { sec: t("logic.sec", { n: item.repMax }), kg: kgText(weight) })
+        ? t("logic.hitTryTimed", {
+            sec: t("logic.sec", { n: item.repMax }),
+            kg: kgText(weight),
+          })
         : t("logic.hitTry", { reps: item.repMax, kg: kgText(weight) }),
     };
   }
   return {
     kind: "stay",
     weight: W,
-    message: t(timed ? "logic.stayTimed" : "logic.stay", { kg: kgText(round2(W)) }),
+    message: t(timed ? "logic.stayTimed" : "logic.stay", {
+      kg: kgText(round2(W)),
+    }),
   };
 }
 
 export function prefill(prevSets, item, ex, settings) {
   const rows = Array.from({ length: item.sets }, (_, i) => i);
   if (!prevSets || prevSets.length === 0) {
-    return rows.map(() => ({ weight: isBodyOnly(ex) || isTimed(ex) ? 0 : null, reps: item.repMin }));
+    return rows.map(() => ({
+      weight: isBodyOnly(ex) || isTimed(ex) ? 0 : null,
+      reps: item.repMin,
+    }));
   }
   const a = advice(prevSets, item, ex, settings);
   if (a.kind === "heavier" && a.weight === 0) {
     // Body weight at the top of the range: same weight, one more rep than last time.
     return rows.map((i) => ({
       weight: 0,
-      reps: (prevSets[i] ?? prevSets[prevSets.length - 1]).reps + (isTimed(ex) ? 5 : 1),
+      reps:
+        (prevSets[i] ?? prevSets[prevSets.length - 1]).reps +
+        (isTimed(ex) ? 5 : 1),
     }));
   }
   if (a.kind === "heavier") {
@@ -227,7 +284,8 @@ export function beats(curr, prev) {
 export const isPersonalBest = (pastSets, { weight, reps }) =>
   pastSets.length > 0 &&
   (weight > Math.max(...pastSets.map((p) => p.weight)) ||
-    (pastSets.some((p) => p.weight === weight) && !pastSets.some((p) => p.weight >= weight && p.reps >= reps)));
+    (pastSets.some((p) => p.weight === weight) &&
+      !pastSets.some((p) => p.weight >= weight && p.reps >= reps)));
 
 export function isStuck(history) {
   if (history.length < 3) return false;
@@ -257,25 +315,68 @@ export function nextWorkoutId(workouts, sessions) {
 export function scheduleToday(state, date = new Date()) {
   const raw = state?.settings?.schedule?.days;
   const days = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
-  const set = new Set(Object.keys(days).filter((k) => /^[0-6]$/.test(k)).map(Number));
+  const set = new Set(
+    Object.keys(days)
+      .filter((k) => /^[0-6]$/.test(k))
+      .map(Number),
+  );
   const ws = Array.isArray(state?.workouts) ? state.workouts : [];
   const sessions = Array.isArray(state?.sessions) ? state.sessions : [];
   if (!set.size || !ws.length) return { kind: "none" };
   const rotation = () => nextWorkoutId(ws, sessions);
-  const resolve = (wd) => (ws.some((w) => w.id === days[wd]) ? days[wd] : rotation());
+  const resolve = (wd) =>
+    ws.some((w) => w.id === days[wd]) ? days[wd] : rotation();
   const wd = date.getDay();
   if (set.has(wd)) {
     const today = localDate(date);
-    const did = sessions.filter((s) => localDate(new Date(s.startedAt)) === today);
+    const did = sessions.filter(
+      (s) => localDate(new Date(s.startedAt)) === today,
+    );
     const fixed = ws.some((w) => w.id === days[wd]);
     const hit = fixed ? did.find((s) => s.workoutId === days[wd]) : did.at(-1);
-    return { kind: "train", workoutId: hit ? hit.workoutId : resolve(wd), done: !!hit };
+    return {
+      kind: "train",
+      workoutId: hit ? hit.workoutId : resolve(wd),
+      done: !!hit,
+    };
   }
   for (let n = 1; n <= 7; n++) {
     const d = (wd + n) % 7;
-    if (set.has(d)) return { kind: "rest", next: { workoutId: resolve(d), weekday: d } };
+    if (set.has(d))
+      return { kind: "rest", next: { workoutId: resolve(d), weekday: d } };
   }
   return { kind: "none" };
+}
+
+// The 7 days ending today, oldest first: { dow: 0-6 (Sun=0), today, done } (done = at least one session started that local day).
+export function weekStrip(sessions, now) {
+  const days = new Set(sessions.map((s) => localDate(new Date(s.startedAt))));
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(now);
+    d.setDate(d.getDate() - (6 - i));
+    return { dow: d.getDay(), today: i === 6, done: days.has(localDate(d)) };
+  });
+}
+
+// Weeks in a row (Monday to Sunday, local) with at least one session. An empty current week does not break the streak yet.
+export function weekStreak(sessions, now) {
+  const mondayOf = (ms) => {
+    const d = new Date(ms);
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return localDate(d);
+  };
+  const weeks = new Set(sessions.map((s) => mondayOf(s.startedAt)));
+  const d = new Date(now);
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  if (!weeks.has(localDate(d))) d.setDate(d.getDate() - 7);
+  let n = 0;
+  while (weeks.has(localDate(d))) {
+    n++;
+    d.setDate(d.getDate() - 7);
+  }
+  return n;
 }
 
 export function muscleTally(sessions, now) {
@@ -296,20 +397,28 @@ export const PLATE_SIZES = [25, 20, 15, 10, 5, 2.5, 1.25];
 // Plate sizes the gym has; defaults keep data saved before this existed working.
 export function gymPlates(settings) {
   const p = settings?.plates;
-  return Array.isArray(p) && p.every((x) => Number.isFinite(x) && x > 0) ? p : PLATE_SIZES;
+  return Array.isArray(p) && p.every((x) => Number.isFinite(x) && x > 0)
+    ? p
+    : PLATE_SIZES;
 }
 
 // Library exercises loaded with plates, by equipment (empty weight in kg). Only a standard bar is 20;
 // everything else defaults to 0 and the owner types the real figure in Plan.
 const EMPTY_BY_EQUIPMENT = { barbell: 20, "e-z curl bar": 0, "trap bar": 0 };
-const PLATE_MACHINES = new Set(["leg-press", "hack-squat", "calf-press-on-the-leg-press-machine"]);
+const PLATE_MACHINES = new Set([
+  "leg-press",
+  "hack-squat",
+  "calf-press-on-the-leg-press-machine",
+]);
 
 // Default empty weight for an exercise, or null when it is not plate-loaded (custom: null).
 export function plateDefault(ex) {
   if (!ex) return null;
   if (/smith/i.test(ex.name ?? "")) return 0;
   if (PLATE_MACHINES.has(ex.id)) return 0;
-  return Object.hasOwn(EMPTY_BY_EQUIPMENT, ex.equipment) ? EMPTY_BY_EQUIPMENT[ex.equipment] : null; // own keys only: "constructor" is not an equipment
+  return Object.hasOwn(EMPTY_BY_EQUIPMENT, ex.equipment)
+    ? EMPTY_BY_EQUIPMENT[ex.equipment]
+    : null; // own keys only: "constructor" is not an equipment
 }
 
 // Per-item overrides (it.plates, it.emptyKg) on top of the equipment default.
@@ -331,7 +440,9 @@ export function platesPerSide(target, bar, plates) {
   if (t < b) return { each: [], total: bar, exact: false, below: true };
   let side = Math.floor((t - b) / 2);
   const each = [];
-  for (const p of [...new Set(plates.map(g))].filter((x) => x > 0).sort((x, y) => y - x))
+  for (const p of [...new Set(plates.map(g))]
+    .filter((x) => x > 0)
+    .sort((x, y) => y - x))
     for (let n = Math.floor(side / p); n > 0; n--) {
       each.push(p / 1000);
       side -= p;
@@ -347,8 +458,16 @@ export function plateText(target, empty, plates) {
   if (r.below) return t("logic.plateBelow", { kg: kgText(round2(empty)) });
   const list = ltrText(r.each.join(" + "));
   if (r.exact)
-    return r.each.length ? t("logic.plateEachCap", { plates: list }) : empty > 0 ? t("logic.plateBarCap") : t("logic.plateNoneCap");
-  const side = r.each.length ? t("logic.plateEach", { plates: list }) : empty > 0 ? t("logic.plateBar") : t("logic.plateNone");
+    return r.each.length
+      ? t("logic.plateEachCap", { plates: list })
+      : empty > 0
+        ? t("logic.plateBarCap")
+        : t("logic.plateNoneCap");
+  const side = r.each.length
+    ? t("logic.plateEach", { plates: list })
+    : empty > 0
+      ? t("logic.plateBar")
+      : t("logic.plateNone");
   return t("logic.plateClosest", { kg: kgText(round2(r.total)), side });
 }
 
@@ -364,7 +483,10 @@ const median = (a) => {
 // rounded to 5 and kept within 20-180. Fewer than 3 usable workouts -> null (the chosen minutes stay).
 export function avgMins(sessions) {
   const last = (Array.isArray(sessions) ? sessions : [])
-    .filter((s) => typeof s?.finishedAt === "number" && typeof s.startedAt === "number")
+    .filter(
+      (s) =>
+        typeof s?.finishedAt === "number" && typeof s.startedAt === "number",
+    )
     .sort((a, b) => b.startedAt - a.startedAt)
     .slice(0, 8)
     .map((s) => (s.finishedAt - s.startedAt) / 60000)
@@ -381,13 +503,21 @@ export const calMins = (state) => {
 
 // What the phone sends: names + training days + the time choice. Nothing else leaves the phone.
 // `today` = local date "YYYY-MM-DD". A day that is "next in rotation" (or a deleted workout) is just "Workout".
-export function calendarBody(state, today, tz = Intl.DateTimeFormat().resolvedOptions().timeZone) {
+export function calendarBody(
+  state,
+  today,
+  tz = Intl.DateTimeFormat().resolvedOptions().timeZone,
+) {
   const c = state.settings.calendar;
   const raw = state.settings.schedule?.days;
   const days = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
   const name = (id) => {
     const w = (state.workouts ?? []).find((x) => x.id === id);
-    return Array.from(String(w?.name ?? "").trim()).slice(0, 60).join("") || t("cal.fallback");
+    return (
+      Array.from(String(w?.name ?? "").trim())
+        .slice(0, 60)
+        .join("") || t("cal.fallback")
+    );
   };
   return {
     from: today,
