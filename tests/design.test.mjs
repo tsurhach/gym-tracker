@@ -30,20 +30,28 @@ test("fonts: the shell cache serves woff2, and design.css is linked and precache
   assert.match(read("index.html"), /href="\.\/design\.css"/);
 });
 
-test("today: week streak counts weeks in a row, an empty current week does not break it yet; 7-day strip marks trained days", async () => {
-  const { weekStreak, weekStrip } = await import("../js/logic.js");
+test("today chip: days trained this week until the week goal is hit, then weeks in a row; a missed past week goes back to days; 7-day strip marks trained days", async () => {
+  const { weekChip, weeklyGoal, weekStrip } = await import("../js/logic.js");
   const at = (y, m, d) => new Date(y, m - 1, d, 10).getTime();
   const now = at(2026, 12, 2); // Wednesday
   const s = (...ms) => ms.map((startedAt) => ({ startedAt }));
-  assert.equal(weekStreak([], now), 0);
-  assert.equal(weekStreak(s(at(2026, 12, 1)), now), 1);
-  assert.equal(weekStreak(s(at(2026, 11, 26), at(2026, 11, 19)), now), 2); // this week empty so far
-  assert.equal(
-    weekStreak(s(at(2026, 12, 1), at(2026, 11, 24), at(2026, 11, 17)), now),
-    3,
-  );
-  assert.equal(weekStreak(s(at(2026, 12, 1), at(2026, 11, 12)), now), 1); // a missed week breaks it
-  assert.equal(weekStreak(s(at(2026, 11, 1)), now), 0);
+  const chip = (list, goal = 3) => weekChip(s(...list), now, goal);
+  // new user: nothing, or 2 days
+  assert.deepEqual(chip([]), { kind: "days", n: 0 });
+  assert.deepEqual(chip([at(2026, 11, 30), at(2026, 12, 1)]), { kind: "days", n: 2 });
+  // two sessions the same day are one day
+  assert.deepEqual(chip([at(2026, 12, 1), at(2026, 12, 1) + 3600e3]), { kind: "days", n: 1 });
+  // goal reached this week: 1-week streak
+  assert.deepEqual(chip([at(2026, 11, 30), at(2026, 12, 1), at(2026, 12, 2)]), { kind: "weeks", n: 1 });
+  // 3 weeks met, then mid-week of the 4th: 3-week streak
+  const met = (mon) => [mon, mon + 1, mon + 2].map((d) => at(2026, 11, d)); // Mondays: Nov 9, 16, 23
+  assert.deepEqual(chip([...met(9), ...met(16), ...met(23), at(2026, 12, 1)]), { kind: "weeks", n: 3 });
+  // a missed past week: back to days
+  assert.deepEqual(chip([...met(9), at(2026, 11, 17), ...met(23).slice(0, 2), at(2026, 12, 1)]), { kind: "days", n: 1 });
+  // goal comes from the weekly schedule, else the plan
+  assert.equal(weeklyGoal({ settings: { schedule: { days: { 1: "next", 3: "next", 5: "next" } } }, workouts: [{}, {}] }), 3);
+  assert.equal(weeklyGoal({ settings: {}, workouts: [{}, {}] }), 2);
+  assert.equal(weeklyGoal({}), 1);
   const strip = weekStrip(s(at(2026, 12, 2), at(2026, 11, 30)), now);
   assert.equal(strip.length, 7);
   assert.deepEqual(

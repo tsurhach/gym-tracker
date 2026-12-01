@@ -358,25 +358,44 @@ export function weekStrip(sessions, now) {
   });
 }
 
-// Weeks in a row (Monday to Sunday, local) with at least one session. An empty current week does not break the streak yet.
-export function weekStreak(sessions, now) {
-  const mondayOf = (ms) => {
+// Weekly goal = training days in the weekly schedule; no schedule = one per workout in the plan (max 7); none = 1.
+export function weeklyGoal(state) {
+  const raw = state?.settings?.schedule?.days;
+  const sched =
+    raw && typeof raw === "object" && !Array.isArray(raw)
+      ? Object.keys(raw).filter((k) => /^[0-6]$/.test(k)).length
+      : 0;
+  const plan = Array.isArray(state?.workouts) ? state.workouts.length : 0;
+  return Math.max(1, Math.min(7, sched || plan));
+}
+
+// Today chip. Days trained this week until the goal is hit; then weeks in a row (Monday to Sunday, local) that met the goal.
+// The current week only counts once it is met, but is never "broken" while it is still running. A past week below goal ends the run.
+// -> { kind: "days" | "weeks", n } (n 0 = show nothing)
+export function weekChip(sessions, now, goal) {
+  const monday = (ms) => {
     const d = new Date(ms);
     d.setHours(12, 0, 0, 0);
     d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-    return localDate(d);
+    return d;
   };
-  const weeks = new Set(sessions.map((s) => mondayOf(s.startedAt)));
-  const d = new Date(now);
-  d.setHours(12, 0, 0, 0);
-  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-  if (!weeks.has(localDate(d))) d.setDate(d.getDate() - 7);
+  const perWeek = new Map();
+  for (const s of sessions) {
+    const k = localDate(monday(s.startedAt));
+    if (!perWeek.has(k)) perWeek.set(k, new Set());
+    perWeek.get(k).add(localDate(new Date(s.startedAt)));
+  }
+  const days = (d) => perWeek.get(localDate(d))?.size || 0;
+  const d = monday(now);
+  const thisWeek = days(d);
   let n = 0;
-  while (weeks.has(localDate(d))) {
+  d.setDate(d.getDate() - 7);
+  while (days(d) >= goal) {
     n++;
     d.setDate(d.getDate() - 7);
   }
-  return n;
+  if (thisWeek >= goal) return { kind: "weeks", n: n + 1 };
+  return n ? { kind: "weeks", n } : { kind: "days", n: thisWeek };
 }
 
 export function muscleTally(sessions, now) {

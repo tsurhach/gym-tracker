@@ -55,6 +55,7 @@ export default {
   "today.trainAnyway": "Train anyway: Start {name}",
   "today.another": "Or start another",
   "today.title": "Today",
+  "today.days": { one: "{n} day this week", other: "{n} days this week" },
   "today.streak": { one: "{n}-week streak", other: "{n}-week streak" },
   "today.stripAria": "Workouts in the last 7 days",
   "today.dayDone": "trained",

@@ -1,5 +1,5 @@
 import { MUSCLES } from "../constants.js";
-import { kgHtml, minHtml, muscleName, muscleTally, nextWorkoutId, scheduleToday, weekStreak, weekStrip } from "../logic.js";
+import { kgHtml, minHtml, muscleName, muscleTally, nextWorkoutId, scheduleToday, weekChip, weeklyGoal, weekStrip } from "../logic.js";
 import { t, weekday } from "../i18n/index.js";
 import { discardSession, startSession } from "../session.js";
 import { confirmSheet, esc, fmtKg, preloadPictures } from "../ui.js";
@@ -16,7 +16,8 @@ const dayLetter = (d) => {
 
 // Accent card: streak chip, the day's workout, the last 7 days, and the start button inside it.
 function hero(state, now, head, name, meta, action) {
-  const n = weekStreak(state.sessions, now);
+  const chip = weekChip(state.sessions, now, weeklyGoal(state));
+  const n = chip.n;
   const strip = weekStrip(state.sessions, now)
     .map(
       (d) =>
@@ -24,7 +25,7 @@ function hero(state, now, head, name, meta, action) {
     )
     .join("");
   return `<section class="hero">
-      <div class="hero-top">${n ? `<span class="streak">${t("today.streak", { n })}</span>` : ""}<span class="hero-head">${head}</span></div>
+      <div class="hero-top">${n ? `<span class="streak">${t(chip.kind === "days" ? "today.days" : "today.streak", { n })}</span>` : ""}<span class="hero-head">${head}</span></div>
       ${name}
       ${meta}
       <div class="strip" role="group" aria-label="${t("today.stripAria")}">${strip}</div>

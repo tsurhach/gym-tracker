@@ -61,6 +61,11 @@ export default {
   "today.trainAnyway": "להתאמן בכל זאת: {name}",
   "today.another": "או אימון אחר",
   "today.title": "היום",
+  "today.days": {
+    one: "יום אחד השבוע",
+    two: "יומיים השבוע",
+    other: "{n} ימים השבוע",
+  },
   "today.streak": {
     one: "שבוע ברצף",
     two: "שבועיים ברצף",
