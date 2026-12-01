@@ -2,7 +2,7 @@ import { GOALS, MUSCLES } from "../constants.js";
 import { PLATE_SIZES, gymPlates, parseNum, plateRule } from "../logic.js";
 import { blankWorkouts } from "../proposal.js";
 import { applyGoal, deleteCustomExercise, setCustomTimed } from "../session.js";
-import { appearanceOf, exportCsv, exportJson } from "../store.js";
+import { exportCsv, exportJson } from "../store.js";
 import { addBackup } from "../sync.js";
 import { buildFullBackup, fmtSize, readBackup } from "../backup.js";
 import { openPicker } from "../picker.js";
@@ -18,6 +18,7 @@ import {
 } from "../planbuild.js";
 import { openSuperset, ssLetter } from "../supersheet.js";
 import { calHtml, bindCal } from "./calui.js";
+import { appearanceHtml, bindAppearance } from "./appearance.js";
 import {
   allMediaKeys,
   checkSound,
@@ -377,19 +378,7 @@ export function render(root, ctx) {
     ${section(
       "g:settings",
       tr("plan.sec.settings"),
-      `<div class="setting-group" role="group" aria-label="${tr("plan.set.appearance")}">
-        <div>${tr("plan.set.appearance")}</div>
-        <div class="seg">${[
-          ["dark", tr("plan.theme.dark")],
-          ["light", tr("plan.theme.light")],
-          ["auto", tr("plan.theme.auto")],
-        ]
-          .map(
-            ([m, l]) =>
-              `<button class="chip" data-act="theme" data-mode="${m}" aria-pressed="${appearanceOf(settings).mode === m}">${l}</button>`,
-          )
-          .join("")}</div>
-      </div>
+      `<div class="setting-group" data-appearance role="group" aria-label="${tr("plan.set.appearance")}">${appearanceHtml(settings)}</div>
       ${languageHtml(settings)}
       <label class="setting">${tr("plan.set.photos")}
         <input type="checkbox" data-field="showPhotos"${settings.showPhotos ? " checked" : ""} />
@@ -469,17 +458,6 @@ export function render(root, ctx) {
     if (!t) return;
     const { w, xi } = find(t);
     switch (t.dataset.act) {
-      case "theme": {
-        settings.appearance = {
-          ...appearanceOf(settings),
-          mode: t.dataset.mode,
-        };
-        globalThis.applyTheme?.(settings.appearance);
-        for (const b of t.parentElement.children)
-          b.setAttribute("aria-pressed", String(b === t));
-        await ctx.save({ render: false }); // no redraw: the owner may be typing in a field
-        return;
-      }
       case "lang":
       case "gender": {
         settings[t.dataset.act] = t.dataset.mode;
@@ -780,6 +758,7 @@ export function render(root, ctx) {
   root.addEventListener("click", schedule);
   root.addEventListener("change", schedule);
   bindCal(root, ctx);
+  bindAppearance(root, ctx);
 
   root.addEventListener("click", (e) => {
     const b = e.target.closest("[data-snd]");

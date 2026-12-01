@@ -62,6 +62,7 @@ const PRECACHE = [
   "./js/ui.js",
   "./js/weight.js",
   "./js/update.js",
+  "./js/screens/appearance.js",
   "./js/screens/calui.js",
   "./js/screens/exercise.js",
   "./js/screens/help.js",
