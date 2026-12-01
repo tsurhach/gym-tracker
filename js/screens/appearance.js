@@ -78,8 +78,8 @@ export function bindAppearance(root, ctx) {
     const a = appearanceOf(settings);
     const v = b.dataset.v;
     const act = b.dataset.app;
-    if (act === "mode") apply({ ...a, mode: v });
-    else if (act === "theme") apply({ ...a, theme: v });
+    if (act === "mode") apply({ ...a, mode: v, theme: a.theme === "light" && v !== "light" ? "violet" : a.theme });
+    else if (act === "theme") apply({ ...a, theme: v, mode: v === "light" ? "light" : a.mode });
     else if (act === "accent") apply({ ...a, theme: "custom", accent: v });
     else if (act === "reset")
       apply({ mode: a.mode, theme: "lime", accent: "#c8f04a" });

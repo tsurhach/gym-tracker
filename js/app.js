@@ -1,4 +1,4 @@
-import { createStore } from "./store.js";
+import { appearanceOf, createStore } from "./store.js";
 import { libraryView } from "./logic.js";
 import { fixTimedPlans, linkCustomsToLibrary } from "./migrate.js";
 import { allMediaKeys } from "./media.js";
@@ -116,6 +116,7 @@ function startSync(ctx, store, render) {
     isSafe: calm,
     applied: () => {
       applyLang(ctx.state.settings); // a language change from the other phone
+      globalThis.applyTheme?.(appearanceOf(ctx.state.settings)); // and a look change
       render();
       showBanner(t("app.updated"), { kind: "ok" });
     },

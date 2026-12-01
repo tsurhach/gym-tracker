@@ -214,3 +214,10 @@ test("theme: the setting saves through the store and reloads", async () => {
   assert.equal(s.load().state.settings.appearance.theme, "violet");
   assert.equal(st.version, 1);
 });
+
+test("applyTheme: a near-black custom colour in dark mode keeps 3:1 against the card colour too", () => {
+  const { win, vars } = boot(store(null));
+  win.applyTheme({ mode: "dark", theme: "custom", accent: "#101010" });
+  assert.ok(win.gymColor.contrast(vars["--accent"], vars["--surface2"]) >= 3);
+  assert.ok(win.gymColor.contrast(vars["--accent"], vars["--surface"]) >= 3);
+});

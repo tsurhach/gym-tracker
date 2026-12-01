@@ -39,7 +39,7 @@
 }
 :root[data-theme="light"] .photo img[src$=".svg"],
 :root[data-theme="light"] .pick-thumb[src$=".svg"] {
-  filter: invert(1); /* #1a1d24 fill becomes #e5e2db */
+  filter: invert(1) brightness(1.17); /* #1a1d24 fill -> #e5e2db -> clipped to white, the light --surface */
 }
 
 * {

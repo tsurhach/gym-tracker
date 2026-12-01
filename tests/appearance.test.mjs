@@ -90,3 +90,23 @@ test("appearance: taps change the stored setting, apply it at once, save without
   assert.match(box.innerHTML, /data-app="reset"/);
   delete globalThis.applyTheme;
 });
+
+test("appearance: the Light theme and the mode buttons never contradict", async () => {
+  globalThis.applyTheme = () => {};
+  const state = emptyState();
+  const ctx = { state, save: async () => {} };
+  const box = { innerHTML: "", contains: () => true };
+  const handlers = {};
+  bindAppearance({ addEventListener: (n, f) => (handlers[n] = f), querySelector: () => box }, ctx);
+  const tap = (act, v) => handlers.click({ target: { closest: () => ({ dataset: { app: act, v } }) } });
+  await tap("theme", "light");
+  assert.equal(state.settings.appearance.mode, "light");
+  assert.equal(state.settings.appearance.theme, "light");
+  await tap("mode", "dark");
+  assert.equal(state.settings.appearance.theme, "violet");
+  assert.equal(state.settings.appearance.mode, "dark");
+  await tap("theme", "red");
+  await tap("mode", "light"); // other themes keep their theme in light mode
+  assert.deepEqual([state.settings.appearance.theme, state.settings.appearance.mode], ["red", "light"]);
+  delete globalThis.applyTheme;
+});

@@ -171,7 +171,7 @@
                   : DARK[theme]
                     ? DARK[theme][5]
                     : DARK.lime[5];
-            acc = guard(acc, base[0]);
+            acc = guard(acc, light ? base[0] : base[2]);
             var d = document,
               root = d.documentElement;
             root.dataset.theme = light ? "light" : "dark";
