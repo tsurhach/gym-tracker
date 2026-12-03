@@ -86,7 +86,13 @@ const colorStep = (m) => {
         `<span class="day${done && i < 3 ? " done" : ""}${i === 3 ? " today" : ""}${i > 3 ? " future" : ""}"><i></i>${dayLetter(i)}</span>`,
     )
     .join("");
-  const dots = THEMES.filter(([n]) => n !== "custom")
+  const modes = ["light", "dark"]
+    .map(
+      (k) =>
+        `<button class="chip" data-act="tour-mode" data-v="${k}" aria-pressed="${m.appearance.mode === k}">${t(`plan.theme.${k}`)}</button>`,
+    )
+    .join("");
+  const dots = THEMES.filter(([n]) => n !== "custom" && n !== "light")
     .map(
       ([n, hex]) =>
         `<button class="theme-dot" data-act="tour-theme" data-v="${n}" data-hex="${hex}" aria-pressed="${m.appearance.theme === n}"><i style="background:${hex}"></i><span>${t(`plan.app.t.${n}`)}</span></button>`,
@@ -97,6 +103,7 @@ const colorStep = (m) => {
     : "#c8f04a";
   return `<h1 class="tour-title">${t("tour.color.title")}</h1>
     <p class="muted">${t("tour.color.sub")}</p>
+    <div class="seg tour-modes">${modes}</div>
     <div class="hero tour-hero" aria-hidden="true">
       <div class="hero-top"><span class="streak">${t("today.streak", { n: 5 })}</span></div>
       <h2 class="hero-name">${t("tour.color.name")}</h2>
@@ -217,9 +224,14 @@ export function setLook(ctx, next) {
   ctx.state.settings.appearance = next;
   globalThis.applyTheme?.(next);
 }
+export function chooseMode(ctx, mode) {
+  const a = appearanceOf(ctx.state.settings);
+  setLook(ctx, { ...a, mode, theme: a.theme === "light" ? "lime" : a.theme });
+  return ctx.save({ render: false });
+}
 export function chooseTheme(ctx, theme) {
   const a = appearanceOf(ctx.state.settings);
-  setLook(ctx, { ...a, theme, mode: theme === "light" ? "light" : "dark" });
+  setLook(ctx, { ...a, theme, mode: theme === "light" ? "light" : a.mode });
   return ctx.save({ render: false });
 }
 
@@ -386,6 +398,9 @@ async function onClick(c, e) {
     c.choice = c.choice === b.dataset.v ? null : b.dataset.v;
     for (const o of c.root.querySelectorAll("[data-act=tour-choice]"))
       o.setAttribute("aria-pressed", String(o.dataset.v === c.choice));
+  } else if (act === "tour-mode") {
+    await chooseMode(c.ctx, b.dataset.v);
+    paintDots(c);
   } else if (act === "tour-theme") {
     ripple(c, e.clientX, e.clientY, b.dataset.hex);
     const p = chooseTheme(c.ctx, b.dataset.v);
@@ -397,6 +412,8 @@ function paintDots(c) {
   const a = appearanceOf(c.ctx.state.settings);
   for (const d of c.root.querySelectorAll("[data-act=tour-theme]"))
     d.setAttribute("aria-pressed", String(d.dataset.v === a.theme));
+  for (const d of c.root.querySelectorAll("[data-act=tour-mode]"))
+    d.setAttribute("aria-pressed", String(d.dataset.v === a.mode));
   c.root
     .querySelector(".tour-custom")
     ?.setAttribute("aria-pressed", String(a.theme === "custom"));
@@ -439,7 +456,6 @@ export async function startTour(ctx, { replay = false, force = false } = {}) {
       globalThis.applyTheme?.({
         ...appearanceOf(ctx.state.settings),
         theme: "custom",
-        mode: "dark",
         accent: v,
       });
     });
@@ -449,7 +465,6 @@ export async function startTour(ctx, { replay = false, force = false } = {}) {
     setLook(ctx, {
       ...appearanceOf(ctx.state.settings),
       theme: "custom",
-      mode: "dark",
       accent: e.target.value,
     });
     paintDots(c);

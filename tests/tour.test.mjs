@@ -9,6 +9,7 @@ import en from "../js/i18n/en/tour.js";
 import he from "../js/i18n/he/tour.js";
 import {
   chooseLang,
+  chooseMode,
   chooseTheme,
   finish,
   play,
@@ -281,17 +282,30 @@ test("sw.js precaches the tour files", () => {
     assert.ok(sw.includes(`"${f}"`), f);
 });
 
-test("owner: 'once you press Light there is no option to return to dark in the tour'", async () => {
+test("owner: 'a dark button like the light button; colours keep the light or dark setting'", async () => {
   const seen = [];
   globalThis.applyTheme = (a) => seen.push(a);
+  const look = (ctx) => {
+    const { mode, theme } = ctx.state.settings.appearance;
+    return [mode, theme];
+  };
   try {
     const { ctx } = makeCtx();
-    await chooseTheme(ctx, "light");
-    assert.equal(ctx.state.settings.appearance.mode, "light");
+    await chooseMode(ctx, "dark");
+    await chooseTheme(ctx, "violet");
+    assert.deepEqual(look(ctx), ["dark", "violet"]);
+    await chooseMode(ctx, "light");
+    await chooseTheme(ctx, "violet");
+    assert.deepEqual(look(ctx), ["light", "violet"]);
+    assert.deepEqual(look({ state: { settings: seen.at(-1) && { appearance: seen.at(-1) } } }), ["light", "violet"]);
     await chooseTheme(ctx, "lime");
-    assert.equal(ctx.state.settings.appearance.theme, "lime");
-    assert.equal(ctx.state.settings.appearance.mode, "dark");
-    assert.equal(seen.at(-1).mode, "dark");
+    assert.deepEqual(look(ctx), ["light", "lime"]);
+    await chooseMode(ctx, "dark");
+    assert.deepEqual(look(ctx), ["dark", "lime"]);
+    const html = stepHtml("color", { ids: ["color"] });
+    assert.match(html, /data-act="tour-mode" data-v="light"/);
+    assert.match(html, /data-act="tour-mode" data-v="dark"/);
+    assert.ok(!html.includes('data-act="tour-theme" data-v="light"'), "no Light colour swatch");
   } finally {
     delete globalThis.applyTheme;
   }

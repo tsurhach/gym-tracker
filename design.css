@@ -568,7 +568,8 @@ html[dir="rtl"] .tour-back svg {
 :lang(he) .tour-hero .hero-name {
   font-size: 26px;
 }
-.tour .themes {
+.tour .themes,
+.tour-modes {
   width: 100%;
 }
 .tour-custom {
