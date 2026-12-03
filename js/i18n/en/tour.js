@@ -29,8 +29,8 @@ export default {
   "tour.wo.b1": "Tap the ring to log a set.",
   "tour.wo.b2": "Set logged. You can change the weight and reps any time.",
   "tour.wo.b3":
-    "The rest timer appears under your sets. Turn on Rest alert in Settings to get a notice when the phone is locked.",
-  "tour.wo.b4": "Not the right exercise? Tap Swap and pick a close match.",
+    "The rest timer appears under your sets. Turn on Rest alert in Settings to get a notice when the phone is locked. Tap Swap to change the exercise.",
+  "tour.wo.b4": "Pick a close match.",
   "tour.wo.ex1": "Bench press",
   "tour.wo.set": "Set {n}",
   "tour.wo.rest": "Rest",

@@ -804,9 +804,9 @@ html[dir="rtl"] .tp-rest u {
 }
 .tour-confetti i {
   position: absolute;
-  width: 10px;
-  height: 14px;
-  border-radius: 2px;
+  width: 15px;
+  height: 21px;
+  border-radius: 3px;
   will-change: transform, opacity;
 }
 .tour-note {

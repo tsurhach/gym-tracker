@@ -280,3 +280,45 @@ test("sw.js precaches the tour files", () => {
   ])
     assert.ok(sw.includes(`"${f}"`), f);
 });
+
+test("owner: 'once you press Light there is no option to return to dark in the tour'", async () => {
+  const seen = [];
+  globalThis.applyTheme = (a) => seen.push(a);
+  try {
+    const { ctx } = makeCtx();
+    await chooseTheme(ctx, "light");
+    assert.equal(ctx.state.settings.appearance.mode, "light");
+    await chooseTheme(ctx, "lime");
+    assert.equal(ctx.state.settings.appearance.theme, "lime");
+    assert.equal(ctx.state.settings.appearance.mode, "dark");
+    assert.equal(seen.at(-1).mode, "dark");
+  } finally {
+    delete globalThis.applyTheme;
+  }
+});
+
+test("owner: 'when I press Swap it finishes and says I'm all set; Next shows the swap options'", () => {
+  const swap = (h) => /<button class="tp-swap" data-act="tour-beat"/.test(h);
+  const b2 = stepHtml("workout", { ids: ["workout"], beat: 2 });
+  assert.ok(swap(b2), "beat 2: Swap is the tap target");
+  assert.ok(!b2.includes("tp-sheet"));
+  const b3 = stepHtml("workout", { ids: ["workout"], beat: 3 });
+  assert.ok(b3.includes("tp-sheet"), "beat 3 shows the swap options");
+  assert.ok(!swap(b3), "Swap is no longer the target on the sheet");
+  assert.equal(
+    (b3.match(/class="tp-alt" data-act="tour-beat"/g) || []).length,
+    2,
+  );
+  assert.match(en["tour.wo.b3"], /Tap Swap to change the exercise\.$/);
+  assert.equal(en["tour.wo.b4"], "Pick a close match.");
+  assert.ok(he["tour.wo.b3"].includes("החלפה") && he["tour.wo.b4"]);
+});
+
+test("owner: confetti on Done is bigger, longer and more dramatic", () => {
+  assert.match(read("js/tour.js"), /\[40, 1, 1, 0\], \[16, 0\.7, 0\.75, 400\]/);
+  assert.match(read("js/tour.js"), /duration: 2400 \+/);
+  assert.match(
+    read("design.css"),
+    /\.tour-confetti i \{[^}]*width: 15px;[^}]*height: 21px;/,
+  );
+});

@@ -137,9 +137,9 @@ const phone = (m) => {
     beat === 2
       ? `<div class="tp-rest"><b>${t("tour.wo.rest")}</b><span>${ltr("1:30")}</span><u></u></div>`
       : "";
-  const swapBtn = `<button class="tp-swap" ${beat === 3 ? 'data-act="tour-beat" ' : 'tabindex="-1" aria-hidden="true" '}>${t("tour.wo.swap")}${beat === 3 ? '<span class="tp-ghost"></span>' : ""}</button>`;
+  const swapBtn = `<button class="tp-swap" ${beat === 2 ? 'data-act="tour-beat" ' : 'tabindex="-1" aria-hidden="true" '}>${t("tour.wo.swap")}${beat === 2 ? '<span class="tp-ghost"></span>' : ""}</button>`;
   const alt = (k, i) =>
-    `<div class="tp-alt">${m.pics?.[i] ? `<img class="tp-img" src="${m.pics[i]}" alt="" width="56" height="42" decoding="async" />` : '<span class="tp-img"></span>'}<b>${t(k)}</b></div>`;
+    `<div class="tp-alt" data-act="tour-beat">${m.pics?.[i] ? `<img class="tp-img" src="${m.pics[i]}" alt="" width="56" height="42" decoding="async" />` : '<span class="tp-img"></span>'}<b>${t(k)}</b></div>`;
   const sheet =
     beat === 3
       ? `<div class="tp-sheet">${alt("tour.wo.alt1", 0)}${alt("tour.wo.alt2", 1)}</div>`
@@ -219,7 +219,7 @@ export function setLook(ctx, next) {
 }
 export function chooseTheme(ctx, theme) {
   const a = appearanceOf(ctx.state.settings);
-  setLook(ctx, { ...a, theme, mode: theme === "light" ? "light" : a.mode });
+  setLook(ctx, { ...a, theme, mode: theme === "light" ? "light" : "dark" });
   return ctx.save({ render: false });
 }
 
@@ -284,35 +284,32 @@ const model = (c) => {
 function burst(root) {
   const box = root.querySelector(".tour-confetti");
   if (!box) return;
-  const n = 20;
-  for (let k = 0; k < n; k++) {
-    const p = document.createElement("i");
-    p.style.background = [
-      "var(--accent)",
-      "var(--text)",
-      "#ffd23f",
-      "#ff4fa3",
-      "#3d9bff",
-    ][k % 5];
-    box.append(p);
-    const ang = (k / n) * 2 * Math.PI;
-    const d = 110 + (k % 5) * 30;
-    play(
-      p,
-      [
-        { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+  const colors = ["var(--accent)", "var(--text)", "#ffd23f", "#ff4fa3", "#3d9bff"];
+  // Two waves from the check ring: a big one, then a smaller one 0.4 s later.
+  for (const [n, size, push, wait] of [[40, 1, 1, 0], [16, 0.7, 0.75, 400]])
+    for (let k = 0; k < n; k++) {
+      const p = document.createElement("i");
+      p.style.background = colors[k % 5];
+      p.style.scale = String(size);
+      box.append(p);
+      const ang = (k / n) * 2 * Math.PI + wait;
+      const d = (150 + (k % 5) * 40) * push;
+      play(
+        p,
+        [
+          { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+          {
+            transform: `translate(${Math.round(Math.cos(ang) * d)}px,${Math.round(Math.sin(ang) * d + 50)}px) rotate(${k * 47}deg)`,
+            opacity: 0,
+          },
+        ],
         {
-          transform: `translate(${Math.round(Math.cos(ang) * d)}px,${Math.round(Math.sin(ang) * d)}px) rotate(${k * 47}deg)`,
-          opacity: 0,
+          duration: 2400 + (k % 4) * 200,
+          delay: 150 + wait + k * 10,
+          easing: "cubic-bezier(.2,.7,.3,1)",
         },
-      ],
-      {
-        duration: 1400 + (k % 4) * 200,
-        delay: 150 + k * 10,
-        easing: "cubic-bezier(.2,.7,.3,1)",
-      },
-    );
-  }
+      );
+    }
 }
 
 function ripple(c, x, y, color) {
@@ -442,6 +439,7 @@ export async function startTour(ctx, { replay = false, force = false } = {}) {
       globalThis.applyTheme?.({
         ...appearanceOf(ctx.state.settings),
         theme: "custom",
+        mode: "dark",
         accent: v,
       });
     });
@@ -451,6 +449,7 @@ export async function startTour(ctx, { replay = false, force = false } = {}) {
     setLook(ctx, {
       ...appearanceOf(ctx.state.settings),
       theme: "custom",
+      mode: "dark",
       accent: e.target.value,
     });
     paintDots(c);
