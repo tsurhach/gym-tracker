@@ -332,14 +332,17 @@ function paintPictures(root, urls) {
   const btn = root.querySelector('[data-act="pics-dl"]');
   if (!line?.isConnected) return clearInterval(picTimer);
   return savedPictureCount(urls).then((n) => {
-    if (!line.isConnected) return clearInterval(picTimer);
+    if (!line.isConnected) return;
     btn.hidden = n === null;
+    const note = root.querySelector("[data-pics-note]");
     if (n === null) {
       line.textContent = tr("plan.pics.na");
+      note.hidden = true;
       return clearInterval(picTimer);
     }
     line.textContent = tr("plan.pics.line", { n: ltrText(String(n)), m: ltrText(String(urls.length)) });
     const all = n >= urls.length;
+    note.hidden = all;
     btn.disabled = all;
     btn.textContent = tr(all ? "plan.pics.all" : "plan.pics.btn");
     if (all) clearInterval(picTimer);
@@ -407,7 +410,7 @@ export function render(root, ctx) {
       </label>
       <p class="muted small" data-pics>${tr("plan.pics.line", { n: "…", m: "…" })}</p>
       <button class="btn" data-act="pics-dl" hidden>${tr("plan.pics.btn")}</button>
-      <p class="muted small">${tr("plan.pics.note")}</p>
+      <p class="muted small" data-pics-note>${tr("plan.pics.note")}</p>
       <label class="setting">${tr("plan.set.bodyadvice")}
         <input type="checkbox" data-field="bodyAdvice"${settings.bodyAdvice === false ? "" : " checked"} />
       </label>
@@ -461,8 +464,10 @@ export function render(root, ctx) {
   });
 
   current = { root, ctx };
+  const picUrls = allPictureUrls(ctx.library);
   clearInterval(picTimer);
-  paintPictures(root, allPictureUrls(ctx.library));
+  paintPictures(root, picUrls);
+  picTimer = setInterval(() => paintPictures(root, picUrls), 2000);
   getBlob(SOUND_KEY).then((b) => {
     snd.custom = !!b;
     paintSound();
@@ -486,10 +491,7 @@ export function render(root, ctx) {
     const { w, xi } = find(t);
     switch (t.dataset.act) {
       case "pics-dl": {
-        const urls = allPictureUrls(ctx.library);
         downloadPictures();
-        clearInterval(picTimer);
-        picTimer = setInterval(() => paintPictures(root, urls), 2000);
         return;
       }
       case "weekstart": {

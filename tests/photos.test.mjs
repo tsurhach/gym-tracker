@@ -141,3 +141,10 @@ test("picture count uses the same URL list as exImageUrls, including img and ext
   const swUrls = [...new Set(real.flatMap((e) => Array.from({ length: e.images || 0 }, (_, i) => `./img/ex/${e.img || e.id}/${i}.${e.ext || "svg"}`)))];
   assert.deepEqual(allPictureUrls(real), swUrls);
 });
+
+test("a picture that was loaded again keeps its colours: no CSS selector ends the src with .svg or .png", () => {
+  const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /src\$=/);
+  assert.match(css, /\.photo img\[src\*="\.svg"\]/);
+  assert.match(css, /\.photo img\[src\*="\.png"\]/);
+});

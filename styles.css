@@ -32,13 +32,13 @@
   --warning: #8a5300;
   color-scheme: light;
 }
-:root[data-theme="light"] .photo img[src$=".png"],
-:root[data-theme="light"] .pick-thumb[src$=".png"] {
+:root[data-theme="light"] .photo img[src*=".png"],
+:root[data-theme="light"] .pick-thumb[src*=".png"] {
   filter: none;
   mix-blend-mode: multiply;
 }
-:root[data-theme="light"] .photo img[src$=".svg"],
-:root[data-theme="light"] .pick-thumb[src$=".svg"] {
+:root[data-theme="light"] .photo img[src*=".svg"],
+:root[data-theme="light"] .pick-thumb[src*=".svg"] {
   filter: invert(1) brightness(1.17); /* #1a1d24 fill -> #e5e2db -> clipped to white, the light --surface */
 }
 
@@ -848,8 +848,8 @@ a.btn-primary {
   margin: 0 0 var(--gap);
   line-height: 1.45;
 }
-.photo img[src$=".png"],
-.pick-thumb[src$=".png"] {
+.photo img[src*=".png"],
+.pick-thumb[src*=".png"] {
   filter: invert(0.9);
 }
 .media-ctl {
