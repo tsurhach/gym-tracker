@@ -3,7 +3,7 @@
 import { t } from "../i18n/index.js";
 import { appearanceOf } from "../store.js";
 
-const THEMES = [
+export const THEMES = [
   ["lime", "#c8f04a"],
   ["violet", "#a78bfa"],
   ["red", "#ff4d5a"],
@@ -12,7 +12,7 @@ const THEMES = [
   ["light", "#6d3df0"],
   ["custom", null],
 ];
-const SWATCHES = [
+export const SWATCHES = [
   "#ff4fa3",
   "#ff4d5a",
   "#ff8a1f",

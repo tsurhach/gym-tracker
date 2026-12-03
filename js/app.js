@@ -23,6 +23,7 @@ import { createShare } from "./share.js";
 import { createCalSync } from "./calendar.js";
 import * as passkey from "./passkey.js";
 import { applyLang, exHint, exHowto, heEnabled, setExHe, t } from "./i18n/index.js";
+import { closeTour, shouldShow, startTour } from "./tour.js";
 
 function storeError(info) {
   try {
@@ -101,7 +102,7 @@ function startSync(ctx, store, render) {
   const calm = () => {
     const tag = document.activeElement?.tagName;
     const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable;
-    return ["#/today", "#/history", "#/muscles"].includes(location.hash || "#/today") && !typing && !document.querySelector(".sheet");
+    return ["#/today", "#/history", "#/muscles"].includes(location.hash || "#/today") && !typing && !document.querySelector(".sheet") && !document.querySelector(".tour");
   };
   const s = createSync({
     getState: () => ctx.state,
@@ -115,6 +116,7 @@ function startSync(ctx, store, render) {
     },
     isSafe: calm,
     applied: () => {
+      if (ctx.state.settings.tourDone) closeTour({ silent: true }); // finished on the other phone
       applyLang(ctx.state.settings); // a language change from the other phone
       globalThis.applyTheme?.(appearanceOf(ctx.state.settings)); // and a look change
       render();
@@ -286,6 +288,13 @@ async function main() {
   ctx.cal = createCalSync({ getState: () => ctx.state, storage: browserStorage(), onRefused: () => showBanner(t("app.calRefused"), { sticky: true }) });
   if (SYNC_ENABLED) startSync(ctx, store, () => (ctx.cal.changed(), render())); // sync may bring new calendar keys or days
   ctx.cal.changed(); // app start: send if the feed is out of date or old
+  // First-run tour: once (?tour=1 forces it). With sync on, wait up to 2 s for the first sync so a tour finished on the other phone is not shown again.
+  if (!loaded.recovered) {
+    const force = /[?&]tour=1(&|$)/.test(location.search);
+    const go = () => shouldShow(ctx.state, { force }) && startTour(ctx, { force });
+    if (ctx.sync?.active()) Promise.race([ctx.sync.syncNow(), new Promise((r) => setTimeout(r, 2000))]).catch(() => {}).then(go);
+    else go();
+  }
   window.addEventListener("hashchange", render);
   render();
   // A workout is already running (app reopened): make sure its pictures are on the phone.

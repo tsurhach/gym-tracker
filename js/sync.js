@@ -57,6 +57,8 @@ export function merge(local, remote) {
   out.settings = {
     ...newer(local.settings, remote.settings, settingsSig),
     lastExportAt: local.settings.lastExportAt ?? null,
+    // The tour flag only ever goes false -> true: a device that has not seen the tour must not wipe it.
+    ...(local.settings.tourDone || remote.settings.tourDone ? { tourDone: true } : {}),
   };
   // goalLog (weekly-goal history) only grows: union by date, the winning settings' entry first on a clash.
   const log = new Map();

@@ -1,5 +1,6 @@
 // "How to use" guide for people who are new to the app. Static text; no app data is read or changed.
 import { t } from "../i18n/index.js";
+import { startTour } from "../tour.js";
 const FLAG = "gymtracker.helpSeen";
 
 export const isInstalled = () => {
@@ -108,6 +109,7 @@ export function render(root, ctx) {
   const open = (k) => (want ? k === want : k === "install" && !isInstalled());
   root.innerHTML = `<h1 class="title">${t("help.title")}</h1>
     <p class="muted" style="margin:0 0 12px">${t("help.hint")}</p>
+    <button class="btn" data-act="tour">${t("tour.replay")}</button>
     ${[...sections(), syncSection(), backupSection(), shareSection()].map(
       ([
         k,
@@ -120,5 +122,6 @@ export function render(root, ctx) {
     </details>`,
     ).join("")}
     <a class="btn" href="#/today">${t("help.back")}</a>`;
+  root.querySelector("[data-act=tour]").onclick = () => startTour(ctx, { replay: true });
   if (want) root.querySelector(`#help-${CSS.escape(want)}`)?.scrollIntoView();
 }

@@ -6,9 +6,16 @@ import train, { addressesUser as a2 } from "./en/train.js";
 import plan, { addressesUser as a3 } from "./en/plan.js";
 import social, { addressesUser as a4 } from "./en/social.js";
 import extra from "./en/extra.js";
+import tour from "./en/tour.js";
 
 export const addressesUser = [...a1, ...a2, ...a3, ...a4];
-export default { ...common, ...train, ...plan, ...social, ...extra,
+export default {
+  ...common,
+  ...train,
+  ...plan,
+  ...social,
+  ...extra,
+  ...tour,
   "settings.wording": "Wording",
   "settings.gender.neutral": "Neutral",
   "settings.gender.male": "Male",

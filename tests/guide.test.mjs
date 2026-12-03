@@ -44,7 +44,7 @@ const DOC = {
   backupNudgeDismissedAt: ["plan.sec.backup"],
 };
 // Not something the owner sets: bookkeeping or the old light/dark value (now appearance.mode).
-const INTERNAL = new Set(["theme", "updatedAt", "timedFixed", "goalLog"]);
+const INTERNAL = new Set(["theme", "updatedAt", "timedFixed", "goalLog", "tourDone"]);
 
 function settingsKeysInCode() {
   const keys = new Set(Object.keys(emptyState().settings));

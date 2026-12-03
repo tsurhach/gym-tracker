@@ -123,6 +123,8 @@ export function isValidState(o) {
     typeof o.settings.shareWeight !== "boolean"
   )
     return false;
+  if (o.settings.tourDone !== undefined && typeof o.settings.tourDone !== "boolean")
+    return false;
   // Weekly-goal history and first day of the week (both optional; junk is dropped on load).
   if (
     o.settings.goalLog !== undefined &&

@@ -4,8 +4,14 @@ import common from "./he/common.js";
 import train from "./he/train.js";
 import plan from "./he/plan.js";
 import social from "./he/social.js";
+import tour from "./he/tour.js";
 
-export default { ...common, ...train, ...plan, ...social,
+export default {
+  ...common,
+  ...train,
+  ...plan,
+  ...social,
+  ...tour,
   "settings.wording": "ניסוח",
   "settings.gender.neutral": "ניטרלי",
   "settings.gender.male": "זכר",
