@@ -289,7 +289,7 @@ async function main() {
   if (SYNC_ENABLED) startSync(ctx, store, () => (ctx.cal.changed(), render())); // sync may bring new calendar keys or days
   ctx.cal.changed(); // app start: send if the feed is out of date or old
   // First-run tour: once (?tour=1 forces it). With sync on, wait up to 2 s for the first sync so a tour finished on the other phone is not shown again.
-  if (!loaded.recovered) {
+  if (!loaded.recovered && !ctx.state.active) {
     const force = /[?&]tour=1(&|$)/.test(location.search);
     const go = () => shouldShow(ctx.state, { force }) && startTour(ctx, { force });
     if (ctx.sync?.active()) Promise.race([ctx.sync.syncNow(), new Promise((r) => setTimeout(r, 2000))]).catch(() => {}).then(go);

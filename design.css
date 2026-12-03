@@ -438,6 +438,7 @@ html[dir="rtl"] .tour-back svg {
 }
 .tour-stage {
   flex: 1;
+  overflow-x: hidden; /* confetti must not make a sideways scrollbar */
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 12px 0;
@@ -464,16 +465,16 @@ html[dir="rtl"] .tour-back svg {
   text-transform: none;
 }
 .tour.enter .tour-stage > * {
-  animation: tour-in 0.4s both ease-out;
+  animation: tour-in 0.25s both ease-out;
 }
 .tour.enter .tour-stage > :nth-child(2) {
-  animation-delay: 0.06s;
+  animation-delay: 0.03s;
 }
 .tour.enter .tour-stage > :nth-child(3) {
-  animation-delay: 0.12s;
+  animation-delay: 0.06s;
 }
 .tour.enter .tour-stage > :nth-child(4) {
-  animation-delay: 0.18s;
+  animation-delay: 0.09s;
 }
 @keyframes tour-in {
   from {
@@ -803,8 +804,8 @@ html[dir="rtl"] .tp-rest u {
 }
 .tour-confetti i {
   position: absolute;
-  width: 8px;
-  height: 12px;
+  width: 10px;
+  height: 14px;
   border-radius: 2px;
   will-change: transform, opacity;
 }
@@ -823,26 +824,32 @@ html[dir="rtl"] .tp-rest u {
   overflow: hidden;
 }
 .ts-glyph {
+  position: relative;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
   color: var(--accent);
   font-size: 11px;
-  animation: tour-pulse2 3s ease-in-out infinite;
+  animation: tour-pulse2 2.4s ease-in-out infinite;
 }
-.ts-glyph em {
-  font-style: normal;
+.ts-glyph::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: tour-pulse 1.2s ease-out infinite;
 }
 @keyframes tour-pulse2 {
   0%,
   100% {
     transform: scale(1);
   }
-  15% {
-    transform: scale(1.25);
+  20% {
+    transform: scale(1.5);
   }
-  30% {
+  40% {
     transform: scale(1);
   }
 }

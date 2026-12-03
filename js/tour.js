@@ -70,7 +70,6 @@ const icon = (k) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const CHEVRON =
   '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const SHARE =
   '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
 
@@ -153,6 +152,8 @@ const workoutStep = (m) => `<h1 class="tour-title">${t("tour.wo.title")}</h1>
     ${phone(m)}
     <div class="tour-beats" aria-hidden="true">${[0, 1, 2, 3].map((i) => `<i class="${i === m.beat ? "on" : ""}"></i>`).join("")}</div>`;
 
+const IOS_ADD = "Add to Home Screen"; // iOS's own menu text, shown as-is in the mock
+
 const doneStep = (m) => {
   let hint = "";
   if (m.installed)
@@ -161,12 +162,12 @@ const doneStep = (m) => {
     hint = `<p class="tour-note">${t("tour.done.ios")}</p>
       <div class="tour-share" aria-hidden="true" dir="ltr">
         <div class="ts-bar"><span class="ts-glyph">${SHARE}</span></div>
-        <div class="ts-menu"><span>${t("tour.done.add")}</span><b>+</b><i class="ts-tap"></i></div>
+        <div class="ts-menu"><span>${IOS_ADD}</span><b>+</b><i class="ts-tap"></i></div>
       </div>`;
   else hint = `<p class="tour-note">${t("tour.done.other")}</p>`;
   return `<div class="tour-confetti" aria-hidden="true"></div>
     <svg class="tour-check" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--accent)" stroke-width="6"/><path d="M30 52l14 14 27-30" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h1 class="tour-title">${t("tour.done.title")}</h1>
+    <h1 class="tour-title">${t(!m.installed && m.ios ? "tour.done.almost" : "tour.done.title")}</h1>
     <p>${t("tour.done.body")}</p>${hint}`;
 };
 
@@ -289,12 +290,13 @@ function burst(root) {
     p.style.background = [
       "var(--accent)",
       "var(--text)",
-      "var(--muted)",
-      "var(--accent)",
-    ][k % 4];
+      "#ffd23f",
+      "#ff4fa3",
+      "#3d9bff",
+    ][k % 5];
     box.append(p);
     const ang = (k / n) * 2 * Math.PI;
-    const d = 90 + (k % 5) * 24;
+    const d = 110 + (k % 5) * 30;
     play(
       p,
       [
@@ -305,8 +307,8 @@ function burst(root) {
         },
       ],
       {
-        duration: 900 + (k % 4) * 150,
-        delay: 350 + k * 12,
+        duration: 1400 + (k % 4) * 200,
+        delay: 150 + k * 10,
         easing: "cubic-bezier(.2,.7,.3,1)",
       },
     );
@@ -381,6 +383,7 @@ async function onClick(c, e) {
   else if (act === "tour-lang") {
     const p = chooseLang(c.ctx, b.dataset.v);
     render(c);
+    globalThis.dispatchEvent?.(new Event("hashchange")); // redraw the screen behind the tour in the new language
     await p;
   } else if (act === "tour-choice") {
     c.choice = c.choice === b.dataset.v ? null : b.dataset.v;
@@ -463,5 +466,10 @@ export async function startTour(ctx, { replay = false, force = false } = {}) {
   ])
     if (el) ((el.inert = true), c.inert.push(el));
   document.body.append(c.root);
-  render(c);
+  try {
+    render(c);
+  } catch (e) {
+    closeTour();
+    throw e;
+  }
 }

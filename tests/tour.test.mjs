@@ -189,7 +189,7 @@ test("Done step: installed shows 'all set' and no Share hint; iPhone in a tab sh
       );
       assert.ok(
         ios.includes("tour-share") &&
-          ios.includes(t("tour.done.add")) &&
+          ios.includes("Add to Home Screen") &&
           ios.includes(t("tour.done.ios")),
       );
       assert.ok(
@@ -207,7 +207,7 @@ test("Done step: installed shows 'all set' and no Share hint; iPhone in a tab sh
 test("tour i18n: same keys and placeholders in EN and HE; Hebrew values contain Hebrew", () => {
   assert.deepEqual(Object.keys(he).sort(), Object.keys(en).sort());
   const ph = (s) => (String(s).match(/\{\w+\}/g) ?? []).sort().join();
-  const keepEnglish = new Set(["tour.done.add", "tour.lang.en"]); // iOS menu names stay English
+  const keepEnglish = new Set(["tour.lang.en"]); // iOS menu names stay English
   for (const k of Object.keys(en)) {
     assert.equal(ph(he[k]), ph(en[k]), k);
     if (!keepEnglish.has(k)) assert.match(he[k], /[֐-׿]/, k);
@@ -253,6 +253,22 @@ test("rest bar in the tour mock: in the flow under the sets, no id=rest, no fixe
   const rule = read("design.css").match(/\.tp-rest \{[^}]*\}/)[0];
   assert.doesNotMatch(rule, /position:\s*(fixed|sticky)/);
   assert.match(read("design.css"), /\/\* ---- Tour ---- \*\//);
+});
+
+test("fix round 1: RLM before Safari (HE), no LRM, no tour over a running workout, Safari title differs", () => {
+  assert.match(he["tour.done.ios"], /‏Safari/);
+  assert.ok(!/‎/.test(JSON.stringify(en) + JSON.stringify(he)));
+  assert.match(read("js/app.js"), /!loaded\.recovered && !ctx\.state\.active/);
+  const ios = stepHtml("done", { ids: ["done"], installed: false, ios: true });
+  assert.ok(
+    ios.includes(en["tour.done.almost"]) &&
+      !ios.includes(en["tour.done.title"]),
+  );
+  assert.ok(
+    stepHtml("done", { ids: ["done"], installed: true }).includes(
+      en["tour.done.title"],
+    ),
+  );
 });
 
 test("sw.js precaches the tour files", () => {

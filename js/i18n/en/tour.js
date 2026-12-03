@@ -32,7 +32,6 @@ export default {
     "The rest timer appears under your sets. Turn on Rest alert in Settings to get a notice when the phone is locked.",
   "tour.wo.b4": "Not the right exercise? Tap Swap and pick a close match.",
   "tour.wo.ex1": "Bench press",
-  "tour.wo.ex2": "Row",
   "tour.wo.set": "Set {n}",
   "tour.wo.rest": "Rest",
   "tour.wo.swap": "Swap",
@@ -41,12 +40,12 @@ export default {
   "tour.done.title": "You're set",
   "tour.done.body":
     "Gym Tracker is still being built. New things arrive often, and they show up by themselves.",
+  "tour.done.almost": "Almost there",
   "tour.done.ios":
-    'One more step: add it to your Home Screen. In Safari tap Share, then "Add to Home Screen". Safari can delete a website\'s saved data; the Home Screen app keeps it. The Home Screen app starts fresh, so do this before you log workouts (or turn on sync).',
+    'In Safari tap Share, then "Add to Home Screen", so the Home Screen app keeps your data. Do it before you log workouts.',
   "tour.done.installed":
     "You're all set. You're using the Home Screen app, so your data stays.",
   "tour.done.other": "Use your browser menu: Install app / Add to Home screen.",
-  "tour.done.add": "Add to Home Screen\u200E",
   "tour.done.programs": "Pick a program",
   "tour.done.build": "Start building",
   "tour.done.import": "Import a plan",
