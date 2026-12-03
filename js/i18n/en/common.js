@@ -94,6 +94,7 @@ export default {
       <li><b>Language / שפה:</b> Auto (phone), English or עברית. The words, and the direction of the screen, change at once. Your data and exercise names stay as they are. In Hebrew, <b>Wording</b> sets how the app speaks to you: Neutral, Male or Female.</li>
       <li><b>Week starts on:</b> Auto (phone), Sunday or Monday. It sets which days make up a week for your streak. A web app cannot read the "Start week on" setting inside the iPhone Calendar app, so Auto follows your phone's region. If that is wrong for you, pick Sunday or Monday. The weekly goal counts only from the week you change it, so past weeks keep the goal they had.</li>
       <li><b>Show exercise photos:</b> turns the pictures on or off everywhere. Each picture has two frames, the start and the end of the move, and they fade into each other. On an exercise, the <b>Show picture</b> and <b>Show how-to</b> ticks show or hide the picture and the written steps.</li>
+      <li><b>Pictures saved on this phone:</b> shows how many of the drawings are stored on the phone, so they open fast and work offline. Tap <b>Download all pictures now</b> to fetch the rest, and keep that screen open on Wi-Fi until it says <b>All pictures saved</b>.</li>
       <li><b>Body-weight suggestions:</b> the "add a rep or two" tips on push-ups and similar moves.</li>
       <li><b>Stuck reminder:</b> a gentle note when your numbers stayed the same for 3 workouts.</li>
       <li><b>Rest between sets:</b> minutes and seconds. 0:00 turns the rest timer off.</li>

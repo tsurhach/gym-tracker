@@ -119,11 +119,14 @@ self.addEventListener("activate", (event) => {
 
 async function imageFirst(event) {
   const cache = await caches.open(IMAGES);
-  const cached = await cache.match(event.request);
+  const cached = await cache.match(event.request, { ignoreSearch: true });
   if (cached) return cached;
   const res = await fetch(event.request);
-  if (res.ok)
-    event.waitUntil(cache.put(event.request, res.clone()).catch(() => {}));
+  if (res.ok) {
+    const u = new URL(event.request.url);
+    u.search = ""; // a page retry (?r=1) is stored under the plain URL
+    event.waitUntil(cache.put(u.href, res.clone()).catch(() => {}));
+  }
   return res;
 }
 

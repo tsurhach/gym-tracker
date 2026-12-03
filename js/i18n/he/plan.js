@@ -256,6 +256,11 @@ export default {
   "plan.app.reset": "חזרה לליים",
   "plan.app.note":
     "ליים הוא ברירת המחדל. אפשר לשנות את המראה בכל רגע, והבחירה מסתנכרנת עם שאר ההגדרות.",
+  "plan.pics.line": "תמונות שמורות בטלפון: {n} מתוך {m}",
+  "plan.pics.na": "תמונות שמורות בטלפון: לא זמין כאן",
+  "plan.pics.btn": "הורדת כל התמונות עכשיו",
+  "plan.pics.all": "כל התמונות שמורות",
+  "plan.pics.note": "השאירו את המסך הזה פתוח על Wi-Fi עד שזה מסתיים.",
   "plan.set.photos": "תמונות של התרגילים",
   "plan.set.bodyadvice": "הצעות בתרגילי משקל גוף",
   "plan.set.bodyadvice.sub":

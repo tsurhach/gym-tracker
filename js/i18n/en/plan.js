@@ -291,6 +291,11 @@ export default {
   "plan.app.reset": "Reset to Lime",
   "plan.app.note":
     "Lime is the default. You can change the look any time; it syncs with your other settings.",
+  "plan.pics.line": "Pictures saved on this phone: {n} of {m}",
+  "plan.pics.na": "Pictures saved on this phone: not available here",
+  "plan.pics.btn": "Download all pictures now",
+  "plan.pics.all": "All pictures saved",
+  "plan.pics.note": "Keep this screen open on Wi-Fi until it finishes.",
   "plan.set.photos": "Show exercise photos",
   "plan.set.bodyadvice": "Body-weight suggestions",
   "plan.set.bodyadvice.sub":

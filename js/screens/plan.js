@@ -37,7 +37,7 @@ import {
   testSound,
 } from "../rest.js";
 import * as push from "../push.js";
-import { confirmSheet, esc, fmtKg, showBanner } from "../ui.js";
+import { allPictureUrls, confirmSheet, esc, fmtKg, showBanner } from "../ui.js";
 import {
   applyLang,
   heEnabled,
@@ -49,7 +49,7 @@ import {
   weekday,
   exTwo,
 } from "../i18n/index.js";
-import { runningVersion } from "../update.js";
+import { downloadPictures, runningVersion, savedPictureCount } from "../update.js";
 
 const isoDay = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -324,6 +324,27 @@ function scheduleHtml(state) {
 }
 
 let versionText = ""; // last known, so a redraw does not blank the line
+let picTimer = 0;
+
+// "Pictures saved on this phone: N of M". Stops the 2 s re-count once all are saved or the line has left the page.
+function paintPictures(root, urls) {
+  const line = root.querySelector("[data-pics]");
+  const btn = root.querySelector('[data-act="pics-dl"]');
+  if (!line?.isConnected) return clearInterval(picTimer);
+  return savedPictureCount(urls).then((n) => {
+    if (!line.isConnected) return clearInterval(picTimer);
+    btn.hidden = n === null;
+    if (n === null) {
+      line.textContent = tr("plan.pics.na");
+      return clearInterval(picTimer);
+    }
+    line.textContent = tr("plan.pics.line", { n: ltrText(String(n)), m: ltrText(String(urls.length)) });
+    const all = n >= urls.length;
+    btn.disabled = all;
+    btn.textContent = tr(all ? "plan.pics.all" : "plan.pics.btn");
+    if (all) clearInterval(picTimer);
+  });
+}
 
 export function render(root, ctx) {
   const { state } = ctx;
@@ -384,6 +405,9 @@ export function render(root, ctx) {
       <label class="setting">${tr("plan.set.photos")}
         <input type="checkbox" data-field="showPhotos"${settings.showPhotos ? " checked" : ""} />
       </label>
+      <p class="muted small" data-pics>${tr("plan.pics.line", { n: "…", m: "…" })}</p>
+      <button class="btn" data-act="pics-dl" hidden>${tr("plan.pics.btn")}</button>
+      <p class="muted small">${tr("plan.pics.note")}</p>
       <label class="setting">${tr("plan.set.bodyadvice")}
         <input type="checkbox" data-field="bodyAdvice"${settings.bodyAdvice === false ? "" : " checked"} />
       </label>
@@ -437,6 +461,8 @@ export function render(root, ctx) {
   });
 
   current = { root, ctx };
+  clearInterval(picTimer);
+  paintPictures(root, allPictureUrls(ctx.library));
   getBlob(SOUND_KEY).then((b) => {
     snd.custom = !!b;
     paintSound();
@@ -459,6 +485,13 @@ export function render(root, ctx) {
     if (!t) return;
     const { w, xi } = find(t);
     switch (t.dataset.act) {
+      case "pics-dl": {
+        const urls = allPictureUrls(ctx.library);
+        downloadPictures();
+        clearInterval(picTimer);
+        picTimer = setInterval(() => paintPictures(root, urls), 2000);
+        return;
+      }
       case "weekstart": {
         if (t.dataset.mode === "auto") delete settings.weekStart;
         else settings.weekStart = t.dataset.mode;

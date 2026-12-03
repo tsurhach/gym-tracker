@@ -59,3 +59,22 @@ export async function runningVersion() {
     return null;
   }
 }
+
+// How many of these picture URLs are in the phone's picture store (any gym-tracker-img-* cache).
+// null = no service worker here (plain dev server), so nothing is stored.
+export async function savedPictureCount(urls) {
+  try {
+    if (!(await navigator.serviceWorker?.getRegistration())?.active) return null;
+    const have = new Set();
+    for (const k of await caches.keys())
+      if (k.startsWith("gym-tracker-img-"))
+        for (const r of await (await caches.open(k)).keys()) have.add(r.url);
+    return urls.filter((u) => have.has(new URL(u, location.href).href)).length;
+  } catch {
+    return null;
+  }
+}
+
+// Ask the worker to download every drawing now (the same message app.js sends once at start).
+export const downloadPictures = () =>
+  navigator.serviceWorker?.getRegistration().then((reg) => reg?.active?.postMessage("cache-images")).catch(() => {});

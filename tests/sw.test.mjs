@@ -242,3 +242,14 @@ test("tapping the notification closes it and focuses the app, or opens it", asyn
   assert.equal(focused, 1);
   assert.deepEqual(w.clients.opened, ["./"]);
 });
+
+test("imageFirst ignores the query and stores a ?r= retry under the plain URL", async () => {
+  assert.match(sw, /cache\.match\(event\.request, \{ ignoreSearch: true \}\)/);
+  const w = boot();
+  await w.fire("fetch", { request: req("img/ex/a/1.svg?r=1") });
+  const keys = [...w.stores.get(`gym-tracker-img-${IMG_VERSION}`).keys()];
+  assert.deepEqual(keys, ["http://x.test/app/img/ex/a/1.svg"]);
+  await w.fire("fetch", { request: req("img/ex/a/1.svg?r=2") });
+  await w.fire("fetch", { request: req("img/ex/a/1.svg") });
+  assert.equal(w.net.length, 1, "later requests come from the stored copy");
+});

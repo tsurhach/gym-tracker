@@ -20,6 +20,9 @@ export const exImageUrls = (ex) =>
     (_, i) => `./img/ex/${encodeURIComponent(ex.img ?? ex.id)}/${i}.${ex.ext ?? "svg"}`,
   );
 
+// Every distinct drawing URL in the library (the same list the service worker downloads).
+export const allPictureUrls = (library) => [...new Set(library.flatMap(exImageUrls))];
+
 // The written how-to, a compact block under the picture. Only when the setting is on (missing = off).
 export const howtoHtml = (ex, settings) =>
   settings?.showHowTo === true && ex?.howto
@@ -38,12 +41,28 @@ export function photoHtml(ex) {
 }
 
 // The cross-fade starts only once both drawings have loaded, however late: a fade started against a frame
-// that is still downloading shows a blank picture. Until then frame 1 stays still. A drawing that fails to
-// load never starts the fade. Not img.decode(): WebKit never settles it for SVG (bug 198527).
+// that is still downloading shows a blank picture. Until then frame 1 stays still. A drawing that errors
+// (retried after 2 s) or has not loaded after 8 s is requested again as the same URL plus ?r=<n>, up to 3
+// times, 8 s apart; the service worker ignores the query. The retries stop when the box leaves the page.
+// Not img.decode(): WebKit never settles it for SVG (bug 198527).
 export function armPhotos(root) {
   for (const box of root.querySelectorAll(".photo:not(.still)")) {
-    const loaded = (i) =>
-      i.complete ? Promise.resolve() : new Promise((r) => i.addEventListener("load", r, { once: true }));
+    const loaded = (img) =>
+      img.complete
+        ? Promise.resolve()
+        : new Promise((resolve) => {
+            const base = img.src;
+            let tries = 0;
+            let timer;
+            const retry = () => {
+              if (box.isConnected === false || tries >= 3) return;
+              img.src = `${base}?r=${++tries}`;
+              timer = setTimeout(retry, 8000);
+            };
+            img.addEventListener("load", () => (clearTimeout(timer), resolve()), { once: true });
+            img.addEventListener("error", () => (clearTimeout(timer), (timer = setTimeout(retry, 2000))));
+            timer = setTimeout(retry, 8000);
+          });
     Promise.all([...box.querySelectorAll("img")].map(loaded)).then(() => box.classList.add("ready"));
   }
 }
