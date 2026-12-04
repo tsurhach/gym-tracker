@@ -26,12 +26,10 @@ Updated 2026-12-04. Start here in a new session. Read `CLAUDE.md` (9 working rul
 
    Waiting on the owner's cross-outs. Then build **3 samples first**: Hindu push-up, forward lunge and assisted dip. Get Opus to look at every picture before the owner does (rule 5), and show the owner 1 sample before any batch of 10 or more.
 
-2. **Chime on silent.** It has only been tested with earphones. It needs a phone check with earphones out and the ringer on (rule 4 wording).
-3. **Later ideas (not started):**
-   - Calendar sync: show each day's workout in the phone calendar.
-   - Accounts/sync plan: `docs/superpowers/plans/2026-11-17-accounts-sync.md`.
-   - Research ideas: `docs/superpowers/plans/2026-11-17-research-ideas.md` and `docs/app-research.md`.
-   - Social network: only after 5–10 active users.
+2. **Chime: done.** Owner checked 4 Dec, earphones out: ringer on = chime, silent switch on = no chime (iPhone mutes web sounds on silent; expected).
+3. **Rename to "Workout Tracker"** (owner idea 4 Dec, now that bodyweight moves are coming). Name approved 4 Dec; built on branch `feat/rename` (worktree .claude/worktrees/rename, ea87ab0), NOT published. Calendar name (server/src/calendar.js X-WR-CALNAME + cal.offAsk/help text) left as Gym Tracker: needs a Worker deploy, ask first. Change display text only (index.html title + apple-mobile-web-app-title, manifest name/short_name, tour/backup/people strings). Keep: the URL, passkey rp name and the hidden "Gym Tracker" username in sync.js (Passwords matches on it), backup detection must still accept old files. Home Screen label likely keeps the old name (NOT checked on iPhone); never tell him to re-add the app.
+4. **Already built (handoff used to call them "not started"):** calendar subscription (Plan > Weekly schedule > Calendar), opt-in sync with Face ID + sharing with coach/friends (Plan > Settings), body-weight advice, stuck advice, rest per exercise, note per exercise.
+5. **Not built, from the research** (`docs/superpowers/plans/2026-11-17-research-ideas.md`): ask iPhone to keep the data (`navigator.storage.persist`), warm-up line, import history from Strong/Hevy.
 
 ## How the owner wants work done
 
