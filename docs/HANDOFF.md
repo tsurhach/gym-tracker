@@ -4,7 +4,7 @@ Updated 2026-12-04. Start here in a new session. Read `CLAUDE.md` (9 working rul
 
 ## Where things stand
 
-- **Live:** https://tsurhach.github.io/gym-tracker/ (main `6d84e9a`, sw.js VERSION `fd5c6c8978a7`, 586/586 tests). The phone shows its version at the bottom of Plan > Settings.
+- **Live:** https://tsurhach.github.io/gym-tracker/ (main `0db0995`, sw.js VERSION `30ca9a150142`, 586/586 tests). The phone shows its version at the bottom of Plan > Settings.
 - **Everything released so far is confirmed on the owner's iPhone.**
 
 ### Released 1–3 Dec
@@ -26,6 +26,8 @@ Updated 2026-12-04. Start here in a new session. Read `CLAUDE.md` (9 working rul
 
    Waiting on the owner's cross-outs. Then build **3 samples first**: Hindu push-up, forward lunge and assisted dip. Get Opus to look at every picture before the owner does (rule 5), and show the owner 1 sample before any batch of 10 or more.
 
+1b. **Bodyweight progress (4 Dec):** 22 bodyweight exercises RELEASED 4 Dec (sw.js 30ca9a150142, 462 pictures; home check NOT confirmed on iPhone) (2 frames each, Workout Guide, stroke 0.75). Owner: towel row kept as is (picture 1 leans back, no better frame). **Need a completely different picture set before adding:** commando pull-up (picture shows a normal pull-up), sprawl (pictures do not show the move). Assisted dip dropped (= existing seated-dip-machine). Next: single-still batch (Part B bodyweight + the 22 dropped from Part A where an OEA still exists + skater squat), then 15 machine/cable ones; 4 become aliases (high cable curl, bent-over cable lateral raise, seated cable rear lateral raise, kneeling cable triceps ext) + chair dip alias.
+1c. **Owner asked 4 Dec: a Bodyweight category** in the exercise picker while keeping muscle groups. Proposal pending his OK.
 2. **Chime: done.** Owner checked 4 Dec, earphones out: ringer on = chime, silent switch on = no chime (iPhone mutes web sounds on silent; expected).
 3. **Rename to "Workout Tracker"** (owner idea 4 Dec, now that bodyweight moves are coming). Name approved 4 Dec; released 4 Dec (sw.js fd5c6c8978a7); owner checked the Hebrew tour: it says "האפליקציה", not the name, and he wants it kept that way (my check line 4 was wrong, written without reading he/tour.js). Other lines NOT confirmed on iPhone yet. Calendar name (server/src/calendar.js X-WR-CALNAME + cal.offAsk/help text) left as Gym Tracker: needs a Worker deploy, ask first. Change display text only (index.html title + apple-mobile-web-app-title, manifest name/short_name, tour/backup/people strings). Keep: the URL, passkey rp name and the hidden "Gym Tracker" username in sync.js (Passwords matches on it), backup detection must still accept old files. Home Screen label likely keeps the old name (NOT checked on iPhone); never tell him to re-add the app.
 4. **Already built (handoff used to call them "not started"):** calendar subscription (Plan > Weekly schedule > Calendar), opt-in sync with Face ID + sharing with coach/friends (Plan > Settings), body-weight advice, stuck advice, rest per exercise, note per exercise.
