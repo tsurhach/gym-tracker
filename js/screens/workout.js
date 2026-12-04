@@ -117,6 +117,7 @@ export function render(root, ctx) {
         {
           exclude: new Set(a.entries.map((e) => e.exerciseId)),
           muscles: state.workouts.find((x) => x.id === state.active?.workoutId)?.muscles,
+          bodyweight: state.workouts.find((x) => x.id === state.active?.workoutId)?.noEquipment === true,
         },
       );
       return;

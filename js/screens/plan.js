@@ -290,6 +290,8 @@ function workoutHtml(w, ctx, i, n) {
           `<button class="chip" data-act="w-muscle" data-m="${esc(m)}" aria-pressed="${w.muscles.includes(m)}">${esc(tk("muscle", m))}</button>`,
       ).join("")}</div>
     </details>
+    <button class="chip" data-act="w-noequip" aria-pressed="${w.noEquipment === true}">${tr("plan.w.noequip")}</button>
+    <p class="muted small" style="margin:4px 0 var(--gap)">${tr("plan.w.noequip.hint")}</p>
     <ul class="items xlist">${itemsHtml(w, ctx)}</ul>
     ${k > 1 ? `<p class="muted small" style="margin-bottom:var(--gap)">${tr("plan.drag.hint")}</p>` : ""}
     <button class="btn" data-act="add-ex">${tr("plan.add.ex")}</button>
@@ -562,6 +564,12 @@ export function render(root, ctx) {
           musclesText(w);
         ctx.save({ render: false });
         return;
+      case "w-noequip":
+        if (w.noEquipment === true) delete w.noEquipment;
+        else w.noEquipment = true;
+        t.setAttribute("aria-pressed", String(w.noEquipment === true));
+        ctx.save({ render: false });
+        return;
       case "add-ex":
         openPicker(
           ctx,
@@ -571,6 +579,7 @@ export function render(root, ctx) {
           {
             exclude: new Set(w.items.map((it) => it.exerciseId)),
             muscles: w.muscles,
+            bodyweight: w.noEquipment === true,
             multi: true,
             title: tr("plan.add.to", { name: w.name }),
           },
@@ -654,6 +663,7 @@ export function render(root, ctx) {
               ctx.save({ render: false });
             },
           },
+          w.noEquipment === true,
         );
         return;
       }

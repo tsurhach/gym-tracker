@@ -1,4 +1,4 @@
-import { alternatives, equipName, pairKey } from "./logic.js";
+import { alternatives, equipName, isBodyweight, pairKey } from "./logic.js";
 import { t, exTwo, exName } from "./i18n/index.js";
 import { swapEntry } from "./session.js";
 import { openPicker } from "./picker.js";
@@ -8,11 +8,12 @@ import { lastSets, lastText } from "./screens/workout.js";
 // "Swap <name> for…" sheet on the exercise screen: up to 5 same-muscle alternatives,
 // "Show all" (picker), and a tick to change the plan too. Swapping goes to the new exercise.
 // plan = { taken: Set of ids in the day, onSwap(id) }: the same sheet from the Plan screen, no workout involved.
-export function openSwap(ctx, entry, plan) {
+// noEquip: the workout is marked "No equipment": bodyweight alternatives are listed first (still the same move and muscle), and "Show all" starts on Bodyweight.
+export function openSwap(ctx, entry, plan, noEquip = false) {
   const { state } = ctx;
   const cur = ctx.lookup(entry.exerciseId) ?? { id: entry.exerciseId, primary: entry.primary, secondary: [] };
   const taken = plan?.taken ?? new Set(state.active.entries.map((e) => e.exerciseId));
-  const alts = alternatives(cur, [...ctx.library, ...state.customExercises], state.sessions, taken, 5, state.swapCounts);
+  const alts = alternatives(cur, [...ctx.library, ...state.customExercises], state.sessions, taken, 5, state.swapCounts, noEquip);
   const scrim = document.createElement("div");
   scrim.className = "scrim";
   const sheet = document.createElement("div");
@@ -24,7 +25,7 @@ export function openSwap(ctx, entry, plan) {
     const last = lastSets(state, e.id);
     return `<button class="pick-row" data-id="${esc(e.id)}">
       ${e.images ? `<img class="pick-thumb" src="${exImageUrls(e)[0]}" alt="" width="56" height="56" loading="lazy" decoding="async" />` : `<span class="pick-thumb"></span>`}
-      <span class="pick-name">${exTwo(e.id, e.name)}${state.swapCounts?.[pairKey(cur.id, e.id)] ? ` <span class="tag">${t("swap.usual")}</span>` : ""}<span class="muted small" style="display:block">${last ? t("swap.eqLast", { eq: esc(e.equipment ? equipName(e.equipment) : t("swap.custom")), text: esc(lastText(last, e.timed === true)) }) : esc(e.equipment ? equipName(e.equipment) : t("swap.custom"))}</span></span>
+      <span class="pick-name">${exTwo(e.id, e.name)}${isBodyweight(e) ? ` <span class="tag">${t("picker.bwTag")}</span>` : ""}${state.swapCounts?.[pairKey(cur.id, e.id)] ? ` <span class="tag">${t("swap.usual")}</span>` : ""}<span class="muted small" style="display:block">${last ? t("swap.eqLast", { eq: esc(e.equipment ? equipName(e.equipment) : t("swap.custom")), text: esc(lastText(last, e.timed === true)) }) : esc(e.equipment ? equipName(e.equipment) : t("swap.custom"))}</span></span>
     </button>`;
   });
   sheet.innerHTML = `<h2 style="margin-top:0">${t("swap.title", { name: esc(exName(entry.exerciseId, entry.name)) })}</h2>
@@ -53,7 +54,7 @@ export function openSwap(ctx, entry, plan) {
       go(row.dataset.id, inPlan);
     } else if (act === "all") {
       close();
-      openPicker(ctx, (id) => go(id, inPlan), { exclude: taken, muscles: [cur.primary], title: t("exercise.swap") });
+      openPicker(ctx, (id) => go(id, inPlan), { exclude: taken, muscles: [cur.primary], title: t("exercise.swap"), bodyweight: noEquip });
     } else if (act === "cancel" || e.target === scrim) close();
   });
   document.addEventListener("keydown", onKey);

@@ -670,8 +670,14 @@ img.pick-thumb {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.pick-row .tag {
+.pick-row > .tag {
   flex: none;
+}
+.pick-name .tag {
+  padding: 1px 7px;
+  font-size: 11px;
+  vertical-align: 1px;
+  white-space: nowrap;
 }
 .pick-row:disabled {
   opacity: 0.45;
@@ -1307,14 +1313,14 @@ details.help .sec-body li {
   padding: 10px 0 6px;
   background: var(--bg);
 }
-.pick-row .tag:empty {
+.pick-row > .tag:empty {
   display: none;
 }
 .pick-row[aria-pressed="true"] {
   background: var(--surface2);
   box-shadow: inset 0 0 0 2px var(--accent);
 }
-.pick-row[aria-pressed="true"] .tag {
+.pick-row[aria-pressed="true"] > .tag {
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 700;

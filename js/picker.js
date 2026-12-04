@@ -1,5 +1,5 @@
 import { MUSCLES } from "./constants.js";
-import { muscleName } from "./logic.js";
+import { isBodyweight, muscleName } from "./logic.js";
 import { exTwo, t } from "./i18n/index.js";
 import { esc, exImageUrls, showBanner } from "./ui.js";
 import { checkFile, getMedia, saveMedia } from "./media.js";
@@ -12,12 +12,15 @@ import { recentIds, searchExercises } from "./planbuild.js";
 // opts.exclude: Set of exercise ids shown as already added and not selectable.
 // opts.title: heading, default "Add exercise".
 // opts.muscles: the workout's muscle groups; by default only exercises whose primary is one of them are listed.
-export function pickerExercises(all, muscles, showAll) {
-  return showAll || !muscles?.length ? all : all.filter((e) => muscles.includes(e.primary));
+// opts.bodyweight: start with the Bodyweight filter on (a "No equipment" workout). The button turns it off and on; ticked picks stay ticked.
+export function pickerExercises(all, muscles, showAll, bodyweightOnly = false) {
+  const pool = bodyweightOnly ? all.filter(isBodyweight) : all;
+  return showAll || !muscles?.length ? pool : pool.filter((e) => muscles.includes(e.primary));
 }
 
-export function openPicker(ctx, onPick, { exclude = new Set(), muscles = [], title = t("picker.addExercise"), multi = false } = {}) {
+export function openPicker(ctx, onPick, { exclude = new Set(), muscles = [], title = t("picker.addExercise"), multi = false, bodyweight = false } = {}) {
   let showAll = false;
+  let bw = bodyweight; // the Bodyweight filter
   const picked = []; // multi: ticked ids, in tick order
   const el = document.createElement("div");
   el.className = "overlay";
@@ -56,6 +59,7 @@ export function openPicker(ctx, onPick, { exclude = new Set(), muscles = [], tit
           <button class="btn btn-primary" type="submit">${t("picker.createAdd")}</button>
         </form>
       </details>
+      <div class="chips" style="margin-top:12px"><button type="button" class="chip" data-act="toggle-bw" aria-pressed="${bw}">${t("picker.bodyweight")}</button></div>
       ${muscles.length ? `<button type="button" class="btn" data-act="toggle-all" aria-pressed="false" style="margin-top:12px">${t("picker.showAll")}</button>` : ""}
       <div data-list></div>
     </div>
@@ -105,7 +109,7 @@ export function openPicker(ctx, onPick, { exclude = new Set(), muscles = [], tit
       : `<span class="pick-thumb"${custom.has(e.id) ? ` data-mid="${esc(e.id)}"` : ""}></span>`;
     return `<button class="pick-row" data-id="${esc(e.id)}" data-tag="${esc(tagText)}"${added ? " disabled" : ""}${multi && !added ? ` aria-pressed="${on}"` : ""}>
           ${thumb}
-          <span class="pick-name">${exTwo(e.id, e.name)}</span>
+          <span class="pick-name">${exTwo(e.id, e.name)}${isBodyweight(e) ? ` <span class="tag">${t("picker.bwTag")}</span>` : ""}</span>
           <span class="tag">${added ? t("picker.added") : on ? "✓" : tagText || (custom.has(e.id) ? t("picker.custom") : "")}</span>
         </button>`;
   }
@@ -114,10 +118,11 @@ export function openPicker(ctx, onPick, { exclude = new Set(), muscles = [], tit
     const q = search.value.trim();
     const custom = new Set(ctx.state.customExercises.map((c) => c.id));
     const every = [...ctx.library, ...ctx.state.customExercises];
+    const pool = bw ? every.filter(isBodyweight) : every;
     // A typed search looks at every exercise; the ones in this workout's muscles come first.
-    const inDay = pickerExercises(every, muscles, showAll);
+    const inDay = pickerExercises(every, muscles, showAll, bw);
     const dayIds = new Set(inDay.map((e) => e.id));
-    const found = searchExercises(q ? every : inDay, q);
+    const found = searchExercises(q ? pool : inDay, q);
     const groups = []; // [{ key, title, html }]
     const recent = q || !multi ? [] : recentIds(ctx.state.sessions, muscles, 12).map((id) => inDay.find((e) => e.id === id)).filter((e) => e && !exclude.has(e.id)).slice(0, 6);
     if (recent.length) groups.push({ title: t("picker.recent"), html: recent.map((e) => rowHtml(e, custom)).join("") });
@@ -142,7 +147,7 @@ export function openPicker(ctx, onPick, { exclude = new Set(), muscles = [], tit
     for (const r of list.querySelectorAll(".pick-row[aria-pressed]")) {
       const on = picked.includes(r.dataset.id);
       r.setAttribute("aria-pressed", String(on));
-      r.querySelector(".tag").textContent = on ? "✓" : r.dataset.tag;
+      r.querySelector(":scope > .tag").textContent = on ? "✓" : r.dataset.tag;
     }
     doneBtn.disabled = !picked.length;
     doneBtn.textContent = picked.length ? t("picker.addN", { n: picked.length }) : t("picker.addExercises");
@@ -181,6 +186,12 @@ export function openPicker(ctx, onPick, { exclude = new Set(), muscles = [], tit
       const g = list.querySelector(`[data-g="${j.dataset.jump}"]`);
       if (g) el.scrollTop += g.getBoundingClientRect().top - el.getBoundingClientRect().top - bar.offsetHeight;
       return;
+    }
+    const bwBtn = e.target.closest("[data-act=toggle-bw]");
+    if (bwBtn) {
+      bw = !bw;
+      bwBtn.setAttribute("aria-pressed", String(bw));
+      return draw();
     }
     const tog = e.target.closest("[data-act=toggle-all]");
     if (tog) {

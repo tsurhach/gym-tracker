@@ -369,7 +369,7 @@ export function render(root, ctx) {
     const s = entry.sets[i];
     if (act === "swap") {
       ctx.save({ render: false });
-      return openSwap(ctx, entry);
+      return openSwap(ctx, entry, undefined, state.workouts.find((x) => x.id === state.active?.workoutId)?.noEquipment === true);
     }
     if (act === "photos") {
       state.settings.showPhotos = !state.settings.showPhotos;

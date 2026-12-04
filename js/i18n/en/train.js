@@ -225,6 +225,8 @@ export default {
   "picker.timed": "Counts time, not reps (plank, hang)",
   "picker.showAll": "Show all muscle groups",
   "picker.showOnly": "Show only this workout's muscles",
+  "picker.bodyweight": "Bodyweight",
+  "picker.bwTag": "BW",
   "picker.addExercises": "Add exercises",
   "picker.addN": "Add {n}",
   "picker.added": "Added",

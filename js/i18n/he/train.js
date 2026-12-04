@@ -255,6 +255,8 @@ export default {
   "picker.timed": "סופר זמן במקום חזרות (פלאנק, תלייה)",
   "picker.showAll": "הצגת כל קבוצות השרירים",
   "picker.showOnly": "רק השרירים של האימון הזה",
+  "picker.bodyweight": "משקל גוף",
+  "picker.bwTag": "משקל גוף",
   "picker.addExercises": "הוספת תרגילים",
   "picker.addN": "הוספה ({n})",
   "picker.added": "נוסף",

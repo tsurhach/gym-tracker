@@ -233,6 +233,8 @@ export default {
   "plan.w.up.aria": "Move workout up",
   "plan.w.down.aria": "Move workout down",
   "plan.w.copy": "Duplicate day",
+  "plan.w.noequip": "No equipment",
+  "plan.w.noequip.hint": "Adding exercises starts on bodyweight ones, and swaps list them first.",
   "plan.w.del.aria": "Delete workout",
   "plan.drag.hint":
     "Drag ≡ to change the order. Tap a line to edit its sets and reps.",
