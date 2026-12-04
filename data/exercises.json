@@ -2956,18 +2956,6 @@
     "howto": "Lie face down with your arms by your sides and your thumbs up. Lift your arms up and forward into a Y shape, squeeze your shoulder blades, then lower slowly."
   },
   {
-    "id": "commando-pull-up",
-    "name": "Commando Pull-Up",
-    "primary": "Back",
-    "secondary": [
-      "Biceps",
-      "Shoulders"
-    ],
-    "equipment": "body only",
-    "images": 2,
-    "howto": "Hang on the bar with one hand in front of the other, standing sideways to it. Pull until your head passes the bar on one side, lower, then switch sides next rep."
-  },
-  {
     "id": "towel-pull-up",
     "name": "Towel Pull-Up",
     "primary": "Back",
@@ -3121,17 +3109,5 @@
     "equipment": "body only",
     "images": 2,
     "howto": "Squat down and put your hands on the floor. Step or jump your feet back to a plank, then bring them back in and stand up. A burpee without the push-up and the jump."
-  },
-  {
-    "id": "sprawl",
-    "name": "Sprawl",
-    "primary": "Quads",
-    "secondary": [
-      "Chest",
-      "Shoulders"
-    ],
-    "equipment": "body only",
-    "images": 2,
-    "howto": "Squat down, put your hands on the floor and kick your feet back fast so your hips drop low. Pop your feet back under you and stand up."
   }
 ]

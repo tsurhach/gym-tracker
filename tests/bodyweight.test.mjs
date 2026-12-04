@@ -26,7 +26,6 @@ const ADDED = {
   "explosive-push-up": "push-up",
   "wall-walk": "pike-push-up",
   "prone-y-raise": "rear-delt-fly",
-  "commando-pull-up": "pull-up",
   "towel-pull-up": "pull-up",
   "towel-row": "inverted-row",
   "cossack-squat": "lateral-lunge",
@@ -41,7 +40,6 @@ const ADDED = {
   "dragon-flag": "lying-leg-raise",
   burpee: "jump-squat",
   "half-burpee": "burpee",
-  sprawl: "burpee",
 };
 
 test("assisted-dip is not in the library (owner rejected it)", () => {

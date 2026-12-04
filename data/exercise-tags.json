@@ -265,7 +265,6 @@
   "explosive-push-up": {"region":"mid","pattern":"press"},
   "wall-walk": {"region":"front","pattern":"press"},
   "prone-y-raise": {"region":"rear","pattern":"rear-fly"},
-  "commando-pull-up": {"region":"lats","pattern":"vertical-pull"},
   "towel-pull-up": {"region":"lats","pattern":"vertical-pull"},
   "towel-row": {"region":"upper-back","pattern":"horizontal-row"},
   "cossack-squat": {"region":"quad","pattern":"lunge"},
@@ -279,6 +278,5 @@
   "seated-knee-tuck": {"region":"lower-abs","pattern":"leg-raise"},
   "dragon-flag": {"region":"lower-abs","pattern":"leg-raise"},
   "burpee": {"region":"quad","pattern":"jump"},
-  "half-burpee": {"region":"quad","pattern":"jump"},
-  "sprawl": {"region":"quad","pattern":"jump"}
+  "half-burpee": {"region":"quad","pattern":"jump"}
 }
