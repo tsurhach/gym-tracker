@@ -1,0 +1,81 @@
+# Gym Tracker: hand-over
+
+Updated 2026-12-04. Start here in a new session. Read `CLAUDE.md` (9 working rules) first.
+
+## Where things stand
+
+- **Live:** https://tsurhach.github.io/gym-tracker/ (main `1462ec0`, sw.js VERSION `8ed7d6f12fe3`, 586/586 tests). The phone shows its version at the bottom of Plan > Settings.
+- **Everything released so far is confirmed on the owner's iPhone.**
+
+### Released 1–3 Dec
+
+| Release  | What                                                                                                                                                                                                               | iPhone                                                  |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| Fixes    | Rest bar sits under the sets; End workout cancels the rest notification; no rest after the last set; swaps filtered by pattern + muscle + region                                                                   | Confirmed (10/10 home check)                            |
+| Hebrew   | Full Hebrew UI, RTL, Hebrew exercise names                                                                                                                                                                         | Confirmed                                               |
+| Design   | Lime default; Appearance (mode, 7 themes, custom colour); updated guide; streak counts days, then weeks once the weekly goal is met; past weeks keep their goal; week start follows the phone (or Sun/Mon setting) | Confirmed                                               |
+| Tour     | First-run tour shown once (language, colour with Light/Dark buttons, plan, workout demo with Swap, Done with confetti, "Add to Home Screen" hint in Safari). Replay: Plan > Guide > Replay the quick tour          | Confirmed (Reduce Motion line skipped by owner)         |
+| Pictures | A failed or stuck drawing is retried (3x, 8 s apart); Plan > Settings shows "Pictures saved on this phone: N of 418" + "Download all pictures now"                                                                 | Confirmed: 418 of 418, the 2-frame movement plays on 4G |
+
+## Next steps (owner's choice of order)
+
+1. **Bodyweight exercises.** The checklist is `docs/bodyweight-candidates.md`. It has 3 parts:
+   - Part A: 52 exercises with 2 ready-made matching frames.
+   - Part B: 36 with a single still.
+   - Part C: 5 with no picture.
+
+   Waiting on the owner's cross-outs. Then build **3 samples first**: Hindu push-up, forward lunge and assisted dip. Get Opus to look at every picture before the owner does (rule 5), and show the owner 1 sample before any batch of 10 or more.
+
+2. **Chime on silent.** It has only been tested with earphones. It needs a phone check with earphones out and the ringer on (rule 4 wording).
+3. **Later ideas (not started):**
+   - Calendar sync: show each day's workout in the phone calendar.
+   - Accounts/sync plan: `docs/superpowers/plans/2026-11-17-accounts-sync.md`.
+   - Research ideas: `docs/superpowers/plans/2026-11-17-research-ideas.md` and `docs/app-research.md`.
+   - Social network: only after 5–10 active users.
+
+## How the owner wants work done
+
+- **Models:**
+  - Sonnet builds in its own worktree.
+  - Opus reviews and plans, and must approve everything before the owner sees it.
+  - Haiku does mechanical jobs.
+  - Keep coordinator turns few; the owner watches usage.
+- **Publishing:** publish only on the owner's explicit OK for each change ("Yes, publish").
+- **Owner checks:** each release gets a numbered home check of under 5 minutes, saying what to tap and what wrong would look like. Every line is marked NOT checked on iPhone until he confirms.
+- **The owner:** not a developer and often on Remote Control from the phone. Use plain words. Always end with one clear question when something waits on him.
+- **Pictures:** keep the same line-art style.
+- **Mistakes:** every mistake becomes a rule (see CLAUDE.md).
+
+## Release recipe (worked every time)
+
+1. A builder works on a worktree branch. On branches only the "sw.js VERSION matches the precached files" test may fail.
+2. Review the diff; Opus approves. Look at the screenshots.
+3. Owner says yes. Then, in the main folder:
+   - `git merge --ff-only refs/heads/<branch>`
+   - `npm run stamp`
+   - `npm test`, and read `ℹ fail 0`
+   - commit `sw.js`, then push
+4. Poll `https://tsurhach.github.io/gym-tracker/sw.js` until the VERSION matches (1–2 minutes).
+5. Delete the merged worktree and branch.
+
+## Things to know before changing code
+
+- **Data storage:**
+  - All app data is one JSON document in `localStorage` (`gymtracker.v1`), accessed only through `js/store.js`.
+  - Photos, videos and the custom sound are in IndexedDB (`js/media.js`).
+  - Sync is in `js/sync.js`.
+  - `settings.tourDone` and `settings.goalLog` merge one way (union, or false to true only).
+- **Formatter hook:** it reformats whole JS files on Edit and once broke a regex. Make exact edits via a node script (split/join), then check `git diff --stat`.
+- **GateGuard hook:** it asks for facts before the first Bash/Edit and before destructive commands. State them and retry.
+- **Preview servers:** `.claude/launch.json` port 5173 serves the main folder, not worktrees. To test a worktree, run its own `tools/serve.mjs` with `PORT=5174`.
+- **Browsers:** the built-in browser pane cannot register service workers or save screenshot files. Builders drive headless Edge over DevTools for PNGs.
+- **Light mode:** the picture CSS uses `src*=` (not `src$=`), so retried `?r=n` pictures keep their inversion.
+- **iPhone:** never tell the owner to delete the app from the Home Screen; on iPhone that erases its data.
+
+## Housekeeping
+
+- Remaining worktrees, kept on the owner's request on 3 Dec:
+  - `.claude/worktrees/agent-ab98e777022413439`: the rejected generated outline drawings, unpublished.
+  - `.worktrees/hebrew`: 2 scratch review pages only.
+- 21 old local branch names from mid-November are not merged by hash. They were left in place; they cost nothing.
+- Notification server: `server/` (Cloudflare Worker `gym-tracker-rest`). Deploy with `npx wrangler deploy` from `server/`. The VAPID private key is a Worker secret only.
