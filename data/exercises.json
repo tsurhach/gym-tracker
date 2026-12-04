@@ -2885,15 +2885,253 @@
     "howto": "Stand tall, then take a big step forward and lower until both knees are bent about 90 degrees. Push off the front foot to stand back up. Keep your chest up and your front knee over your foot."
   },
   {
-    "id": "assisted-dip",
-    "name": "Assisted Dip (Machine)",
-    "primary": "Triceps",
+    "id": "knee-push-up",
+    "name": "Knee Push-Up",
+    "primary": "Chest",
+    "secondary": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Kneel with your hands a little wider than your shoulders and your body in a line from knees to head. Lower your chest to near the floor, then push back up. An easier push-up."
+  },
+  {
+    "id": "wall-push-up",
+    "name": "Wall Push-Up",
+    "primary": "Chest",
+    "secondary": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Stand an arm's length from a wall and put your hands on it at shoulder height. Bend your elbows to bring your chest to the wall, then push away. The easiest push-up."
+  },
+  {
+    "id": "push-up-shoulder-tap",
+    "name": "Push-Up Shoulder Tap",
+    "primary": "Chest",
+    "secondary": [
+      "Shoulders",
+      "Abs"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Do a push-up, and at the top lift one hand and tap the opposite shoulder. Keep your hips still while you tap, then switch hands on the next rep."
+  },
+  {
+    "id": "explosive-push-up",
+    "name": "Explosive (Clap) Push-Up",
+    "primary": "Chest",
+    "secondary": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Lower into a push-up, then push up hard enough that your hands leave the floor. Land softly with bent elbows and go straight into the next rep."
+  },
+  {
+    "id": "wall-walk",
+    "name": "Wall Walk",
+    "primary": "Shoulders",
+    "secondary": [
+      "Triceps",
+      "Abs"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Start in a push-up position with your feet against a wall. Walk your feet up the wall as your hands walk in toward it, until your body is almost vertical. Walk back down slowly."
+  },
+  {
+    "id": "prone-y-raise",
+    "name": "Prone Y Raise",
+    "primary": "Shoulders",
+    "secondary": [
+      "Back"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Lie face down with your arms by your sides and your thumbs up. Lift your arms up and forward into a Y shape, squeeze your shoulder blades, then lower slowly."
+  },
+  {
+    "id": "commando-pull-up",
+    "name": "Commando Pull-Up",
+    "primary": "Back",
+    "secondary": [
+      "Biceps",
+      "Shoulders"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Hang on the bar with one hand in front of the other, standing sideways to it. Pull until your head passes the bar on one side, lower, then switch sides next rep."
+  },
+  {
+    "id": "towel-pull-up",
+    "name": "Towel Pull-Up",
+    "primary": "Back",
+    "secondary": [
+      "Biceps",
+      "Forearms"
+    ],
+    "equipment": "other",
+    "images": 2,
+    "howto": "Hang two towels over the bar and grip them. Pull your chest up toward your hands, then lower under control. The towels make your grip work harder."
+  },
+  {
+    "id": "towel-row",
+    "name": "Towel Row",
+    "primary": "Back",
+    "secondary": [
+      "Biceps",
+      "Forearms"
+    ],
+    "equipment": "other",
+    "images": 2,
+    "howto": "Hold a towel in both hands, hinge forward with a flat back and your arms hanging. Pull the towel apart as you pull your elbows back, squeeze, then lower."
+  },
+  {
+    "id": "cossack-squat",
+    "name": "Cossack Squat",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Stand with your feet wide and sit down onto one leg while the other leg stays straight with the toes up. Push back up through the bent leg and switch sides."
+  },
+  {
+    "id": "shrimp-squat",
+    "name": "Shrimp Squat",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Stand on one leg and hold the other foot behind you. Lower until your back knee touches the floor, then stand up. Hold a pole or a rack for balance."
+  },
+  {
+    "id": "single-leg-box-squat",
+    "name": "Single-Leg Box Squat",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Stand on one leg in front of a box with the other leg held out. Sit back until you touch the box, then stand up without pushing off the box."
+  },
+  {
+    "id": "glute-bridge-march",
+    "name": "Glute Bridge March",
+    "primary": "Glutes",
+    "secondary": [
+      "Hamstrings",
+      "Abs"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Lie on your back with your knees bent and lift your hips into a bridge. Keep your hips level as you lift one knee toward your chest, then switch legs."
+  },
+  {
+    "id": "side-lying-hip-abduction",
+    "name": "Side-Lying Hip Abduction",
+    "primary": "Glutes",
+    "secondary": [],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Lie on your side with your legs straight and stacked. Lift the top leg up and slightly back, pause, then lower slowly without rolling your hips back."
+  },
+  {
+    "id": "side-lying-leg-raise",
+    "name": "Side-Lying Leg Raise",
+    "primary": "Glutes",
+    "secondary": [],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Lie on your side with your head on your arm and your legs straight. Raise the top leg until it is about hip height or higher, then lower slowly. Do all reps, then switch sides."
+  },
+  {
+    "id": "lying-hamstring-walkout",
+    "name": "Lying Hamstring Walkout",
+    "primary": "Hamstrings",
+    "secondary": [
+      "Glutes",
+      "Abs"
+    ],
+    "equipment": "other",
+    "images": 2,
+    "howto": "Lie on your back with your heels in straps and your hips lifted. Walk your feet out until your legs are long, then pull them back in with your hamstrings."
+  },
+  {
+    "id": "plank-shoulder-tap",
+    "name": "Plank Shoulder Tap",
+    "primary": "Abs",
+    "secondary": [
+      "Shoulders"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Start in a high plank with your feet a bit wider than usual. Lift one hand and tap the opposite shoulder while keeping your hips from rocking, then switch."
+  },
+  {
+    "id": "seated-knee-tuck",
+    "name": "Seated Knee Tuck",
+    "primary": "Abs",
+    "secondary": [],
+    "equipment": "other",
+    "images": 2,
+    "howto": "Sit on the edge of a bench or dip station and hold the sides. Pull your knees up toward your chest while leaning back slightly, then extend your legs down with control."
+  },
+  {
+    "id": "dragon-flag",
+    "name": "Dragon Flag",
+    "primary": "Abs",
+    "secondary": [],
+    "equipment": "other",
+    "images": 2,
+    "howto": "Lie on a bench and hold it behind your head. Lift your whole body up to your shoulders, then lower it slowly in a straight line without letting your hips bend."
+  },
+  {
+    "id": "burpee",
+    "name": "Burpee",
+    "primary": "Quads",
     "secondary": [
       "Chest",
       "Shoulders"
     ],
-    "equipment": "machine",
+    "equipment": "body only",
     "images": 2,
-    "howto": "Kneel or stand on the pad and set a counterweight, more weight makes it easier. Grab the handles, lower until your elbows are about 90 degrees, then press back up. Lower the assistance as you get stronger."
+    "howto": "From standing, drop your hands to the floor and jump your feet back into a plank. Do a push-up if you like, jump your feet in, then jump up with your arms overhead."
+  },
+  {
+    "id": "half-burpee",
+    "name": "Half Burpee",
+    "primary": "Quads",
+    "secondary": [
+      "Chest",
+      "Shoulders"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Squat down and put your hands on the floor. Step or jump your feet back to a plank, then bring them back in and stand up. A burpee without the push-up and the jump."
+  },
+  {
+    "id": "sprawl",
+    "name": "Sprawl",
+    "primary": "Quads",
+    "secondary": [
+      "Chest",
+      "Shoulders"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Squat down, put your hands on the floor and kick your feet back fast so your hips drop low. Pop your feet back under you and stand up."
   }
 ]

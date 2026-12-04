@@ -259,5 +259,26 @@
   "jump-rope": {"region":"gastroc","pattern":"jump"},
   "hindu-push-up": {"region":"mid","pattern":"press"},
   "forward-lunge": {"region":"quad","pattern":"lunge"},
-  "assisted-dip": {"region":"compound","pattern":"dip"}
+  "knee-push-up": {"region":"mid","pattern":"press"},
+  "wall-push-up": {"region":"mid","pattern":"press"},
+  "push-up-shoulder-tap": {"region":"mid","pattern":"press"},
+  "explosive-push-up": {"region":"mid","pattern":"press"},
+  "wall-walk": {"region":"front","pattern":"press"},
+  "prone-y-raise": {"region":"rear","pattern":"rear-fly"},
+  "commando-pull-up": {"region":"lats","pattern":"vertical-pull"},
+  "towel-pull-up": {"region":"lats","pattern":"vertical-pull"},
+  "towel-row": {"region":"upper-back","pattern":"horizontal-row"},
+  "cossack-squat": {"region":"quad","pattern":"lunge"},
+  "shrimp-squat": {"region":"quad","pattern":"squat"},
+  "single-leg-box-squat": {"region":"quad","pattern":"squat"},
+  "glute-bridge-march": {"region":"glute","pattern":"hip-thrust"},
+  "side-lying-hip-abduction": {"region":"abductor","pattern":"abduction"},
+  "side-lying-leg-raise": {"region":"abductor","pattern":"abduction"},
+  "lying-hamstring-walkout": {"region":"ham","pattern":"curl"},
+  "plank-shoulder-tap": {"region":"core","pattern":"hold"},
+  "seated-knee-tuck": {"region":"lower-abs","pattern":"leg-raise"},
+  "dragon-flag": {"region":"lower-abs","pattern":"leg-raise"},
+  "burpee": {"region":"quad","pattern":"jump"},
+  "half-burpee": {"region":"quad","pattern":"jump"},
+  "sprawl": {"region":"quad","pattern":"jump"}
 }
