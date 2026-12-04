@@ -198,3 +198,50 @@ test("every new bodyweight text exists in Hebrew and English", () => {
     assert.ok(he[k] && he[k] !== en[k], k);
   }
 });
+
+// ---- owner: russian twist, plan files / AI ----
+import { applyPlan, buildAiPrompt, parsePlanText, planFromFile, PLAN_FILE_SCHEMA } from "../js/planfile.js";
+
+test("russian twist: you can add a weight but it's not mandatory", () => {
+  const rt = byId.get("russian-twist");
+  assert.ok(isBodyweight(rt));
+  assert.match(rt.howto, /can hold a weight[^.]*not needed/i);
+  assert.match(read("exercises.he.json")["russian-twist"].howto, /לא חובה/);
+});
+
+const planFile = (extra = {}) => ({
+  format: "gym-tracker-plan",
+  version: 1,
+  name: "Mixed",
+  goal: "muscle",
+  days: [
+    { name: "Home", ...extra, exercises: [{ name: "Push-Up", sets: 3, reps: [8, 12] }, { name: "Pull-Up", sets: 3, reps: [5, 8] }] },
+    { name: "Gym", exercises: [{ name: "Bench Press", sets: 3, reps: [6, 10] }] },
+  ],
+});
+const imported = (file) => {
+  const pv = planFromFile(file, LIB, []);
+  assert.ok(pv.ok, JSON.stringify(pv.errors));
+  const st = emptyState();
+  assert.ok(applyPlan(st, pv).ok);
+  assert.equal(isValidState(st), true);
+  return st.workouts;
+};
+
+test("plan files and AI make no equipment and at home workouts if that's what the user asks for", () => {
+  const w = imported(planFile({ noEquipment: true }));
+  assert.equal(w[0].noEquipment, true);
+  assert.equal("noEquipment" in w[1], false);
+  // the reader for pasted AI text keeps the field too
+  const p = parsePlanText("```json\n" + JSON.stringify(planFile({ noEquipment: true })) + "\n```");
+  assert.equal(p.obj.days[0].noEquipment, true);
+  assert.equal(imported(p.obj)[0].noEquipment, true);
+  // the schema and the AI prompt both name it
+  assert.equal(PLAN_FILE_SCHEMA.properties.days.items.properties.noEquipment.type, "boolean");
+  assert.match(buildAiPrompt({ library: LIB, mode: "describe", request: "home workouts" }), /"noEquipment" is optional/);
+});
+
+test("an old plan file without the field imports as before; false or junk means the key is absent", () => {
+  for (const file of [planFile(), planFile({ noEquipment: false }), planFile({ noEquipment: "yes" })])
+    for (const day of imported(file)) assert.equal("noEquipment" in day, false);
+});
