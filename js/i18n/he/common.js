@@ -156,7 +156,7 @@ export default {
   "friendly.offline": "אין חיבור לאינטרנט. אפשר לנסות שוב כשהחיבור יחזור.",
   "friendly.wrong": "משהו השתבש.",
   "friendly.synced": "הסנכרון הושלם.",
-  "store.notBackup": "זה לא קובץ גיבוי של Gym Tracker.",
+  "store.notBackup": "זה לא קובץ גיבוי של Workout Tracker.",
   "app.linkedItem": "{from} ← {to}",
   "app.linkedMore": " ועוד {n}",
   "app.linked": {

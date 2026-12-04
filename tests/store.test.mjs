@@ -14,7 +14,7 @@ const mem = (m = new Map()) => ({
   getItem: (k) => (m.has(k) ? m.get(k) : null),
   setItem: (k, v) => void m.set(k, v),
 });
-const MSG = "This file is not a Gym Tracker backup.";
+const MSG = "This file is not a Workout Tracker backup.";
 
 const sample = () => ({
   ...emptyState(),
@@ -521,6 +521,6 @@ test("swapCounts is stamped like settings: only when it changes, and bad stamps 
   assert.throws(
     () =>
       importJson(JSON.stringify({ ...state, swapCounts: { updatedAt: "x" } })),
-    /not a Gym Tracker backup/,
+    /not a Workout Tracker backup/,
   );
 });

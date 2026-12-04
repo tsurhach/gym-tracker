@@ -91,7 +91,7 @@
  },
  {
   "file": "js/screens/people.js",
-  "text": "Gym Tracker",
+  "text": "Workout Tracker",
   "why": "app name in the share sheet title"
  },
  {
@@ -158,5 +158,10 @@
   "file": "js/tour.js",
   "text": "Add to Home Screen",
   "why": "iOS own menu text, shown as-is in the decorative mock"
+ },
+ {
+  "file": "*",
+  "text": "Workout Tracker",
+  "why": "the app name (renamed from Gym Tracker on 2026-12-04)"
  }
 ]

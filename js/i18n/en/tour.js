@@ -39,7 +39,7 @@ export default {
   "tour.wo.alt2": "Push-up",
   "tour.done.title": "You're set",
   "tour.done.body":
-    "Gym Tracker is still being built. New things arrive often, and they show up by themselves.",
+    "Workout Tracker is still being built. New things arrive often, and they show up by themselves.",
   "tour.done.almost": "Almost there",
   "tour.done.ios":
     'In Safari tap Share, then "Add to Home Screen", so the Home Screen app keeps your data. Do it before you log workouts.',

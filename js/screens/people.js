@@ -223,7 +223,7 @@ function wire(root, ctx, sh, draw) {
     share: () =>
       navigator
         .share({
-          title: "Gym Tracker",
+          title: "Workout Tracker",
           text: t("people.shareText", { name: sh.nameOf(), code: ltrText(showCode(made.code)) }),
           url: made.link,
         })

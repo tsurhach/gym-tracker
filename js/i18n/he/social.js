@@ -20,7 +20,7 @@ export default {
   "sync.notYet": "עוד לא סונכרן",
   "sync.off": "הסנכרון כבוי",
   "passkey.badType": "המכשיר יצר passkey מסוג שהאפליקציה לא תומכת בו.",
-  "backup.notBackup": "זה לא קובץ גיבוי של Gym Tracker.",
+  "backup.notBackup": "זה לא קובץ גיבוי של Workout Tracker.",
   "backup.damaged": "התמונות או הצלילים בקובץ הגיבוי פגומים. שום דבר לא השתנה.",
   "media.tooBig":
     "הסרטון גדול מדי. כדאי לנסות סרטון קצר יותר, עד 20 שניות בערך.",
@@ -178,7 +178,7 @@ export default {
   "people.labelCoach": "מאמן",
   "people.labelFriend": "חבר",
   "people.joinTitle": "הצטרפות עם קוד",
-  "people.joinIntro": "קיבלת הזמנה לראות אימונים ב־<b>Gym Tracker</b>.",
+  "people.joinIntro": "קיבלת הזמנה לראות אימונים ב־<b>Workout Tracker</b>.",
   "people.joinStep1":
     'עוד אין לך את האפליקציה? קודם <a href="#/help/install">מתקינים אותה במסך הבית</a>.',
   "people.joinStep2":
@@ -239,7 +239,7 @@ export default {
   "people.hSee": "האימונים שאפשר לראות",
   "people.hOpen": "הזמנות פתוחות",
   "people.shareText":
-    "הזמנה מ{מ|name} לראות אימונים ב־Gym Tracker. פותחים את הקישור ב־iPhone. קוד: {code}",
+    "הזמנה מ{מ|name} לראות אימונים ב־Workout Tracker. פותחים את הקישור ב־iPhone. קוד: {code}",
   "people.sent": "נשלח. האימונים של {who} יופיעו אחרי האישור.",
   "people.removeAsk":
     "להסיר את {name}? מעכשיו שום דבר חדש לא ישותף. מה שכבר נצפה לא יימחק משם.",

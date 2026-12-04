@@ -5,7 +5,7 @@ import { t } from "./i18n/index.js";
 // The data keeps its usual top-level fields, so an older app still reads the data part.
 export const FULL_FORMAT = "gym-tracker-full-backup";
 // English texts, kept as constants for tests; thrown errors use t() at throw time so they follow the language.
-export const NOT_BACKUP = "This file is not a Gym Tracker backup.";
+export const NOT_BACKUP = "This file is not a Workout Tracker backup.";
 export const BAD_MEDIA = "The photos or sound in this backup file are damaged. Nothing was changed.";
 
 const B64 = /^[A-Za-z0-9+/]*={0,2}$/;

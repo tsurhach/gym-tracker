@@ -157,7 +157,7 @@ export default {
   "friendly.offline": "No internet connection. Try again when you are online.",
   "friendly.wrong": "Something went wrong.",
   "friendly.synced": "Synced.",
-  "store.notBackup": "This file is not a Gym Tracker backup.",
+  "store.notBackup": "This file is not a Workout Tracker backup.",
   "app.linkedItem": "{from} → {to}",
   "app.linkedMore": ", and {n} more",
   "app.linked": {one:"Linked {n} exercise to the library so they show drawings: {list}{more}.",other:"Linked {n} exercises to the library so they show drawings: {list}{more}."},

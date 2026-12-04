@@ -1,6 +1,6 @@
 {
-  "name": "Gym Tracker",
-  "short_name": "Gym Tracker",
+  "name": "Workout Tracker",
+  "short_name": "Workout Tracker",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
