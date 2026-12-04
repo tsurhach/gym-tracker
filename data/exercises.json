@@ -2859,5 +2859,41 @@
     "timed": true,
     "hint": "Keep a steady rhythm.",
     "howto": "Jump with small hops using your wrists to turn the rope. Land softly on your toes."
+  },
+  {
+    "id": "hindu-push-up",
+    "name": "Hindu Push-Up",
+    "primary": "Chest",
+    "secondary": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Start in a pike with your hips high and your hands under your shoulders. Dive your chest down and forward until it is close to the floor, with your elbows bending. Push back up and return to the pike."
+  },
+  {
+    "id": "forward-lunge",
+    "name": "Forward Lunge",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Stand tall, then take a big step forward and lower until both knees are bent about 90 degrees. Push off the front foot to stand back up. Keep your chest up and your front knee over your foot."
+  },
+  {
+    "id": "assisted-dip",
+    "name": "Assisted Dip (Machine)",
+    "primary": "Triceps",
+    "secondary": [
+      "Chest",
+      "Shoulders"
+    ],
+    "equipment": "machine",
+    "images": 2,
+    "howto": "Kneel or stand on the pad and set a counterweight, more weight makes it easier. Grab the handles, lower until your elbows are about 90 degrees, then press back up. Lower the assistance as you get stronger."
   }
 ]

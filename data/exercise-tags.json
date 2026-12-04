@@ -256,5 +256,8 @@
   "tibialis-raise": {"region":"tibialis","pattern":"raise"},
   "single-leg-calf-press": {"region":"gastroc","pattern":"raise"},
   "plate-loaded-standing-calf-raise": {"region":"gastroc","pattern":"raise"},
-  "jump-rope": {"region":"gastroc","pattern":"jump"}
+  "jump-rope": {"region":"gastroc","pattern":"jump"},
+  "hindu-push-up": {"region":"mid","pattern":"press"},
+  "forward-lunge": {"region":"quad","pattern":"lunge"},
+  "assisted-dip": {"region":"compound","pattern":"dip"}
 }
