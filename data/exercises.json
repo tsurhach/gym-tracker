@@ -3109,5 +3109,445 @@
     "equipment": "body only",
     "images": 2,
     "howto": "Squat down and put your hands on the floor. Step or jump your feet back to a plank, then bring them back in and stand up. A burpee without the push-up and the jump."
+  },
+  {
+    "id": "archer-push-up",
+    "name": "Archer Push-Up",
+    "primary": "Chest",
+    "secondary": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Start in a wide push-up position. Lower your chest toward one hand while the other arm stays straight out to the side. Push back up and switch sides."
+  },
+  {
+    "id": "handstand-push-up",
+    "name": "Freestanding Handstand Push-Up",
+    "primary": "Shoulders",
+    "secondary": [
+      "Triceps",
+      "Chest"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Kick up into a handstand with your hands shoulder-width apart and your body in a straight line. Lower your head toward the floor by bending your elbows, then press back up. Very advanced, so build up with pike push-ups first."
+  },
+  {
+    "id": "scapular-push-up",
+    "name": "Scapular Push-Up",
+    "primary": "Chest",
+    "secondary": [
+      "Back",
+      "Shoulders"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Hold a straight-arm plank with your hands under your shoulders. Let your chest sink between your shoulder blades, then push the floor away so they spread apart. Keep your elbows locked the whole time."
+  },
+  {
+    "id": "ninety-degree-push-up",
+    "name": "90-Degree Push-Up",
+    "primary": "Chest",
+    "secondary": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Hold your body out sideways over your hands, on parallettes or the floor, with your hips and legs lifted. Lower your chest between your hands, then push back up without letting your hips drop. A very advanced move, so start with a normal push-up and a plank."
+  },
+  {
+    "id": "one-arm-push-up",
+    "name": "One-Arm Push-Up",
+    "primary": "Chest",
+    "secondary": [
+      "Shoulders",
+      "Triceps",
+      "Abs"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Place one hand under your chest, spread your feet wide and tuck the other arm behind your back. Lower your chest to the floor with your body in one line, then press back up. Switch hands each set."
+  },
+  {
+    "id": "muscle-up",
+    "name": "Muscle-Up",
+    "primary": "Back",
+    "secondary": [
+      "Triceps",
+      "Chest",
+      "Biceps"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Hang from a bar with a false grip and pull explosively so your chest travels above the bar. Roll your wrists over, then press up until your arms are straight and you are on top of the bar. Lower with control."
+  },
+  {
+    "id": "ring-row",
+    "name": "Ring Row",
+    "primary": "Back",
+    "secondary": [
+      "Biceps",
+      "Shoulders"
+    ],
+    "equipment": "other",
+    "images": 1,
+    "howto": "Hold rings at about chest height, lean back with your body in a straight line and your arms long. Pull your chest up to the rings by driving your elbows back, then lower slowly. Walk your feet forward to make it harder."
+  },
+  {
+    "id": "ring-dip",
+    "name": "Ring Dip",
+    "primary": "Triceps",
+    "secondary": [
+      "Chest",
+      "Shoulders"
+    ],
+    "equipment": "other",
+    "images": 1,
+    "howto": "Support yourself on rings with straight arms and the rings turned slightly out. Lower until your upper arms are about parallel to the floor, keeping the rings close to your body. Press back up to straight arms."
+  },
+  {
+    "id": "l-sit-pull-up",
+    "name": "L-Sit Pull-Up",
+    "primary": "Back",
+    "secondary": [
+      "Abs",
+      "Biceps"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Hang from the bar and lift your straight legs out in front of you, parallel to the floor. Hold that L shape while you pull your chin over the bar. Lower slowly without dropping your legs."
+  },
+  {
+    "id": "reverse-snow-angel",
+    "name": "Reverse Snow Angel",
+    "primary": "Back",
+    "secondary": [
+      "Shoulders",
+      "Glutes"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Lie face down with your arms by your sides and lift your chest and legs a little off the floor. Sweep your straight arms out and up over your head in a wide arc, then back to your sides. Keep your neck long."
+  },
+  {
+    "id": "jumping-jack",
+    "name": "Jumping Jack",
+    "primary": "Quads",
+    "secondary": [
+      "Shoulders",
+      "Calves"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Stand with your feet together and arms at your sides. Jump your feet out wide while you swing your arms overhead, then jump back to the start. Stay light on your feet and keep a steady rhythm."
+  },
+  {
+    "id": "high-knees",
+    "name": "High Knees",
+    "primary": "Quads",
+    "secondary": [
+      "Abs",
+      "Calves"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Stand tall and run on the spot, driving each knee up to about hip height. Pump your arms and stay on the balls of your feet. Keep your chest up and move quickly."
+  },
+  {
+    "id": "plank-jack",
+    "name": "Plank Jack",
+    "primary": "Abs",
+    "secondary": [
+      "Shoulders",
+      "Glutes"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Start in a straight-arm plank with your feet together. Jump your feet out wide, then jump them back together. Keep your hips level and your core tight the whole time."
+  },
+  {
+    "id": "bear-plank",
+    "name": "Bear Plank",
+    "primary": "Abs",
+    "secondary": [
+      "Shoulders",
+      "Quads"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "timed": true,
+    "hint": "Hold this position.",
+    "howto": "Kneel on all fours with your hands under your shoulders. Lift your knees about an inch off the floor and hold, with your back flat. Breathe steadily and keep your core tight."
+  },
+  {
+    "id": "frog-pump",
+    "name": "Frog Pump",
+    "primary": "Glutes",
+    "secondary": [
+      "Hamstrings",
+      "Quads"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Lie on your back with the soles of your feet together and your knees dropped out to the sides. Push through your feet and squeeze your glutes to lift your hips. Lower and repeat with small, quick reps."
+  },
+  {
+    "id": "hamstring-bridge",
+    "name": "Hamstring Bridge",
+    "primary": "Hamstrings",
+    "secondary": [
+      "Glutes"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Lie on your back with your heels on the floor and your knees bent. Dig your heels down and lift your hips until your body is in a line from shoulders to knees. Lower slowly and keep the tension in the back of your thighs."
+  },
+  {
+    "id": "decline-crunch",
+    "name": "Decline Crunch",
+    "primary": "Abs",
+    "secondary": [],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Lie on a decline bench with your feet hooked under the pad and your hands by your head. Curl your shoulders up toward your knees, then lower with control. Do not pull on your neck."
+  },
+  {
+    "id": "hanging-oblique-knee-raise",
+    "name": "Hanging Oblique Knee Raise",
+    "primary": "Abs",
+    "secondary": [
+      "Forearms"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Hang from a bar with your arms straight. Raise your knees up and to one side, twisting your hips, then lower slowly. Alternate sides without swinging."
+  },
+  {
+    "id": "flat-bench-leg-raise",
+    "name": "Flat Bench Leg Raise",
+    "primary": "Abs",
+    "secondary": [],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Lie on a flat bench and hold the edge behind your head. Raise your straight legs until they point at the ceiling, then lower them slowly without touching the floor. Keep your lower back pressed down."
+  },
+  {
+    "id": "v-sit",
+    "name": "V-Sit",
+    "primary": "Abs",
+    "secondary": [
+      "Quads",
+      "Triceps"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "timed": true,
+    "hint": "Hold this position.",
+    "howto": "Sit and lean back slightly, then lift your straight legs so your body makes a V. Hold the position with your arms out or pressing down beside you. Bend your knees to make it easier."
+  },
+  {
+    "id": "typewriter-push-up",
+    "name": "Typewriter Push-Up",
+    "primary": "Chest",
+    "secondary": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Start in a wide push-up position and lower your chest toward one hand. Slide your body across to the other hand while staying low, then push back up. Keep your body in one straight line."
+  },
+  {
+    "id": "wall-handstand-push-up",
+    "name": "Wall Handstand Push-Up",
+    "primary": "Shoulders",
+    "secondary": [
+      "Triceps",
+      "Chest"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Kick up into a handstand with your heels against the wall and your hands a little wider than your shoulders. Lower your head toward the floor, then press back up until your arms are straight. Start with a smaller range if it is too hard."
+  },
+  {
+    "id": "scapular-pull-up",
+    "name": "Scapular Pull-Up",
+    "primary": "Back",
+    "secondary": [
+      "Shoulders"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Hang from a bar with straight arms. Pull your shoulder blades down and together so your body rises a few centimetres, keeping your elbows straight. Lower slowly and repeat."
+  },
+  {
+    "id": "negative-pull-up",
+    "name": "Negative Pull-Up",
+    "primary": "Back",
+    "secondary": [
+      "Biceps",
+      "Forearms"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Jump or step up so your chin is over the bar. Lower yourself as slowly as you can, taking 3 to 5 seconds, until your arms are straight. Reset and repeat."
+  },
+  {
+    "id": "sissy-squat",
+    "name": "Sissy Squat",
+    "primary": "Quads",
+    "secondary": [],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Stand tall and rise onto the balls of your feet, holding something stable if you need to. Bend your knees forward and lean your whole body back as you lower, keeping your hips extended. Push back up to standing."
+  },
+  {
+    "id": "donkey-kick",
+    "name": "Donkey Kick",
+    "primary": "Glutes",
+    "secondary": [
+      "Hamstrings"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Start on all fours with your hands under your shoulders and knees under your hips. Keeping your knee bent, lift one foot toward the ceiling by squeezing your glute. Lower and repeat, then switch legs."
+  },
+  {
+    "id": "fire-hydrant",
+    "name": "Fire Hydrant",
+    "primary": "Glutes",
+    "secondary": [],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Start on all fours with your hands under your shoulders and knees under your hips. Keeping your knee bent, lift one knee out to the side without twisting your body. Lower and repeat, then switch legs."
+  },
+  {
+    "id": "clamshell",
+    "name": "Clamshell",
+    "primary": "Glutes",
+    "secondary": [],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Lie on your side with your knees bent and your feet together. Keeping your feet touching, open your top knee like a shell, then lower it slowly. Do not roll your hips back."
+  },
+  {
+    "id": "side-plank-hip-dip",
+    "name": "Side Plank Hip Dip",
+    "primary": "Abs",
+    "secondary": [
+      "Shoulders"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Hold a side plank on your forearm with your body in a straight line. Lower your hip toward the floor, then lift it back up as high as you can. Do all the reps on one side, then switch."
+  },
+  {
+    "id": "hollow-rock",
+    "name": "Hollow Rock",
+    "primary": "Abs",
+    "secondary": [
+      "Quads"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Lie on your back in a hollow hold with your arms overhead and your legs straight and low. Keeping that shape, rock back and forth like a boat. Keep your lower back pressed into the floor."
+  },
+  {
+    "id": "copenhagen-plank",
+    "name": "Copenhagen Plank",
+    "primary": "Abs",
+    "secondary": [
+      "Glutes"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "timed": true,
+    "hint": "Hold this position.",
+    "howto": "Lie on your side and rest your top leg on a bench, with your forearm on the floor. Lift your hips so your body is in a straight line and hold. Keep your hips stacked and breathe."
+  },
+  {
+    "id": "bear-crawl",
+    "name": "Bear Crawl",
+    "primary": "Abs",
+    "secondary": [
+      "Shoulders",
+      "Quads"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Start on hands and toes with your knees just off the floor and your back flat. Crawl forward by moving your opposite hand and foot together. Keep your hips low and steady."
+  },
+  {
+    "id": "crab-walk",
+    "name": "Crab Walk",
+    "primary": "Glutes",
+    "secondary": [
+      "Triceps",
+      "Shoulders"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Sit with your hands behind you and lift your hips so your belly faces the ceiling. Walk forward or backward with small steps, moving your opposite hand and foot together. Keep your hips high."
+  },
+  {
+    "id": "neutral-grip-pull-up",
+    "name": "Neutral-Grip Pull-Up",
+    "primary": "Back",
+    "secondary": [
+      "Biceps",
+      "Forearms"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Hang from parallel handles with your palms facing each other. Pull your chest up toward your hands by driving your elbows down. Lower all the way until your arms are straight."
+  },
+  {
+    "id": "prone-t-raise",
+    "name": "Prone T Raise",
+    "primary": "Shoulders",
+    "secondary": [
+      "Back"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Lie face down with your arms straight out to the sides like a T and your thumbs up. Squeeze your shoulder blades together and lift your arms off the floor. Lower slowly and keep your neck long."
+  },
+  {
+    "id": "towel-hamstring-curl",
+    "name": "Towel Hamstring Curl",
+    "primary": "Hamstrings",
+    "secondary": [
+      "Glutes"
+    ],
+    "equipment": "other",
+    "images": 1,
+    "howto": "Lie on your back with your heels on a towel on a smooth floor and lift your hips. Slide your heels toward your butt, then slide them back out. Keep your hips high the whole time."
+  },
+  {
+    "id": "inchworm",
+    "name": "Inchworm",
+    "primary": "Abs",
+    "secondary": [
+      "Shoulders",
+      "Hamstrings"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Stand tall, bend forward and put your hands on the floor. Walk your hands forward until you are in a plank, then walk your feet up to your hands. Stand up and repeat."
+  },
+  {
+    "id": "skater-squat",
+    "name": "Skater Squat",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Stand on one leg with your arms out in front for balance. Bend that knee and lower until your back knee almost touches the floor, with your other foot held behind you. Push back up to standing."
   }
 ]

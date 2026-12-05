@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { alternatives, libraryView } from "../js/logic.js";
+import { alternatives, libraryView, isBodyweight } from "../js/logic.js";
+import { matchExercise } from "../js/planfile.js";
 
 // Owner words: swaps are filtered by pattern + muscle + region, never an unrelated lift.
 // Every bodyweight exercise added from the candidate list, with one natural swap relative each.
@@ -82,3 +83,84 @@ for (const [id, relative] of Object.entries(ADDED)) {
     assert.ok(!t.some((x) => /deadlift/.test(x)), t.join());
   });
 }
+
+// Single-still batch (one picture each, images: 1). Same checks, one natural swap relative each.
+const SINGLE = {
+  "archer-push-up": "push-up",
+  "handstand-push-up": "pike-push-up",
+  "scapular-push-up": "push-up",
+  "ninety-degree-push-up": "push-up",
+  "one-arm-push-up": "push-up",
+  "muscle-up": "pull-up",
+  "ring-row": "inverted-row",
+  "ring-dip": "triceps-dip",
+  "l-sit-pull-up": "pull-up",
+  "reverse-snow-angel": "superman",
+  "jumping-jack": "jump-squat",
+  "high-knees": "jump-squat",
+  "plank-jack": "plank",
+  "bear-plank": "plank",
+  "frog-pump": "glute-bridge",
+  "hamstring-bridge": "nordic-hamstring-curl",
+  "decline-crunch": "crunch",
+  "hanging-oblique-knee-raise": "hanging-knee-raise",
+  "flat-bench-leg-raise": "lying-leg-raise",
+  "v-sit": "l-sit",
+  "typewriter-push-up": "push-up",
+  "wall-handstand-push-up": "pike-push-up",
+  "scapular-pull-up": "pull-up",
+  "negative-pull-up": "pull-up",
+  "sissy-squat": "bodyweight-squat",
+  "donkey-kick": "glute-kickback",
+  "fire-hydrant": "side-lying-hip-abduction",
+  "clamshell": "side-lying-hip-abduction",
+  "side-plank-hip-dip": "side-plank",
+  "hollow-rock": "hollow-body-hold",
+  "copenhagen-plank": "side-plank",
+  "bear-crawl": "mountain-climber",
+  "crab-walk": "glute-bridge",
+  "neutral-grip-pull-up": "pull-up",
+  "prone-t-raise": "rear-delt-fly",
+  "towel-hamstring-curl": "nordic-hamstring-curl",
+  "inchworm": "plank",
+  "skater-squat": "pistol-squat"
+};
+
+test("single-still batch: missing-list, 0 missing", () => {
+  const missing = [];
+  for (const id of Object.keys(SINGLE)) {
+    const e = byId.get(id);
+    if (!e) { missing.push(id + ": not in library"); continue; }
+    if (e.images !== 1) missing.push(id + ": images is not 1");
+    if (!e.howto) missing.push(id + ": howto");
+    if (!isBodyweight(e)) missing.push(id + ": not bodyweight");
+    if (!HE[id]?.he) missing.push(id + ": Hebrew name");
+    if (!HE[id]?.howto) missing.push(id + ": Hebrew howto");
+    if (!TAGS[id]?.region || !TAGS[id]?.pattern) missing.push(id + ": tags");
+    if (!existsSync(new URL("../img/ex/" + id + "/0.svg", import.meta.url))) missing.push(id + ": 0.svg");
+    if (existsSync(new URL("../img/ex/" + id + "/1.svg", import.meta.url))) missing.push(id + ": unexpected 1.svg");
+  }
+  assert.deepEqual(missing, []);
+  console.log(Object.keys(SINGLE).length + " single-still added, " + missing.length + " missing");
+});
+
+for (const [id, relative] of Object.entries(SINGLE)) {
+  test(id + ": single still, swaps include " + relative + " and never a deadlift", () => {
+    const t = top(id);
+    assert.ok(t.includes(relative), t.join());
+    assert.ok(!t.some((x) => /deadlift/.test(x)), t.join());
+  });
+}
+
+test("forward-lunge: standing picture and lunge picture are different drawings", () => {
+  const a = readFileSync(new URL("../img/ex/forward-lunge/0.svg", import.meta.url), "utf8");
+  const b = readFileSync(new URL("../img/ex/forward-lunge/1.svg", import.meta.url), "utf8");
+  const d = (s) => s.match(/ d="([^"]+)"/)[1];
+  assert.notEqual(d(a), d(b));
+  assert.ok(Math.abs(d(a).length - d(b).length) > 1000, "frames must be clearly different, not near copies");
+});
+
+test("Chair Dip means Bench Dips (English and Hebrew)", () => {
+  assert.equal(matchExercise("Chair Dip", LIB)?.id, "bench-dips");
+  assert.ok(HE["bench-dips"].aliases.includes("מקבילים על כיסא"));
+});

@@ -84,7 +84,7 @@ export const pairKey = (a, b) => [a, b].sort().join("|");
 // Not weights, machines, cables, bands, balls, rollers, sleds or ropes. Library "body only", minus the ones loaded with
 // weight, plus a few "other" ones that are only a bar, bench or straps. Custom exercises have no equipment choice: never bodyweight.
 const BW_OUT = new Set(["weighted-pull-up", "weighted-triceps-dip"]); // "body only" in the data, but done with a weight
-const BW_IN = new Set(["chest-dip", "captains-chair-leg-raise", "trx-push-up", "trx-row", "towel-pull-up", "towel-row", "lying-hamstring-walkout", "seated-knee-tuck", "dragon-flag"]);
+const BW_IN = new Set(["chest-dip", "captains-chair-leg-raise", "trx-push-up", "trx-row", "towel-pull-up", "towel-row", "lying-hamstring-walkout", "seated-knee-tuck", "dragon-flag", "ring-row", "ring-dip", "towel-hamstring-curl"]);
 export const isBodyweight = (e) => !!e && !BW_OUT.has(e.id) && (e.equipment === "body only" || BW_IN.has(e.id));
 
 export function alternatives(
