@@ -46,7 +46,7 @@ export function render(root, ctx) {
   const sh = ctx.share;
   if (!ctx.sync?.active()) {
     root.innerHTML = `<h1 class="title">${t("people.title")}</h1><section class="card"><p>${t("people.needsSync")}</p></section>
-      <a class="btn btn-primary" href="#/sync">${t("people.goSync")}</a><a class="btn" href="#/plan">${t("people.backPlan")}</a>`;
+      <a class="btn btn-primary" href="#/sync">${t("people.goSync")}</a><a class="btn" href="#/settings">${t("people.backPlan")}</a>`;
     return;
   }
   const draw = () => {
@@ -91,7 +91,7 @@ const weightCard = (ctx) => `<section class="card"><label class="setting">${t("p
 function html(ctx, sh) {
   const err = error ? `<p class="err" role="alert">${esc(error)}</p>` : "";
   const dis = busy ? " disabled" : "";
-  const back = `<a class="btn" href="#/plan">${t("people.backPlan")}</a>`;
+  const back = `<a class="btn" href="#/settings">${t("people.backPlan")}</a>`;
   if (view === "invite")
     return `<h1 class="title">${t("people.inviteTitle")}</h1>${sh.nameOf() ? "" : nameCard(ctx)}
       <section class="card">

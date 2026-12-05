@@ -68,7 +68,7 @@ export default {
   "today.dismissNew": "Dismiss new here card",
   "today.remindSync":
     "Keep your workouts safe: turn on sync or save a backup file.",
-  "today.remindBackup": "Back up your data: export a backup file from Plan.",
+  "today.remindBackup": "Back up your data: export a backup file from Settings.",
   "today.dismissReminder": "Dismiss reminder",
   "today.last7": "Last 7 days",
   "today.workouts": { one: "{count} workout", other: "{count} workouts" },

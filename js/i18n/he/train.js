@@ -82,7 +82,7 @@ export default {
   "today.dismissNew": "סגירת הכרטיס למצטרפים חדשים",
   "today.remindSync":
     "כדי לא לאבד אימונים, כדאי להפעיל סנכרון או לשמור קובץ גיבוי.",
-  "today.remindBackup": "הגיע הזמן לגיבוי: אפשר לייצא קובץ גיבוי מהתוכנית.",
+  "today.remindBackup": "הגיע הזמן לגיבוי: אפשר לייצא קובץ גיבוי מההגדרות.",
   "today.dismissReminder": "סגירת התזכורת",
   "today.last7": "7 הימים האחרונים",
   "today.workouts": {

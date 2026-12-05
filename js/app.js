@@ -5,6 +5,7 @@ import { allMediaKeys } from "./media.js";
 import { confirmSheet, esc, preloadPictures, showBanner } from "./ui.js";
 import * as setup from "./screens/setup.js";
 import * as plan from "./screens/plan.js";
+import * as settings from "./screens/settings.js";
 import * as today from "./screens/today.js";
 import * as workout from "./screens/workout.js";
 import * as exercise from "./screens/exercise.js";
@@ -42,6 +43,7 @@ const screens = {
   muscles,
   weight,
   plan,
+  settings,
   setup,
   import: planimport,
   help,
@@ -56,18 +58,18 @@ const TAB_OF = {
   weight: "today",
   setup: "plan",
   import: "plan",
-  help: "today",
-  sync: "plan",
-  people: "plan",
-  person: "plan",
-  join: "plan",
+  help: "settings",
+  sync: "settings",
+  people: "settings",
+  person: "settings",
+  join: "settings",
 };
 
 // Tab labels live in index.html as English fallback; set them from the current language.
 export function applyTabs() {
   const nav = document.getElementById("tabs");
   nav.setAttribute("aria-label", t("tab.aria"));
-  const label = { today: t("tab.today"), history: t("tab.history"), muscles: t("tab.muscles"), plan: t("tab.plan") };
+  const label = { today: t("tab.today"), history: t("tab.history"), muscles: t("tab.muscles"), plan: t("tab.plan"), settings: t("tab.settings") };
   for (const a of nav.querySelectorAll("a[data-tab]")) a.querySelector("span").textContent = label[a.dataset.tab];
 }
 

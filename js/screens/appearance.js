@@ -1,4 +1,4 @@
-// Appearance setting (Plan > Settings): mode, theme, custom accent. Stored in settings.appearance = { mode, theme, accent },
+// Appearance setting (Settings > Settings): mode, theme, custom accent. Stored in settings.appearance = { mode, theme, accent },
 // so it saves and syncs like every other setting. applyTheme() (index.html) paints it before first paint and on every change.
 import { t } from "../i18n/index.js";
 import { appearanceOf } from "../store.js";

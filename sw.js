@@ -72,6 +72,7 @@ const PRECACHE = [
   "./js/screens/history.js",
   "./js/screens/muscles.js",
   "./js/screens/plan.js",
+  "./js/screens/settings.js",
   "./js/screens/planimport.js",
   "./js/screens/setup.js",
   "./js/screens/sync.js",

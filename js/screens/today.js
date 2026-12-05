@@ -134,7 +134,7 @@ export function render(root, ctx) {
     }
     ${
       remind
-        ? `<div class="card row remind"><a class="grow" href="${ctx.sync ? "#/sync" : "#/plan"}">${ctx.sync ? t("today.remindSync") : t("today.remindBackup")}</a>
+        ? `<div class="card row remind"><a class="grow" href="${ctx.sync ? "#/sync" : "#/settings"}">${ctx.sync ? t("today.remindSync") : t("today.remindBackup")}</a>
           <button class="icon-btn" data-act="dismiss" aria-label="${t("today.dismissReminder")}">✕</button></div>`
         : ""
     }

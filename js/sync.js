@@ -6,7 +6,7 @@ import * as sc from "./synccrypto.js";
 import { allMediaKeys, readMedia, restoreMedia, deleteMedia, pendingDeletes, clearDeleted } from "./media.js";
 import { encodeMedia, decodeMedia } from "./backup.js";
 
-// Opt-in: nothing syncs until a person taps "Turn on sync" (Plan, Settings, Sync and sign-in).
+// Opt-in: nothing syncs until a person taps "Turn on sync" (Settings, Sync and sign-in).
 export const SYNC_ENABLED = true;
 export const SYNC_URL = SERVER; // the same Worker; sync adds routes to it
 export const SYNC_FORMAT = 1;

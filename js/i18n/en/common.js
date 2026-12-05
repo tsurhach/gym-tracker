@@ -50,8 +50,8 @@ export default {
     </ul>
     <p>You can also change any workout in Plan by hand.</p>
     <p><b>Training at home, or without equipment?</b> In Plan, open a workout and switch on <b>No equipment</b>. Adding exercises then starts on <b>Bodyweight</b>, and swaps list bodyweight moves first. In any exercise list, tap <b>Bodyweight</b> to see only exercises with no machines or weights. They carry a small <b>BW</b> tag. Tap it again to see everything. Your ticks stay, so one workout can mix both, like pull-ups and a lat pulldown.</p>
-    <p><b>Weekly schedule (optional):</b> in Plan, open <b>Weekly schedule</b> and tap your training days. Today then shows that day's workout, and says <b>Rest day</b> on the others. Without a schedule, the app just suggests the next workout in order.</p>
-    <p><b>Calendar (optional):</b> in Plan &gt; Weekly schedule, switch on <b>Calendar</b> and tap <b>Add to Apple Calendar</b> or <b>Add to Google Calendar</b> (or copy the link). Your planned training days show in your calendar, all day or at the time you pick. Only workout names and days leave the phone. Calendar apps check for changes on their own schedule (Google can take a day). Reminders are off: turn on alerts for the Gym Tracker calendar in your calendar app's settings. Make a new link or turn it off there at any time.</p>`,
+    <p><b>Weekly schedule (optional):</b> in <b>Settings</b>, open <b>Weekly schedule</b> and tap your training days. Today then shows that day's workout, and says <b>Rest day</b> on the others. Without a schedule, the app just suggests the next workout in order.</p>
+    <p><b>Calendar (optional):</b> in Settings &gt; Weekly schedule, switch on <b>Calendar</b> and tap <b>Add to Apple Calendar</b> or <b>Add to Google Calendar</b> (or copy the link). Your planned training days show in your calendar, all day or at the time you pick. Only workout names and days leave the phone. Calendar apps check for changes on their own schedule (Google can take a day). Reminders are off: turn on alerts for the Gym Tracker calendar in your calendar app's settings. Make a new link or turn it off there at any time.</p>`,
   "help.workout.title": "Do a workout",
   "help.workout.sub": "Start, tick off your sets, finish.",
   "help.workout.body": `<ol>
@@ -77,7 +77,7 @@ export default {
   "help.heavier.title": "“Go heavier” advice",
   "help.heavier.sub": "Only a suggestion.",
   "help.heavier.body": `<p>If you did all your reps on every set last time, the app says something like "Try 42.5 kg today". It means you may be ready for a bit more weight.</p>
-    <p>For body-weight exercises like push-ups, it suggests one more rep, or a little added weight if you have it. You can turn this off, and the Stuck reminder too, in <b>Plan</b>, then <b>Settings</b>.</p>
+    <p>For body-weight exercises like push-ups, it suggests one more rep, or a little added weight if you have it. You can turn this off, and the Stuck reminder too, in <b>Settings</b>.</p>
     <p>It is only a suggestion. Use the weight that feels right.</p>`,
   "help.extras.title": "Rest timer, photos, sound",
   "help.extras.sub": "Small helpers while you train.",
@@ -89,7 +89,7 @@ export default {
     <p><b>New best:</b> a 🏆 shows when a set is heavier than ever, or has more reps than ever at that weight. When you finish, you see a short summary with your new bests.</p>`,
   "help.settings.title": "Settings, one by one",
   "help.settings.sub": "Look, language, rest, photos and more.",
-  "help.settings.body": `<p>Go to <b>Plan</b>, then open <b>Settings</b>. Every change saves at once, and syncs if sync is on.</p>
+  "help.settings.body": `<p>Go to the <b>Settings</b> tab, then open <b>Settings</b>. Every change saves at once, and syncs if sync is on.</p>
     <ul>
       <li><b>Appearance:</b> <b>Mode</b> is Light, Dark or Match phone. <b>Theme</b> is Lime, Violet, Red, Blue, Orange, Light or Custom. For Custom, pick any colour with the colour picker or tap a swatch. The app chooses black or white for the text on buttons so it stays easy to read, and nudges a colour that would be hard to see on the background. <b>Reset to Lime</b> brings back the default. Lime is the default look, and you can change it any time.</li>
       <li><b>Language / שפה:</b> Auto (phone), English or עברית. The words, and the direction of the screen, change at once. Your data and exercise names stay as they are. In Hebrew, <b>Wording</b> sets how the app speaks to you: Neutral, Male or Female.</li>
@@ -102,7 +102,7 @@ export default {
       <li><b>Rest alert when I leave the app:</b> a notification when rest ends and the app is closed or the phone is locked.</li>
       <li><b>Rest-over sound:</b> the chime that plays when rest ends while the app is open. Record your own or choose a file.</li>
     </ul>
-    <p>More choices live in other parts of Plan:</p>
+    <p>More choices (<b>Default sets and reps</b> is in Plan, the others are in Settings):</p>
     <ul>
       <li><b>Default sets and reps:</b> Strength, Build muscle or Endurance. New exercises start with these sets and reps.</li>
       <li><b>Weekly schedule:</b> your training days. <b>Show my training days in my calendar</b> puts them in Apple or Google Calendar.</li>
@@ -118,7 +118,7 @@ export default {
     <p><b>Body weight:</b> on Today, tap <b>Body weight</b> to log your weight now and then.</p>`,
   "help.sync.title": "Sync",
   "help.sync.sub": "Optional. Keeps your data if you lose your phone.",
-  "help.sync.body": `<p>Go to <b>Plan</b>, then <b>Sync and sign-in</b>, and tap <b>Turn on sync with Face ID</b>. The app works fine without it.</p>
+  "help.sync.body": `<p>Go to <b>Settings</b>, then <b>Sync and sign-in</b>, and tap <b>Turn on sync with Face ID</b>. The app works fine without it.</p>
     <p>It saves your workouts, plan, settings, photos and rest sound. Videos stay on this phone. Your data is locked before it leaves the phone, so nobody else can read it, not even us.</p>
     <p><b>Recovery code:</b> the app shows it once. Tap <b>Save in iPhone Passwords</b>. You need it if Face ID alone cannot open your data, for example on an Android phone. Nobody can reset it.</p>
     <p><b>Another phone or iPad:</b> open the app there, go to <b>Sync and sign-in</b>, and tap <b>I already use sync</b>.</p>
@@ -127,13 +127,13 @@ export default {
   "help.backup.sub": "A copy you keep yourself.",
   "help.backup.body": `<p>A backup is a file you save somewhere safe, like Files or iCloud Drive. Do it about once a month, and before changing phones.</p>
     <ol>
-      <li>Go to <b>Plan</b>, then <b>Backup and export</b>.</li>
+      <li>Go to <b>Settings</b>, then <b>Backup and export</b>.</li>
       <li>Tap <b>Export backup</b>. If you added your own photos, videos or sound, tap <b>Full backup</b> instead.</li>
     </ol>
     <p>To get your data back, tap <b>Import backup</b> and choose the file.</p>`,
   "help.sharing.title": "Coach and friends",
   "help.sharing.sub": "Let someone look at your workouts.",
-  "help.sharing.body": `<p>Turn on sync first. Then go to <b>Plan</b>, then <b>People</b>.</p>
+  "help.sharing.body": `<p>Turn on sync first. Then go to <b>Settings</b>, then <b>People</b>.</p>
     <ol>
       <li>Type your name, tap <b>Invite someone</b> and choose <b>Coach</b> or <b>Friend</b>.</li>
       <li>Tap <b>Send the invite</b> and pick Messages or WhatsApp. The code works once, for 7 days.</li>
@@ -180,4 +180,6 @@ export default {
   "tab.history": "History",
   "tab.muscles": "Muscles",
   "tab.plan": "Plan",
+  "tab.settings": "Settings",
+  "settings.title": "Settings",
 };

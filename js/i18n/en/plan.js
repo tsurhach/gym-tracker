@@ -119,7 +119,7 @@ export default {
   "import.active.banner":
     "A workout is in progress. Finish or discard it first.",
   "import.confirm":
-    'Use "{name}"? It replaces your current plan. Your workout history is kept. Making a backup first is a good idea (Plan, Export backup).',
+    'Use "{name}"? It replaces your current plan. Your workout history is kept. Making a backup first is a good idea (Settings, Export backup).',
   "import.changed": "Plan changed.",
   "pf.err.notobject": "The plan must be a JSON object.",
   "pf.err.format": '"format" must be "{format}".',

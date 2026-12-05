@@ -1,10 +1,7 @@
 import { GOALS, MUSCLES } from "../constants.js";
-import { PLATE_SIZES, gymPlates, parseNum, plateRule } from "../logic.js";
+import { parseNum, plateRule } from "../logic.js";
 import { blankWorkouts } from "../proposal.js";
 import { applyGoal, deleteCustomExercise, setCustomTimed } from "../session.js";
-import { exportCsv, exportJson } from "../store.js";
-import { addBackup } from "../sync.js";
-import { buildFullBackup, fmtSize, readBackup } from "../backup.js";
 import { openPicker } from "../picker.js";
 import { openSwap } from "../swapsheet.js";
 import {
@@ -17,53 +14,14 @@ import {
   supersetsOf,
 } from "../planbuild.js";
 import { openSuperset, ssLetter } from "../supersheet.js";
-import { calHtml, bindCal } from "./calui.js";
-import { appearanceHtml, bindAppearance } from "./appearance.js";
-import {
-  allMediaKeys,
-  checkSound,
-  deleteMedia,
-  getBlob,
-  readMedia,
-  restoreMedia,
-  SOUND_KEY,
-} from "../media.js";
-import {
-  loadCustom,
-  MAX_SOUND_SECONDS,
-  parseRest,
-  restLength,
-  setCustomSound,
-  testSound,
-} from "../rest.js";
+import { deleteMedia } from "../media.js";
+import { parseRest } from "../rest.js";
 import * as push from "../push.js";
-import { allPictureUrls, confirmSheet, esc, fmtKg, showBanner } from "../ui.js";
-import {
-  applyLang,
-  heEnabled,
-  lang,
-  ltr,
-  ltrText,
-  t as tr,
-  tk,
-  weekday,
-  exTwo,
-} from "../i18n/index.js";
-import { downloadPictures, runningVersion, savedPictureCount } from "../update.js";
+import { confirmSheet, esc, fmtKg, showBanner } from "../ui.js";
+import { ltr, ltrText, t as tr, tk, exTwo } from "../i18n/index.js";
 
-const isoDay = (d = new Date()) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-function download(filename, blob) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.append(a); // iOS Safari needs the link in the document
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
-}
+
 
 // The one exercise line that is expanded (`dayId|exerciseId`). In memory only; opening one closes the other.
 let openX = null;
@@ -304,52 +262,6 @@ function workoutHtml(w, ctx, i, n) {
   );
 }
 
-// Weekly schedule (settings.schedule.days): chips pick the days, a select per day picks the workout.
-function scheduleHtml(state) {
-  const raw = state.settings.schedule?.days;
-  const days = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
-  const wd = [0, 1, 2, 3, 4, 5, 6];
-  const on = wd.filter((d) => Object.hasOwn(days, d));
-  return `<p class="muted small" style="margin-top:0">${tr("plan.sch.hint")}</p>
-    <div class="seg" role="group" aria-label="${tr("plan.sch.days.aria")}">${wd.map((d) => `<button class="chip" data-sch="day" data-d="${d}" aria-pressed="${on.includes(d)}" aria-label="${weekday(d, "long")}">${weekday(d, "narrow")}</button>`).join("")}</div>
-    ${on
-      .map(
-        (d) => `<label class="setting">${weekday(d)}
-        <select data-sch="sel" data-d="${d}" aria-label="${tr("plan.sch.on.aria", { day: weekday(d) })}">
-          <option value="next">${tr("plan.sch.next")}</option>
-          ${state.workouts.map((w) => `<option value="${esc(w.id)}"${days[d] === w.id ? " selected" : ""}>${esc(w.name)}</option>`).join("")}
-        </select></label>`,
-      )
-      .join("")}
-    ${on.length ? `<button class="btn" data-sch="clear" style="margin-top:8px">${tr("plan.sch.clear")}</button>` : ""}
-    <div data-calbox>${calHtml(state)}</div>`;
-}
-
-let versionText = ""; // last known, so a redraw does not blank the line
-let picTimer = 0;
-
-// "Pictures saved on this phone: N of M". Stops the 2 s re-count once all are saved or the line has left the page.
-function paintPictures(root, urls) {
-  const line = root.querySelector("[data-pics]");
-  const btn = root.querySelector('[data-act="pics-dl"]');
-  if (!line?.isConnected) return clearInterval(picTimer);
-  return savedPictureCount(urls).then((n) => {
-    if (!line.isConnected) return;
-    btn.hidden = n === null;
-    const note = root.querySelector("[data-pics-note]");
-    if (n === null) {
-      line.textContent = tr("plan.pics.na");
-      note.hidden = true;
-      return clearInterval(picTimer);
-    }
-    line.textContent = tr("plan.pics.line", { n: ltrText(String(n)), m: ltrText(String(urls.length)) });
-    const all = n >= urls.length;
-    note.hidden = all;
-    btn.disabled = all;
-    btn.textContent = tr(all ? "plan.pics.all" : "plan.pics.btn");
-    if (all) clearInterval(picTimer);
-  });
-}
 
 export function render(root, ctx) {
   const { state } = ctx;
@@ -369,11 +281,7 @@ export function render(root, ctx) {
   root.innerHTML = `<h1 class="title">${tr("plan.title")}</h1>
     ${state.workouts.map((w, i) => workoutHtml(w, ctx, i, state.workouts.length)).join("") || `<section class="card empty"><b>${tr("plan.none.title")}</b><p class="muted">${tr("plan.none.sub")}</p></section>`}
     <button class="btn" data-act="add-workout">${tr("plan.add.workout")}</button>
-    <a class="card weight-card" href="#/help"><span>${tr("plan.help.title")}</span><span class="muted small">${tr("plan.help.sub")}</span></a>
-    ${ctx.sync ? `<a class="card weight-card" href="#/sync"><span>${tr("plan.sync.title")}</span><span class="muted small">${esc(ctx.sync.status())}</span></a>` : ""}
-    ${ctx.share ? `<a class="card weight-card" href="#/people"><span>${tr("plan.people.title")}</span><span class="muted small">${tr("plan.people.sub")}</span></a>` : ""}
     ${section("g:goal", tr("plan.sec.goal"), goalHtml)}
-    ${section("g:schedule", tr("plan.sec.schedule"), `<div data-schedule>${scheduleHtml(state)}</div>`)}
     ${section(
       "g:change",
       tr("plan.sec.change"),
@@ -400,80 +308,9 @@ export function render(root, ctx) {
             { count: ltrText(String(state.customExercises.length)) },
           )
         : ""
-    }
-    ${section(
-      "g:settings",
-      tr("plan.sec.settings"),
-      `<div class="setting-group" data-appearance role="group" aria-label="${tr("plan.set.appearance")}">${appearanceHtml(settings)}</div>
-      ${languageHtml(settings)}
-      ${weekStartHtml(settings)}
-      <label class="setting">${tr("plan.set.photos")}
-        <input type="checkbox" data-field="showPhotos"${settings.showPhotos ? " checked" : ""} />
-      </label>
-      <p class="muted small" data-pics>${tr("plan.pics.line", { n: "…", m: "…" })}</p>
-      <button class="btn" data-act="pics-dl" hidden>${tr("plan.pics.btn")}</button>
-      <p class="muted small" data-pics-note>${tr("plan.pics.note")}</p>
-      <label class="setting">${tr("plan.set.bodyadvice")}
-        <input type="checkbox" data-field="bodyAdvice"${settings.bodyAdvice === false ? "" : " checked"} />
-      </label>
-      <p class="muted small">${tr("plan.set.bodyadvice.sub")}</p>
-      <label class="setting">${tr("plan.set.stuck")}
-        <input type="checkbox" data-field="stuckNote"${settings.stuckNote === false ? "" : " checked"} />
-      </label>
-      <p class="muted small">${tr("plan.set.stuck.sub", { n: ltr(3) })}</p>
-      <div class="setting" role="group" aria-label="${tr("plan.set.rest")}">${tr("plan.set.rest")}
-        <span class="rest-in">
-          <input data-field="restMin" inputmode="numeric" aria-label="${tr("plan.set.restmin.aria")}" value="${Math.floor(restLength(settings) / 60)}" /> ${tr("plan.unit.min")}
-          <input data-field="restSec" inputmode="numeric" aria-label="${tr("plan.set.restsec.aria")}" value="${restLength(settings) % 60}" /> ${tr("plan.unit.sec")}
-        </span>
-      </div>
-      <p class="muted small">${tr("plan.set.rest.off", { time: ltr("0:00") })}</p>
-      <label class="setting">${tr("plan.set.notify")}
-        <input type="checkbox" data-field="notifyRest"${settings.notifyRest ? " checked" : ""}${push.supported() ? "" : " disabled"} />
-      </label>
-      ${push.supported() ? "" : `<p class="muted small">${tr("plan.set.notify.sub")}</p>`}
-      <div class="setting-group" id="rest-sound" role="group" aria-label="${tr("plan.snd.title")}">${soundHtml()}</div>
-`,
-    )}
-    ${section(
-      "g:plates",
-      tr("plan.sec.plates"),
-      `<div class="setting-group" role="group" aria-label="${tr("plan.plates.aria")}">
-        <div class="muted small">${tr("plan.plates.label")}</div>
-        <div class="plate-pick">${PLATE_SIZES.map((k) => `<label><input type="checkbox" data-field="plate" data-kg="${k}"${gymPlates(settings).includes(k) ? " checked" : ""} /> ${ltr(k)}</label>`).join("")}</div>
-      </div>`,
-    )}
-    ${section(
-      "g:backup",
-      tr("plan.sec.backup"),
-      `<button class="btn" data-act="export">${tr("plan.export")}</button>
-      <button class="btn" data-act="export-full">${tr("plan.export.full")}</button>
-      <p class="muted small">${tr("plan.export.full.note")}</p>
-      <button class="btn" data-act="export-csv">${tr("plan.export.csv")}</button>
-      <p class="muted small">${tr("plan.export.plain.note")}</p>
-      <label class="btn file-btn">${tr("plan.import")}
-        <input type="file" data-field="import" accept="application/json,.json" />
-      </label>
-      <p class="muted small" id="app-version">${versionText}</p>
-      <p class="muted small" id="credits">${tr("plan.credits")}</p>`,
-    )}`;
-  runningVersion().then((v) => {
-    versionText = v
-      ? tr("plan.version", { v: ltrText(v) })
-      : tr("plan.version.none");
-    const el = root.querySelector("#app-version");
-    if (el) el.textContent = versionText; // no redraw: typed values stay put
-  });
+    }`;
 
   current = { root, ctx };
-  const picUrls = allPictureUrls(ctx.library);
-  clearInterval(picTimer);
-  paintPictures(root, picUrls);
-  picTimer = setInterval(() => paintPictures(root, picUrls), 2000);
-  getBlob(SOUND_KEY).then((b) => {
-    snd.custom = !!b;
-    paintSound();
-  });
   const find = (el) => findIn(state, el);
 
   // "toggle" does not bubble, so listen in the capture phase. Only remembers; never redraws.
@@ -492,23 +329,6 @@ export function render(root, ctx) {
     if (!t) return;
     const { w, xi } = find(t);
     switch (t.dataset.act) {
-      case "pics-dl": {
-        downloadPictures();
-        return;
-      }
-      case "weekstart": {
-        if (t.dataset.mode === "auto") delete settings.weekStart;
-        else settings.weekStart = t.dataset.mode;
-        await ctx.save();
-        return;
-      }
-      case "lang":
-      case "gender": {
-        settings[t.dataset.act] = t.dataset.mode;
-        applyLang(settings); // page language, direction and wording now; the screen redraws below
-        await ctx.save();
-        return;
-      }
       case "goal": {
         const g = t.dataset.goal;
         if (g === settings.goal) return;
@@ -713,61 +533,10 @@ export function render(root, ctx) {
         if (await confirmSheet(tr("plan.redo.confirm"), tr("plan.redo")))
           ctx.go("#/setup");
         return;
-      case "export": {
-        settings.lastExportAt = Date.now();
-        download(
-          `gym-tracker-backup-${isoDay()}.json`,
-          new Blob([exportJson(state)], { type: "application/json" }),
-        );
-        break;
-      }
-      case "export-full": {
-        t.disabled = true;
-        const before = settings.lastExportAt;
-        settings.lastExportAt = Date.now(); // the file itself then records it, like the plain backup
-        let size;
-        try {
-          const blob = await buildFullBackup(
-            state,
-            await allMediaKeys(),
-            readMedia,
-          );
-          // Check the file would import, unless it is too big to read back safely on a phone.
-          if (blob.size <= VERIFY_MAX) readBackup(await blob.text());
-          size = blob.size;
-          download(`gym-tracker-full-backup-${isoDay()}.json`, blob);
-        } catch {
-          settings.lastExportAt = before;
-          t.disabled = false;
-          showBanner(tr("plan.export.fail"));
-          return;
-        }
-        await ctx.save({ render: false }); // no redraw: the owner may have started typing meanwhile
-        t.disabled = false;
-        showBanner(
-          tr("plan.export.full.done", { size: ltrText(fmtSize(size)) }),
-          { kind: "ok" },
-        );
-        return;
-      }
-      case "export-csv":
-        download(
-          `gym-tracker-sets-${isoDay()}.csv`,
-          new Blob(
-            [
-              "\uFEFF",
-              exportCsv(state, (id) => ctx.lookup(id)?.timed === true),
-            ],
-            { type: "text/csv;charset=utf-8" },
-          ) /* BOM: Excel reads Hebrew names as UTF-8 */,
-        );
-        return;
       default:
         return;
     }
-    const saved = await ctx.save();
-    if (saved && t.dataset.act === "export")
-      showBanner(tr("plan.export.done"), { kind: "ok" });
+    await ctx.save();
   });
 
   root.addEventListener("pointerdown", (e) => startDrag(e, root, ctx));
@@ -775,7 +544,7 @@ export function render(root, ctx) {
   root.addEventListener(
     "focusin",
     (e) =>
-      e.target.matches?.(".fields input, .rest-in input") && e.target.select(),
+      e.target.matches?.(".fields input") && e.target.select(),
   );
   // Keyboard and screen reader fallback for the drag handle.
   root.addEventListener("keydown", (e) => {
@@ -791,69 +560,18 @@ export function render(root, ctx) {
     ctx.save({ render: false });
   });
 
-  // Schedule: repaints only its own box, so no full redraw.
-  const schedule = (e) => {
-    const t = e.target.closest?.("[data-sch]");
-    if (!t || (e.type === "click") === (t.dataset.sch === "sel")) return;
-    const days = { ...settings.schedule?.days };
-    if (t.dataset.sch === "day") {
-      if (Object.hasOwn(days, t.dataset.d)) delete days[t.dataset.d];
-      else days[t.dataset.d] = "next";
-    } else if (t.dataset.sch === "sel") days[t.dataset.d] = t.value;
-    if (t.dataset.sch === "clear" || !Object.keys(days).length)
-      delete settings.schedule;
-    else settings.schedule = { days };
-    if (t.dataset.sch !== "sel")
-      root.querySelector("[data-schedule]").innerHTML = scheduleHtml(state);
-    ctx.save({ render: false });
-  };
-  root.addEventListener("click", schedule);
-  root.addEventListener("change", schedule);
-  bindCal(root, ctx);
-  bindAppearance(root, ctx);
-
-  root.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-snd]");
-    if (!b || b.tagName !== "BUTTON") return;
-    const k = b.dataset.snd;
-    if (k === "test") testSound();
-    else if (k === "rec") toggleRec();
-    else if (k === "default") removeSound();
-  });
-
   root.addEventListener("change", async (e) => {
     const t = e.target;
-    if (t.dataset.snd === "file") return chooseSound(t);
     const field = t.dataset.field;
     if (!field) return;
-
-    if (field === "showPhotos") settings.showPhotos = t.checked;
-    else if (field === "bodyAdvice" || field === "stuckNote")
-      settings[field] = t.checked;
-    else if (field === "plate")
-      settings.plates = PLATE_SIZES.filter((k) =>
-        k === Number(t.dataset.kg)
-          ? t.checked
-          : gymPlates(settings).includes(k),
-      );
-    else if (field === "uses") {
+    if (field === "uses") {
       const { w, xi } = findIn(ctx.state, t);
       if (w?.items[xi]) {
         w.items[xi].plates = t.checked;
         paintItem(root, ctx, w, w.items[xi].exerciseId); // shows or hides "Empty weight"
         return ctx.save({ render: false });
       }
-    } else if (field === "notifyRest") {
-      // enable() must start inside this tap, so nothing is awaited before it.
-      if (t.checked) {
-        settings.notifyRest = await push.enable();
-        if (!settings.notifyRest) showBanner(tr("plan.notify.blocked"));
-      } else {
-        settings.notifyRest = false;
-        push.disable();
-      }
-    } else if (field === "restMin" || field === "restSec") syncRest(ctx);
-    else if (field === "import") return importFile(t, ctx);
+    }
     else {
       const msg = applyField(ctx, t);
       if (msg) {
@@ -961,40 +679,6 @@ function applyField(ctx, t) {
           : tr("plan.err.reps");
 }
 
-// Week start: Auto (phone region) / Sunday / Monday.
-function weekStartHtml(settings) {
-  const cur = settings.weekStart ?? "auto";
-  return `<div class="setting-group" role="group" aria-label="${tr("plan.set.weekstart")}">
-    <div>${tr("plan.set.weekstart")}</div>
-    <div class="seg">${[["auto", "plan.set.weekstart.auto"], ["sun", "plan.set.weekstart.sun"], ["mon", "plan.set.weekstart.mon"]].map(([m, k]) => `<button class="chip" data-act="weekstart" data-mode="${m}" aria-pressed="${cur === m}">${tr(k)}</button>`).join("")}</div>
-    <p class="muted small">${tr("plan.set.weekstart.sub")}</p>
-  </div>`;
-}
-
-// Language (always bilingual, so a wrong language can be undone) and, in Hebrew, the wording choice. Hidden until Hebrew is enabled.
-function languageHtml(settings) {
-  if (!heEnabled()) return "";
-  const seg = (act, cur, opts) =>
-    `<div class="seg">${opts.map(([m, l]) => `<button class="chip" data-act="${act}" data-mode="${m}" aria-pressed="${cur === m}">${l}</button>`).join("")}</div>`;
-  const langRow = `<div class="setting-group" role="group" aria-label="Language / שפה">
-    <div>Language / שפה</div>
-    ${seg("lang", settings.lang ?? "en", [
-      ["auto", tr("settings.lang.auto")],
-      ["en", "English"],
-      ["he", "עברית"],
-    ])}
-  </div>`;
-  if (lang() !== "he") return langRow;
-  return `${langRow}<div class="setting-group" role="group" aria-label="${esc(tr("settings.wording"))}">
-    <div>${esc(tr("settings.wording"))}</div>
-    ${seg("gender", settings.gender ?? "neutral", [
-      ["neutral", tr("settings.gender.neutral")],
-      ["male", tr("settings.gender.male")],
-      ["female", tr("settings.gender.female")],
-    ])}
-  </div>`;
-}
-
 const EDITABLE = new Set([
   "wname",
   "sets",
@@ -1006,23 +690,15 @@ const EDITABLE = new Set([
   "xRestSec",
 ]);
 
-// Rest length from its two fields (blank counts as 0).
-function syncRest(ctx) {
-  const v = (f) => current.root.querySelector(`[data-field="${f}"]`)?.value;
-  if (v("restMin") === undefined) return;
-  ctx.state.settings.restSeconds = parseRest(v("restMin"), v("restSec"));
-}
 
 function syncAll() {
   if (!current?.root.isConnected) return;
-  syncRest(current.ctx);
   for (const el of current.root.querySelectorAll("input[data-field]"))
     if (EDITABLE.has(el.dataset.field)) applyField(current.ctx, el);
   paintSums();
 }
 
 function flush() {
-  abortRec();
   if (!current?.root.isConnected) return;
   syncAll();
   current.ctx.save({ render: false });
@@ -1035,173 +711,4 @@ if (typeof window !== "undefined") {
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") flush();
   });
-}
-
-// ---- Rest-over sound: updates only its own group, never the whole screen ----
-const snd = {
-  custom: false,
-  rec: null,
-  secs: 0,
-  discard: false,
-  tick: 0,
-  cap: 0,
-};
-const micMsg = () => tr("plan.mic");
-const canRecord = () =>
-  typeof MediaRecorder !== "undefined" &&
-  !!navigator.mediaDevices?.getUserMedia;
-
-function soundHtml() {
-  return `<div class="row"><b class="grow">${tr("plan.snd.title")}</b><span class="muted small">${snd.custom ? tr("plan.snd.yours") : tr("plan.snd.chime")}</span></div>
-    <div class="row">
-      <button type="button" class="btn" data-snd="test">${tr("plan.snd.test")}</button>
-      <label class="btn file-btn">${tr("plan.snd.choose")}<input type="file" accept="audio/*" data-snd="file" /></label>
-      ${canRecord() ? `<button type="button" class="btn" data-snd="rec">${snd.rec ? tr("plan.snd.stop", { n: ltr(snd.secs) }) : tr("plan.snd.record")}</button>` : ""}
-    </div>
-    ${snd.custom ? `<button type="button" class="btn" data-snd="default">${tr("plan.snd.default")}</button>` : ""}
-    <p class="muted small">${tr("plan.snd.note")}</p>`;
-}
-
-function paintSound() {
-  const g = current?.root.querySelector("#rest-sound");
-  if (g) g.innerHTML = soundHtml();
-}
-
-async function useSound(blob) {
-  if (!(await setCustomSound(blob))) showBanner(tr("plan.snd.bad"));
-  snd.custom = !!(await getBlob(SOUND_KEY));
-  paintSound();
-}
-
-function chooseSound(input) {
-  const file = input.files[0];
-  input.value = ""; // allow choosing the same file again
-  if (!file) return;
-  const chk = checkSound(file);
-  if (!chk.ok) return showBanner(chk.message);
-  return useSound(file);
-}
-
-async function removeSound() {
-  if (await confirmSheet(tr("plan.snd.reset"), tr("plan.snd.default")))
-    useSound(null);
-}
-
-function endRec() {
-  clearInterval(snd.tick);
-  clearTimeout(snd.cap);
-  snd.rec = null;
-  paintSound();
-}
-
-// Leaving the screen mid-recording: stop and throw the recording away.
-function abortRec() {
-  if (!snd.rec) return;
-  snd.discard = true;
-  try {
-    snd.rec.stop();
-  } catch {}
-}
-
-async function toggleRec() {
-  if (snd.rec) return snd.rec.stop();
-  let stream;
-  try {
-    try {
-      // The chime sets "ambient" (mix with music), a mode iOS cannot record in. The next tick or Test sets it back.
-      if (navigator.audioSession) navigator.audioSession.type = "auto";
-    } catch {}
-    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const rec = new MediaRecorder(stream);
-    const chunks = [];
-    const release = () => stream.getTracks().forEach((t) => t.stop()); // clears the iOS mic indicator
-    rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
-    rec.onerror = () => {
-      release();
-      endRec();
-      showBanner(micMsg());
-    };
-    rec.onstop = () => {
-      release();
-      const discard = snd.discard;
-      snd.discard = false;
-      endRec();
-      if (!discard && chunks.length)
-        useSound(new Blob(chunks, { type: rec.mimeType || chunks[0].type }));
-    };
-    snd.rec = rec;
-    snd.secs = 0;
-    snd.discard = false;
-    rec.start();
-    snd.tick = setInterval(() => {
-      snd.secs++;
-      paintSound();
-    }, 1000);
-    snd.cap = setTimeout(
-      () => rec.state !== "inactive" && rec.stop(),
-      MAX_SOUND_SECONDS * 1000,
-    );
-    paintSound();
-  } catch {
-    stream?.getTracks().forEach((t) => t.stop());
-    snd.rec = null;
-    showBanner(micMsg());
-  }
-}
-
-const VERIFY_MAX = 50e6; // bytes: bigger full backups are not re-read to check them
-const BIG_FILE = 150e6; // bytes: warn before reading a backup this big
-
-async function importFile(input, ctx) {
-  const file = input.files[0];
-  input.value = ""; // allow choosing the same file again
-  if (!file) return;
-  if (
-    file.size > BIG_FILE &&
-    !(await confirmSheet(
-      tr("plan.imp.big", { size: ltrText(fmtSize(file.size)) }),
-      tr("plan.imp.try"),
-    ))
-  )
-    return;
-  let imported, media;
-  try {
-    ({ state: imported, media } = readBackup(await file.text()));
-  } catch (err) {
-    showBanner(err.message);
-    return;
-  }
-  // With sync on, a replace would delete everything missing from the file on every device: add instead.
-  const adding = !!ctx.sync?.active();
-  if (
-    !(await confirmSheet(
-      adding
-        ? tr("plan.imp.add")
-        : ctx.state.active
-          ? tr("plan.imp.replace.active")
-          : tr("plan.imp.replace"),
-      adding ? tr("plan.imp.add.label") : tr("plan.imp.replace.label"),
-    ))
-  )
-    return;
-  // Data first: it is the part that can fail on a full phone, and nothing else is touched until it is saved.
-  current = null; // the old screen's fields must not be copied into the imported data
-  const previous = ctx.state;
-  ctx.state = adding ? addBackup(previous, imported).state : imported;
-  if (!(await ctx.save({ render: false, resetSnapshot: true }))) {
-    ctx.state = previous; // not saved: put the old data back so nothing later persists the import
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
-    showBanner(tr("plan.imp.fail"));
-    return;
-  }
-  let mediaOk = true;
-  try {
-    if (media?.length) await restoreMedia(media); // one transaction: all or nothing
-  } catch {
-    mediaOk = false;
-  }
-  loadCustom(); // pick up a restored rest-over sound
-  window.dispatchEvent(new HashChangeEvent("hashchange")); // app.js re-renders on this
-  if (mediaOk) showBanner(tr("plan.imp.ok"), { kind: "ok" });
-  else showBanner(tr("plan.imp.partial"));
 }

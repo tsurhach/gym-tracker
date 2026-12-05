@@ -1,4 +1,4 @@
-// Plan > Weekly schedule > Calendar: one subscribed link shows the training days in any calendar app.
+// Settings > Weekly schedule > Calendar: one subscribed link shows the training days in any calendar app.
 // The box repaints only itself (never the whole screen), so a time picker or a typed value is not disturbed.
 import { esc, confirmSheet, infoSheet, showBanner } from "../ui.js";
 import { avgMins } from "../logic.js";

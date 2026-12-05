@@ -27,7 +27,7 @@ const err = () =>
 const dis = () => (busy ? " disabled" : "");
 
 function html(sync) {
-  const back = `<a class="btn" href="#/plan">${t("sync.backPlan")}</a>`;
+  const back = `<a class="btn" href="#/settings">${t("sync.backPlan")}</a>`;
   if (view === "code")
     return `<h1 class="title">${t("sync.codeTitle")}</h1>
       <section class="card">
@@ -107,7 +107,7 @@ function wire(root, sync, draw, ctx) {
       run(async () => {
         const r = await sync.signIn();
         if (r.needCode) go("needcode");
-        else ctx.go("#/plan");
+        else ctx.go("#/settings");
       }),
     now: async () => {
       if (await run(() => sync.syncNow())) {
@@ -172,7 +172,7 @@ function wire(root, sync, draw, ctx) {
         await sync.signInWithCode(text);
         typed = "";
         go("home");
-        ctx.go("#/plan");
+        ctx.go("#/settings");
       });
     };
 }
