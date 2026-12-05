@@ -28,6 +28,10 @@ Updated 2026-12-04. Start here in a new session. Read `CLAUDE.md` (9 working rul
 - **Old morning TODO (1–2 done):** (1) Opus looks at bw-fl-1.png and all 4 bw-single sheets (rule 5), then send them to the owner. (2) 4 tests fail besides the 2 stamp ones, from guards outside the builder allow-list: tests/library.test.mjs library cap 300 (now 318); tests/lenient + tests/planfile AI prompt length < 9000 (now ~9172, the prompt grows with the library — decide: raise the limit or shorten the prompt; ask why the cap exists via git log before raising); tests/timed.test.mjs timed-id list needs bear-plank, v-sit, copenhagen-plank. Opus decides, then the builder applies. (3) Owner OK, release. (4) Then the machine/cable batch.
 - A shutdown timer was set on the PC as a safety net (owner asked to turn the computer off at the end).
 
+## Owner request 6 Dec: Settings tab (NOT built)
+
+Add a 5th bottom tab "Settings" (Today, History, Muscles, Plan, Settings). Plan keeps only the plan itself; everything else moves to Settings. Proposed split (waiting on owner OK): **Plan:** workouts, default sets/reps, weekly schedule + calendar, change the whole plan, your exercises. **Settings:** settings (rest, sound, language, appearance, week start...), plate sizes, backup/export, sync & sharing, guide + replay tour, pictures saved/download, version line, credits. Also update every "Plan > Settings" / "Plan > Guide" path in help, tour and i18n (EN+HE), and route names/back links. Research Hevy/Strong tab bars first (memory: research real apps). Build after the weekly reset (99% on 6 Dec).
+
 ## Next steps (owner's choice of order)
 
 1. **Bodyweight exercises.** The checklist is `docs/bodyweight-candidates.md`. It has 3 parts:
