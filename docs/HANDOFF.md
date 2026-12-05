@@ -17,6 +17,13 @@ Updated 2026-12-04. Start here in a new session. Read `CLAUDE.md` (9 working rul
 | Tour     | First-run tour shown once (language, colour with Light/Dark buttons, plan, workout demo with Swap, Done with confetti, "Add to Home Screen" hint in Safari). Replay: Plan > Guide > Replay the quick tour          | Confirmed (Reduce Motion line skipped by owner)         |
 | Pictures | A failed or stuck drawing is retried (3x, 8 s apart); Plan > Settings shows "Pictures saved on this phone: N of 418" + "Download all pictures now"                                                                 | Confirmed: 418 of 418, the 2-frame movement plays on 4G |
 
+## Tonight (night of 4–5 Dec) — read first
+
+- Owner confirmed on iPhone: rename shows; 22 bodyweight exercises there; Hindu push-up pictures fine. **Complaint (rule 2): "forward lunge pictures are almost identical, the movement is unclear".**
+- Owner order: (1) single-picture batch, then (2) machine/cable batch (see 1b below).
+- Weekly usage was 96% at the start of the night (resets ~6 Dec 02:00 UTC). A Sonnet builder was started on the single-picture batch + forward-lunge fix, committing as it goes on its own worktree branch (check `git branch` for worktree-agent-*). Nothing published. If its report is missing, read its commits and finish from there. Opus must look at every picture before the owner (rule 5).
+- A shutdown timer was set on the PC as a safety net (owner asked to turn the computer off at the end).
+
 ## Next steps (owner's choice of order)
 
 1. **Bodyweight exercises.** The checklist is `docs/bodyweight-candidates.md`. It has 3 parts:
