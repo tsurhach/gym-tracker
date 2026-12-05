@@ -95,7 +95,7 @@
   "why": "app name in the share sheet title"
  },
  {
-  "file": "js/screens/plan.js",
+  "file": "js/screens/settingstab.js",
   "text": "Language / שפה",
   "why": "always-bilingual language row"
  },
@@ -150,7 +150,7 @@
   "why": "example plan inside the AI prompt"
  },
  {
-  "file": "js/screens/plan.js",
+  "file": "js/screens/settingstab.js",
   "text": "English",
   "why": "always-bilingual language row (language names stay literal)"
  },

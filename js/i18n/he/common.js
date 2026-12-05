@@ -189,5 +189,4 @@ export default {
   "tab.muscles": "שרירים",
   "tab.plan": "תוכנית",
   "tab.settings": "הגדרות",
-  "settings.title": "הגדרות",
 };

@@ -116,7 +116,7 @@ export function render(root, ctx) {
   const { state } = ctx;
   const { settings } = state;
 
-  root.innerHTML = `<h1 class="title">${tr("settings.title")}</h1>
+  root.innerHTML = `<h1 class="title">${tr("tab.settings")}</h1>
     <a class="card weight-card" href="#/help"><span>${tr("plan.help.title")}</span><span class="muted small">${tr("plan.help.sub")}</span></a>
     ${ctx.sync ? `<a class="card weight-card" href="#/sync"><span>${tr("plan.sync.title")}</span><span class="muted small">${esc(ctx.sync.status())}</span></a>` : ""}
     ${ctx.share ? `<a class="card weight-card" href="#/people"><span>${tr("plan.people.title")}</span><span class="muted small">${tr("plan.people.sub")}</span></a>` : ""}

@@ -50,7 +50,7 @@ export default {
     </ul>
     <p>You can also change any workout in Plan by hand.</p>
     <p><b>Training at home, or without equipment?</b> In Plan, open a workout and switch on <b>No equipment</b>. Adding exercises then starts on <b>Bodyweight</b>, and swaps list bodyweight moves first. In any exercise list, tap <b>Bodyweight</b> to see only exercises with no machines or weights. They carry a small <b>BW</b> tag. Tap it again to see everything. Your ticks stay, so one workout can mix both, like pull-ups and a lat pulldown.</p>
-    <p><b>Weekly schedule (optional):</b> in <b>Settings</b>, open <b>Weekly schedule</b> and tap your training days. Today then shows that day's workout, and says <b>Rest day</b> on the others. Without a schedule, the app just suggests the next workout in order.</p>
+    <p><b>Weekly schedule (optional):</b> in Settings, open <b>Weekly schedule</b> and tap your training days. Today then shows that day's workout, and says <b>Rest day</b> on the others. Without a schedule, the app just suggests the next workout in order.</p>
     <p><b>Calendar (optional):</b> in Settings &gt; Weekly schedule, switch on <b>Calendar</b> and tap <b>Add to Apple Calendar</b> or <b>Add to Google Calendar</b> (or copy the link). Your planned training days show in your calendar, all day or at the time you pick. Only workout names and days leave the phone. Calendar apps check for changes on their own schedule (Google can take a day). Reminders are off: turn on alerts for the Gym Tracker calendar in your calendar app's settings. Make a new link or turn it off there at any time.</p>`,
   "help.workout.title": "Do a workout",
   "help.workout.sub": "Start, tick off your sets, finish.",
@@ -81,7 +81,7 @@ export default {
     <p>It is only a suggestion. Use the weight that feels right.</p>`,
   "help.extras.title": "Rest timer, photos, sound",
   "help.extras.sub": "Small helpers while you train.",
-  "help.extras.body": `<p><b>Rest timer:</b> after you tick a set, a countdown starts. It sits on the page, under your sets, and scrolls with them. Tap <b>−15s</b> or <b>+15s</b> to change it, or <b>Skip</b>. After the last set of the workout no rest starts. Set its length in <b>Plan</b>, then <b>Settings</b>.</p>
+  "help.extras.body": `<p><b>Rest timer:</b> after you tick a set, a countdown starts. It sits on the page, under your sets, and scrolls with them. Tap <b>−15s</b> or <b>+15s</b> to change it, or <b>Skip</b>. After the last set of the workout no rest starts. Set its length in <b>Settings</b>.</p>
     <p><b>Rest-over sound:</b> in <b>Settings</b> you can record your own sound or pick an audio file. Turn on <b>Rest alert when I leave the app</b> to get a notification when rest ends and the phone is locked or the app is closed. It needs internet (Wi-Fi is fine) and uses the phone's normal notification sound. If your connection was weak when you skipped a rest, that alert may still arrive.</p>
     <p><b>Pictures:</b> each exercise has a line drawing with two frames, the start and the end of the move. They fade into each other. Turn them off with <b>Show exercise photos</b> in <b>Settings</b>.</p>
     <p><b>Your own photo or video:</b> on an exercise you added yourself, tap <b>Add photo or video</b>.</p>
@@ -181,5 +181,4 @@ export default {
   "tab.muscles": "Muscles",
   "tab.plan": "Plan",
   "tab.settings": "Settings",
-  "settings.title": "Settings",
 };

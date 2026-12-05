@@ -5,7 +5,7 @@ import { allMediaKeys } from "./media.js";
 import { confirmSheet, esc, preloadPictures, showBanner } from "./ui.js";
 import * as setup from "./screens/setup.js";
 import * as plan from "./screens/plan.js";
-import * as settings from "./screens/settings.js";
+import * as settings from "./screens/settingstab.js";
 import * as today from "./screens/today.js";
 import * as workout from "./screens/workout.js";
 import * as exercise from "./screens/exercise.js";
