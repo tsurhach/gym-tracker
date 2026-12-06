@@ -28,7 +28,7 @@ Updated 2026-12-04. Start here in a new session. Read `CLAUDE.md` (9 working rul
 - **Old morning TODO (1–2 done):** (1) Opus looks at bw-fl-1.png and all 4 bw-single sheets (rule 5), then send them to the owner. (2) 4 tests fail besides the 2 stamp ones, from guards outside the builder allow-list: tests/library.test.mjs library cap 300 (now 318); tests/lenient + tests/planfile AI prompt length < 9000 (now ~9172, the prompt grows with the library — decide: raise the limit or shorten the prompt; ask why the cap exists via git log before raising); tests/timed.test.mjs timed-id list needs bear-plank, v-sit, copenhagen-plank. Opus decides, then the builder applies. (3) Owner OK, release. (4) Then the machine/cable batch.
 - A shutdown timer was set on the PC as a safety net (owner asked to turn the computer off at the end).
 
-## Owner request 6 Dec: Settings tab (BUILT on branch worktree-agent-a914033203a64681f, NOT released, NOT checked on iPhone)
+## Owner request 6 Dec: Settings tab (RELEASED 6 Dec, sw.js 1e8b22312502; inner section renamed General/כללי; home check NOT confirmed on iPhone)
 
 Built: 5th tab Settings (`#/settings`, `js/screens/settingstab.js`). Plan keeps workouts, Default sets and reps, Change the whole plan, Your exercises. Settings has guide/sync/people links, Weekly schedule (+calendar), Settings, plate sizes, backup/export, pictures, version, credits. Help/sync/people/person/join highlight Settings; sync/people back links go to Settings; EN+HE paths in help, tour, backup reminder updated. Settings sections start closed once (own open-state key `gymtracker.settingsOpen`). i18n keys keep their old `plan.*` names (moved code, not renamed). Weekly schedule display in Muscles is still only an idea (mockup first). Original request:
 
