@@ -384,7 +384,10 @@ export function render(root, ctx) {
       return;
     } else if (act === "hold") {
       if (a.hold?.exerciseId === entry.exerciseId && a.hold.i === i) stopHold(a);
-      else a.hold = { exerciseId: entry.exerciseId, i, startedAt: Date.now() }; // starting here replaces any other running hold
+      else {
+        a.hold = { exerciseId: entry.exerciseId, i, startedAt: Date.now() }; // starting here replaces any other running hold
+        cancelRest(ctx); // owner: starting a plank shuts down the rest timer, no Skip needed
+      }
     } else if (act === "add") {
       const last = entry.sets[entry.sets.length - 1];
       entry.sets.push(

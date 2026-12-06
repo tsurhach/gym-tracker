@@ -274,8 +274,9 @@ export function prefill(prevSets, item, ex, settings) {
   if (a.kind === "heavier") {
     return rows.map(() => ({ weight: a.weight, reps: item.repMin }));
   }
+  // Each set keeps last time's own weight (lighter back-off sets stay lighter); extra sets get the heaviest.
   return rows.map((i) => ({
-    weight: a.weight,
+    weight: prevSets[i] ? prevSets[i].weight : a.weight,
     reps: prevSets[i] ? prevSets[i].reps : item.repMin,
   }));
 }
