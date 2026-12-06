@@ -127,7 +127,7 @@ const SINGLE = {
 };
 
 // Later given a real second Workout Guide picture (images: 2, 1.svg present)
-const TWO = new Set(["donkey-kick", "inchworm", "high-knees", "typewriter-push-up"]);
+const TWO = new Set(["donkey-kick", "inchworm", "high-knees", "typewriter-push-up", "flat-bench-leg-raise"]);
 
 test("single-still batch: missing-list, 0 missing", () => {
   const missing = [];
