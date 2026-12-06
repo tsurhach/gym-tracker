@@ -235,7 +235,7 @@ export default {
   "plan.sec.own": "התרגילים שלך",
   "plan.cx.del": "מחיקה",
   "plan.cx.del.aria": "מחיקת {name}",
-  "plan.sec.settings": "הגדרות",
+  "plan.sec.settings": "כללי",
   "plan.set.appearance": "מראה",
   "plan.theme.dark": "כהה",
   "plan.theme.light": "בהיר",

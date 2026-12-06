@@ -269,7 +269,7 @@ export default {
   "plan.sec.own": "Your exercises",
   "plan.cx.del": "Delete",
   "plan.cx.del.aria": "Delete {name}",
-  "plan.sec.settings": "Settings",
+  "plan.sec.settings": "General",
   "plan.set.appearance": "Appearance",
   "plan.theme.dark": "Dark",
   "plan.theme.light": "Light",

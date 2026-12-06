@@ -89,7 +89,7 @@ export default {
     <p><b>New best:</b> a 🏆 shows when a set is heavier than ever, or has more reps than ever at that weight. When you finish, you see a short summary with your new bests.</p>`,
   "help.settings.title": "Settings, one by one",
   "help.settings.sub": "Look, language, rest, photos and more.",
-  "help.settings.body": `<p>Go to the <b>Settings</b> tab, then open <b>Settings</b>. Every change saves at once, and syncs if sync is on.</p>
+  "help.settings.body": `<p>Go to the <b>Settings</b> tab, then open <b>General</b>. Every change saves at once, and syncs if sync is on.</p>
     <ul>
       <li><b>Appearance:</b> <b>Mode</b> is Light, Dark or Match phone. <b>Theme</b> is Lime, Violet, Red, Blue, Orange, Light or Custom. For Custom, pick any colour with the colour picker or tap a swatch. The app chooses black or white for the text on buttons so it stays easy to read, and nudges a colour that would be hard to see on the background. <b>Reset to Lime</b> brings back the default. Lime is the default look, and you can change it any time.</li>
       <li><b>Language / שפה:</b> Auto (phone), English or עברית. The words, and the direction of the screen, change at once. Your data and exercise names stay as they are. In Hebrew, <b>Wording</b> sets how the app speaks to you: Neutral, Male or Female.</li>
