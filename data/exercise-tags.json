@@ -316,5 +316,20 @@
   "prone-t-raise": {"region":"rear","pattern":"rear-fly"},
   "towel-hamstring-curl": {"region":"ham","pattern":"curl"},
   "inchworm": {"region":"core","pattern":"hold"},
-  "skater-squat": {"region":"quad","pattern":"squat"}
+  "skater-squat": {"region":"quad","pattern":"squat"},
+  "cable-standing-hip-adduction": {"region":"adductor","pattern":"adduction"},
+  "smith-machine-split-squat": {"region":"quad","pattern":"lunge"},
+  "smith-machine-reverse-lunge": {"region":"quad","pattern":"lunge"},
+  "landmine-squat": {"region":"quad","pattern":"squat"},
+  "landmine-romanian-deadlift": {"region":"ham","pattern":"hinge"},
+  "belt-squat": {"region":"quad","pattern":"squat"},
+  "smith-machine-bulgarian-split-squat": {"region":"quad","pattern":"lunge"},
+  "smith-machine-deadlift": {"region":"lower-back","pattern":"hinge"},
+  "smith-machine-row": {"region":"upper-back","pattern":"horizontal-row"},
+  "smith-machine-close-grip-bench-press": {"region":"compound","pattern":"press"},
+  "smith-machine-hack-squat": {"region":"quad","pattern":"squat"},
+  "smith-machine-upright-row": {"region":"side","pattern":"upright-row"},
+  "smith-machine-good-morning": {"region":"ham","pattern":"hinge"},
+  "cable-preacher-curl": {"region":"biceps","pattern":"curl"},
+  "incline-cable-triceps-extension": {"region":"long-head","pattern":"overhead-extension"}
 }

@@ -3549,5 +3549,178 @@
     "equipment": "body only",
     "images": 1,
     "howto": "Stand on one leg with your arms out in front for balance. Bend that knee and lower until your back knee almost touches the floor, with your other foot held behind you. Push back up to standing."
+  },
+  {
+    "id": "cable-standing-hip-adduction",
+    "name": "Cable Standing Hip Adduction",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes"
+    ],
+    "equipment": "cable",
+    "images": 2,
+    "howto": "Clip the cable to your ankle and stand side-on to the stack, holding it for balance. Keeping your leg straight, swing it across in front of your other leg, then let it return slowly. Stay tall and do not lean away from the stack."
+  },
+  {
+    "id": "smith-machine-split-squat",
+    "name": "Smith Machine Split Squat",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "machine",
+    "images": 2,
+    "howto": "Set the bar on your shoulders, one foot well forward and the other behind. Lower your back knee toward the floor, then push up through the front foot. Keep your chest tall and your front knee over your toes."
+  },
+  {
+    "id": "smith-machine-reverse-lunge",
+    "name": "Smith Machine Reverse Lunge",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "machine",
+    "images": 2,
+    "howto": "Stand with the bar on your shoulders, feet a little in front of the bar. Step one leg back and lower until the back knee is just above the floor. Push through the front foot to stand and switch legs."
+  },
+  {
+    "id": "landmine-squat",
+    "name": "Landmine Squat",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Shoulders"
+    ],
+    "equipment": "barbell",
+    "images": 2,
+    "howto": "Hold the end of the landmine bar against your chest with both hands. Squat down between your feet, keeping your chest up and elbows in. Push through your whole foot to stand."
+  },
+  {
+    "id": "landmine-romanian-deadlift",
+    "name": "Landmine Romanian Deadlift",
+    "primary": "Hamstrings",
+    "secondary": [
+      "Glutes",
+      "Back"
+    ],
+    "equipment": "barbell",
+    "images": 2,
+    "howto": "Hold the end of the landmine bar in front of your thighs, knees slightly bent. Push your hips back and slide the bar down your legs with a flat back. Squeeze your glutes to stand tall again."
+  },
+  {
+    "id": "belt-squat",
+    "name": "Belt Squat",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "machine",
+    "images": 1,
+    "howto": "Fit the belt around your hips and stand on the platforms with the weight hanging below you. Squat down with an upright torso, then push through your feet to stand. Your spine carries no load, so keep your chest tall and stay smooth."
+  },
+  {
+    "id": "smith-machine-bulgarian-split-squat",
+    "name": "Smith Machine Bulgarian Split Squat",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "machine",
+    "images": 1,
+    "howto": "Put your back foot on a bench behind you and set the bar on your shoulders. Lower your back knee toward the floor, then push up through the front foot. Keep your front foot far enough forward that your knee stays over your toes."
+  },
+  {
+    "id": "smith-machine-deadlift",
+    "name": "Smith Machine Deadlift",
+    "primary": "Back",
+    "secondary": [
+      "Glutes",
+      "Hamstrings",
+      "Quads"
+    ],
+    "equipment": "machine",
+    "images": 1,
+    "howto": "Stand close to the bar with feet hip-width, hinge down and grip it just outside your legs. Brace your stomach and push the floor away to stand up tall. Lower the bar back down along your legs."
+  },
+  {
+    "id": "smith-machine-row",
+    "name": "Smith Machine Row",
+    "primary": "Back",
+    "secondary": [
+      "Biceps",
+      "Shoulders"
+    ],
+    "equipment": "machine",
+    "images": 1,
+    "howto": "Hinge forward with a flat back and grip the bar just outside your knees. Pull the bar toward your stomach and squeeze your shoulder blades together. Lower it under control without standing up."
+  },
+  {
+    "id": "smith-machine-close-grip-bench-press",
+    "name": "Smith Machine Close-Grip Bench Press",
+    "primary": "Triceps",
+    "secondary": [
+      "Chest",
+      "Shoulders"
+    ],
+    "equipment": "machine",
+    "images": 1,
+    "howto": "Lie on a bench under the bar and grip it with your hands about shoulder-width apart. Lower the bar to your lower chest with your elbows close to your sides. Press it back up until your arms are straight."
+  },
+  {
+    "id": "smith-machine-hack-squat",
+    "name": "Smith Machine Hack Squat",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "machine",
+    "images": 1,
+    "howto": "Stand with the bar behind your legs, feet a little forward, and hold it with straight arms. Squat down until your thighs are about parallel, then push up. Keep the bar close to your legs and your chest tall."
+  },
+  {
+    "id": "smith-machine-upright-row",
+    "name": "Smith Machine Upright Row",
+    "primary": "Shoulders",
+    "secondary": [
+      "Back"
+    ],
+    "equipment": "machine",
+    "images": 1,
+    "howto": "Stand tall holding the bar with hands about shoulder-width apart. Pull it up toward your chin, leading with your elbows. Lower it slowly and keep the bar close to your body."
+  },
+  {
+    "id": "smith-machine-good-morning",
+    "name": "Smith Machine Good Morning",
+    "primary": "Hamstrings",
+    "secondary": [
+      "Glutes",
+      "Back"
+    ],
+    "equipment": "machine",
+    "images": 1,
+    "howto": "Set the bar across your upper back and stand with your knees slightly bent. Push your hips back and lean forward with a flat back until you feel your hamstrings stretch. Squeeze your glutes to stand back up."
+  },
+  {
+    "id": "cable-preacher-curl",
+    "name": "Cable Preacher Curl",
+    "primary": "Biceps",
+    "secondary": [],
+    "equipment": "cable",
+    "images": 1,
+    "howto": "Sit at the preacher bench with your upper arms resting flat on the pad and hold the bar with the cable low. Curl the bar up toward your shoulders without lifting your elbows. Lower it slowly until your arms are almost straight."
+  },
+  {
+    "id": "incline-cable-triceps-extension",
+    "name": "Incline Cable Triceps Extension",
+    "primary": "Triceps",
+    "secondary": [],
+    "equipment": "cable",
+    "images": 1,
+    "howto": "Lie back on an incline bench with the cable behind your head and hold the handle above you. Keep your upper arms still and straighten your elbows to push the handle up. Lower it slowly behind your head."
   }
 ]
