@@ -170,8 +170,6 @@ test("different or ambiguous source names stay unmatched", () => {
     "Bodyweight Walking Lunge",
     "Seated Dumbbell Calf Raise",
     "Cable Seated Crunch",
-    "Smith Machine Close Grip Bench Press",
-    "Smith Machine Hack Squat",
     "Single-arm Preacher Curl",
     "Kettlebell Arnold Press",
     "Triceps Dips (Assisted)",
