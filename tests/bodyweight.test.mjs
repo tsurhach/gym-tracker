@@ -126,19 +126,22 @@ const SINGLE = {
   "skater-squat": "pistol-squat"
 };
 
+// Later given a real second Workout Guide picture (images: 2, 1.svg present)
+const TWO = new Set(["donkey-kick", "inchworm", "high-knees", "typewriter-push-up"]);
+
 test("single-still batch: missing-list, 0 missing", () => {
   const missing = [];
   for (const id of Object.keys(SINGLE)) {
     const e = byId.get(id);
     if (!e) { missing.push(id + ": not in library"); continue; }
-    if (e.images !== 1) missing.push(id + ": images is not 1");
+    if (e.images !== (TWO.has(id) ? 2 : 1)) missing.push(id + ": images is not " + (TWO.has(id) ? 2 : 1));
     if (!e.howto) missing.push(id + ": howto");
     if (!isBodyweight(e)) missing.push(id + ": not bodyweight");
     if (!HE[id]?.he) missing.push(id + ": Hebrew name");
     if (!HE[id]?.howto) missing.push(id + ": Hebrew howto");
     if (!TAGS[id]?.region || !TAGS[id]?.pattern) missing.push(id + ": tags");
     if (!existsSync(new URL("../img/ex/" + id + "/0.svg", import.meta.url))) missing.push(id + ": 0.svg");
-    if (existsSync(new URL("../img/ex/" + id + "/1.svg", import.meta.url))) missing.push(id + ": unexpected 1.svg");
+    if (existsSync(new URL("../img/ex/" + id + "/1.svg", import.meta.url)) !== TWO.has(id)) missing.push(id + ": unexpected 1.svg");
   }
   assert.deepEqual(missing, []);
   console.log(Object.keys(SINGLE).length + " single-still added, " + missing.length + " missing");
