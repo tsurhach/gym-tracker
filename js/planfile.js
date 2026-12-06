@@ -260,6 +260,7 @@ const MORE_ALIASES = {
     "rope overhead triceps extension",
     "kneeling cable triceps extension",
   ],
+  "v-bar-cable-overhead-triceps-extension": ["v bar overhead triceps extension", "overhead cable extension with v bar"],
   "bench-dips": ["bench tricep dip"],
   "dumbbell-one-arm-triceps-extension": ["single arm dumbbell triceps extension"],
   crunch: ["abdominal crunch", "ab crunch"],

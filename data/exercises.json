@@ -626,6 +626,16 @@
     "howto": "Face away from the cable with the rope behind your head, one foot forward. Straighten your arms up and forward, then bend slowly back. Keep your elbows pointing forward and still."
   },
   {
+    "id": "v-bar-cable-overhead-triceps-extension",
+    "name": "V-Bar Cable Overhead Triceps Extension",
+    "primary": "Triceps",
+    "secondary": [],
+    "equipment": "cable",
+    "images": 2,
+    "img": "cable-rope-overhead-triceps-extension",
+    "howto": "Clip a V-bar to the cable and face away from it, holding the bar behind your head with one foot forward. Straighten your arms up and forward, then bend slowly back. Keep your elbows pointing forward and still."
+  },
+  {
     "id": "tricep-dumbbell-kickback",
     "name": "Tricep Dumbbell Kickback",
     "primary": "Triceps",

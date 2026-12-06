@@ -57,6 +57,7 @@
   "skullcrusher": {"region":"long-head","pattern":"skullcrusher"},
   "rope-triceps-pushdown": {"region":"lateral","pattern":"pushdown"},
   "cable-rope-overhead-triceps-extension": {"region":"long-head","pattern":"overhead-extension"},
+  "v-bar-cable-overhead-triceps-extension": {"region":"long-head","pattern":"overhead-extension"},
   "tricep-dumbbell-kickback": {"region":"lateral","pattern":"kickback"},
   "bench-dips": {"region":"compound","pattern":"dip"},
   "machine-triceps-extension": {"region":"lateral","pattern":"pushdown"},
