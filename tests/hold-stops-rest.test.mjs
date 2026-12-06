@@ -9,7 +9,7 @@ const ex = readFileSync(
   "utf8",
 );
 
-test("starting a hold (plank timer) shuts down the running rest timer", () => {
+test("starting the timer of ANY timed exercise (plank, wall sit, dead hang, custom timed...) shuts down the running rest timer", () => {
   const branch = ex.match(
     /act === "hold"\) \{([\s\S]*?)\} else if \(act === "add"\)/,
   );

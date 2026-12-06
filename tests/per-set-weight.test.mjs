@@ -69,3 +69,7 @@ test("same weight every set still offers that weight", () => {
     ],
   );
 });
+
+test("each set keeps last time's own reps too (owner: \"number of reps for each same as last time\")", () => {
+  assert.deepEqual(lastTime([[100, 8], [90, 10], [80, 11]]), [[100, 8], [90, 10], [80, 11]]);
+});
