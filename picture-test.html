@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Picture test</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      body {
+        padding: 16px;
+      }
+      h2 {
+        margin: 18px 0 6px;
+        font-size: 20px;
+      }
+      /* B: no async decode, no will-change */
+      .vB img {
+        will-change: auto;
+      }
+      /* C: frame 2 never fully invisible, so iPhone keeps it painted */
+      .vC .b {
+        opacity: 0.01;
+      }
+      .vC.ready .b {
+        animation-name: flip-b-c;
+      }
+      @keyframes flip-b-c {
+        0%,
+        45% {
+          opacity: 0.01;
+        }
+        55%,
+        95% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.01;
+        }
+      }
+      /* D: one picture, its file swapped by the page every 1.2 s */
+      .vD img {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Picture test</h1>
+    <p class="muted">
+      Watch each box for 10 seconds. Write down the letters whose leg moves and
+      never goes blank.
+    </p>
+    <div id="out"></div>
+    <script type="module">
+      import { photoHtml, armPhotos } from "./js/ui.js";
+      const lib = await (await fetch("./data/exercises.json")).json();
+      const ex = lib.find((e) => e.id === "leg-press");
+      const out = document.getElementById("out");
+      const box = (letter, html) => `<h2>${letter}</h2>${html}`;
+      const a = photoHtml(ex);
+      const b = a
+        .replace('class="photo"', 'class="photo vB"')
+        .replaceAll(' decoding="async"', "");
+      const c = a.replace('class="photo"', 'class="photo vC"');
+      const d = `<div class="photo still vD"><img class="a" src="./img/ex/leg-press/0.svg" alt="" width="4" height="3" /></div>`;
+      out.innerHTML =
+        box("A (now)", a) + box("B", b) + box("C", c) + box("D", d);
+      armPhotos(out);
+      const dImg = out.querySelector(".vD img");
+      const urls = ["./img/ex/leg-press/0.svg", "./img/ex/leg-press/1.svg"];
+      await Promise.all(
+        urls.map(
+          (u) =>
+            new Promise((r) => {
+              const i = new Image();
+              i.onload = i.onerror = r;
+              i.src = u;
+            }),
+        ),
+      );
+      let k = 0;
+      setInterval(() => (dImg.src = urls[(k = 1 - k)]), 1200);
+    </script>
+  </body>
+</html>

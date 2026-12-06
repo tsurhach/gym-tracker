@@ -1,6 +1,6 @@
 # Gym Tracker: hand-over
 
-Updated 2026-12-04. Start here in a new session. Read `CLAUDE.md` (9 working rules) first.
+Updated 2026-12-06. Start here in a new session. Read `CLAUDE.md` (9 working rules) first.
 
 ## Where things stand
 
@@ -27,6 +27,14 @@ Updated 2026-12-04. Start here in a new session. Read `CLAUDE.md` (9 working rul
 - **6 Dec:** Opus looked at all pictures (forward lunge clear; muscle-up still is weak: looks like standing holding a bar). Guard tests updated on the branch (e130cfc: library cap 400, AI prompt cap 10000, timed list +3); only the 2 stamp tests fail. Sheets sent to owner; waiting on his OK to publish (keep or drop muscle-up).
 - **Old morning TODO (1–2 done):** (1) Opus looks at bw-fl-1.png and all 4 bw-single sheets (rule 5), then send them to the owner. (2) 4 tests fail besides the 2 stamp ones, from guards outside the builder allow-list: tests/library.test.mjs library cap 300 (now 318); tests/lenient + tests/planfile AI prompt length < 9000 (now ~9172, the prompt grows with the library — decide: raise the limit or shorten the prompt; ask why the cap exists via git log before raising); tests/timed.test.mjs timed-id list needs bear-plank, v-sit, copenhagen-plank. Opus decides, then the builder applies. (3) Owner OK, release. (4) Then the machine/cable batch.
 - A shutdown timer was set on the PC as a safety net (owner asked to turn the computer off at the end).
+
+## Owner report 6 Dec evening (two screen videos: leg press, calf press) — read first
+
+- **Second picture goes BLANK on iPhone (came back; was confirmed working 3 Dec, no picture code changed since).** The box alternates drawing / empty: the frame-2 phase paints nothing. Rule 1: no app code changed. Written cause (unproven): iPhone WebKit does not paint a drawing that starts fully invisible (`.photo .b { opacity: 0 }`, styles.css:895-897) in a layer marked `will-change: opacity` (styles.css:907-909) with `decoding="async"` (js/ui.js:37), so the fade runs on an empty layer. **Phone proof:** `picture-test.html` (repo root, NOT published) shows 4 boxes: A = today, B = no async/will-change, C = frame 2 never fully invisible (0.01), D = one picture with its file swapped every 1.2 s. The owner reports which letters move without going blank; the fix copies the winning one. Local WebKit (Playwright webkit-2104) is too old for playwright-core 1.63, so it could not be reproduced on the PC.
+- **Fixed on main, NOT published (0f2c3c9):** each set keeps last time's own weight (100/90/80 stays 100/90/80, not 100 for all): logic.js prefill, test tests/per-set-weight.test.mjs. Starting a hold (plank) cancels the running rest timer and its alert: exercise.js hold branch, test tests/hold-stops-rest.test.mjs.
+- **Added on branch worktree-agent-ae25ed5d6db020d85 (196a66a):** V-bar cable overhead triceps extension (borrows the rope version's 2 pictures; Hebrew, tags, 2 aliases).
+- **Later idea:** work out with a friend, mainly synced Spotify jams (memory note; not built).
+- Still open: leg-raise choice (Keep 1 picture vs first sample) before the machine/cable branch is released.
 
 ## Owner request 6 Dec: 2 pictures for every moving exercise
 
