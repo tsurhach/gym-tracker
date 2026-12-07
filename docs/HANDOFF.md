@@ -52,6 +52,7 @@ Updated 2026-12-06. Start here in a new session. Read `CLAUDE.md` (9 working rul
 - picture-test.html removed from the live site (404 confirmed).
 - **Female pictures research:** docs/female-pictures-research.md. No free female line-art set exists in any of our sources (Everkinetic, Workout Guide, Open Exercise Art all one male model). Options: Workout Labs paid (~$1,200/yr or $3,500+ one-off, cartoon style, partial female coverage) or an illustrator. Nothing built; owner decides.
 - **Workout with a friend research:** docs/friend-workout-research.md. A web app cannot start/join a Spotify Jam (no API). Smallest option: "Workout together" button that opens Spotify, host pastes the Jam link, friend gets it via existing People/sync. Not checked: whether a Spotify link opens the Spotify app from the Home Screen app. Nothing built.
+- **Workout together (main 1f62f91, 1026a20, NOT published):** owner 7 Dec "workout together option is best for now, later seeing your friends workout (with their permission)". Workout screen button -> sheet: Open Spotify, paste Jam link (only open.spotify.com / spotify.link; kept in active.jam, dropped on finish), Send link (share sheet, else copy). js/jamsheet.js, tests/workout-together.test.mjs, docs/workout-together.png. Share, copy and Spotify app hand-off NOT checked on iPhone. Female pictures: owner "leave for now"; if ever drawn, one method so all match.
 - Leg raise choice for the machine/cable branch: owner will review after the workout.
 
 
