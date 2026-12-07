@@ -20,6 +20,12 @@ export function pickerExercises(all, muscles, showAll, bodyweightOnly = false) {
   return pool.filter((e) => muscles.includes(e.primary) || standIn.has(e.id));
 }
 
+// Which muscle heading an exercise is listed under. With No equipment, the Biceps stand-ins (chin-up, rows)
+// are also listed under Biceps, else Biceps never shows (owner, 7 Dec: "biceps doesnt even appear").
+export function inMuscleGroup(e, m, bodyweightOnly) {
+  return e.primary === m || (!!bodyweightOnly && !!BW_STAND_IN[m]?.includes(e.id));
+}
+
 export function openPicker(ctx, onPick, { exclude = new Set(), muscles = [], title = t("picker.addExercise"), multi = false, bodyweight = false } = {}) {
   let showAll = false;
   let bw = bodyweight; // the Bodyweight filter
@@ -130,7 +136,7 @@ export function openPicker(ctx, onPick, { exclude = new Set(), muscles = [], tit
     if (recent.length) groups.push({ title: t("picker.recent"), html: recent.map((e) => rowHtml(e, custom)).join("") });
     const order = muscles.length && !showAll ? [...muscles, ...MUSCLES.filter((x) => !muscles.includes(x))] : MUSCLES;
     for (const m of [...order.filter((x) => x !== "Abs"), ...order.filter((x) => x === "Abs")]) { // Abs last
-      const rows = found.filter((e) => e.primary === m && dayIds.has(e.id));
+      const rows = found.filter((e) => inMuscleGroup(e, m, bw) && dayIds.has(e.id));
       if (rows.length) groups.push({ title: muscleName(m), html: rows.map((e) => rowHtml(e, custom)).join("") });
     }
     const others = found.filter((e) => !dayIds.has(e.id));
