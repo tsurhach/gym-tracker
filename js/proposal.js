@@ -1,7 +1,7 @@
 import { MUSCLES, MAJOR_MUSCLES } from "./constants.js";
 import { newItem } from "./session.js";
 import { t } from "./i18n/index.js";
-import { BW_STAND_IN, isBodyweight } from "./logic.js";
+import { BW_STAND_IN, bwMode, homeOk } from "./logic.js";
 
 export const PRESETS = [
   {
@@ -90,9 +90,10 @@ function countFor(m, n) {
   return MINOR_SOLO.includes(m) && n > 1 ? 1 : 2;
 }
 
-// noEquip: bodyweight exercises only; a muscle with none of its own (Biceps) gets its BW_STAND_IN moves.
+// noEquip: false (gym), true (bodyweight only) or "home" (bodyweight + dumbbell/kettlebell, see homeOk).
+// A muscle with none of its own (Biceps without home weights) gets its BW_STAND_IN moves.
 export function proposeItems(muscles, library, goalKey, noEquip = false) {
-  if (noEquip) library = library.filter(isBodyweight);
+  if (noEquip) library = library.filter((e) => homeOk(e, noEquip === "home"));
   const seen = new Set();
   const items = [];
   for (const m of muscles) {
@@ -113,6 +114,7 @@ export function buildPlan(drafts, library, goalKey) {
     name: d.name,
     muscles: [...d.muscles],
     ...(d.noEquipment ? { noEquipment: true } : {}),
-    items: proposeItems(d.muscles, library, goalKey, d.noEquipment === true),
+    ...(d.noEquipment && d.homeWeights ? { homeWeights: true } : {}),
+    items: proposeItems(d.muscles, library, goalKey, bwMode(d)),
   }));
 }

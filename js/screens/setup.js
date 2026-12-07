@@ -1,6 +1,7 @@
 import { GOALS, MUSCLES } from "../constants.js";
 import { PRESETS, blankWorkouts, buildPlan } from "../proposal.js";
 import { esc } from "../ui.js";
+import { toggleHomeWeights, toggleNoEquip } from "../logic.js";
 import { ltr, t as tr, tk } from "../i18n/index.js";
 
 // Wizard state lives here (not in saved state) until the user finishes.
@@ -23,6 +24,7 @@ function finish(ctx, propose, root) {
     name: w.name.trim() || blankWorkouts(i + 1)[i].name,
     muscles: MUSCLES.filter((m) => w.muscles.includes(m)),
     ...(w.noEquipment ? { noEquipment: true } : {}),
+    ...(w.homeWeights ? { homeWeights: true } : {}),
   }));
   ctx.state.settings.goal = d.goal;
   ctx.state.workouts = propose
@@ -80,7 +82,7 @@ function stepHtml(d, ctx) {
             (m) =>
               `<button class="chip" data-m="${esc(m)}" aria-pressed="${w.muscles.includes(m)}">${esc(tk("muscle", m))}</button>`,
           ).join("")}</div>
-          <div class="chips" style="margin-top:8px"><button class="chip" data-noequip aria-pressed="${w.noEquipment === true}">${tr("plan.w.noequip")}</button></div>
+          <div class="chips" style="margin-top:8px"><button class="chip" data-noequip aria-pressed="${w.noEquipment === true}">${tr("plan.w.noequip")}</button><button class="chip" data-homew aria-pressed="${w.homeWeights === true}">${tr("plan.w.homew")}</button></div>${w.homeWeights ? `<p class="muted small" style="margin:6px 0 0">${tr("plan.w.homew.hint")}</p>` : ""}
         </section>`,
       )
       .join("")}
@@ -136,7 +138,9 @@ export function render(root, ctx) {
         : [...w.muscles, t.dataset.m];
     } else if (t.matches("[data-noequip]")) {
       const w = d.drafts[+t.closest("[data-i]").dataset.i];
-      w.noEquipment = !w.noEquipment;
+      toggleNoEquip(w);
+    } else if (t.matches("[data-homew]")) {
+      toggleHomeWeights(d.drafts[+t.closest("[data-i]").dataset.i]);
     } else if (t.dataset.finish)
       return finish(ctx, t.dataset.finish === "propose", root);
     else return;

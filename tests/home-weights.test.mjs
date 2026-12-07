@@ -101,3 +101,26 @@ test("new Home weights texts exist in English and Hebrew", () => {
   for (const k of ["plan.w.homew", "plan.w.homew.hint"])
     assert.ok(en[k] && he[k] && he[k] !== en[k], k);
 });
+
+// Setup step 3 (owner: "Add an option for non-gym-workout, aka at home, to still add weights that are from home").
+test("setup: a workout with Home weights proposes a dumbbell curl for Biceps; No equipment alone proposes no dumbbell moves", async () => {
+  const { buildPlan } = await import("../js/proposal.js");
+  const { readFileSync: rf } = await import("node:fs");
+  const L = JSON.parse(rf(new URL("../data/exercises.json", import.meta.url), "utf8"));
+  const by = new Map(L.map((e) => [e.id, e]));
+  const [home, bw] = buildPlan(
+    [
+      { name: "Home", muscles: ["Biceps", "Shoulders"], noEquipment: true, homeWeights: true },
+      { name: "BW", muscles: ["Biceps", "Shoulders"], noEquipment: true },
+    ],
+    L,
+    "muscle",
+  );
+  assert.equal(home.homeWeights, true);
+  assert.equal(by.get(home.items[0].exerciseId).equipment, "dumbbell");
+  assert.match(home.items[0].exerciseId, /curl/);
+  assert.equal(bw.homeWeights, undefined);
+  assert.ok(bw.items.every((it) => by.get(it.exerciseId).equipment !== "dumbbell"));
+  const src = rf(new URL("../js/screens/setup.js", import.meta.url), "utf8");
+  assert.match(src, /data-homew/);
+});
