@@ -111,6 +111,7 @@ export default {
   "muscles.today": "today",
   "muscles.lgTrained": "trained",
   "muscles.lgMissed": "planned, missed",
+  "muscles.lgRest": "rest",
   "muscles.lgToday": "outline = today",
   "muscles.noneHint": "Log a workout and the bars appear here.",
   "muscles.title": "Muscles",

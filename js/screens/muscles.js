@@ -16,7 +16,7 @@ function weekCard(state, now) {
   };
   return `<section class="card"><div class="top"><b>${t("muscles.weekTitle")}</b><a class="link" href="#/settings">${t("muscles.editSchedule")}</a></div>
     <div class="week">${days.map(cell).join("")}</div>
-    <div class="legend small muted"><span>&#10003; ${t("muscles.lgTrained")}</span><span>! ${t("muscles.lgMissed")}</span><span>&ndash; ${t("muscles.rest")}</span><span>${t("muscles.lgToday")}</span></div></section>`;
+    <div class="legend small muted"><span>&#10003; ${t("muscles.lgTrained")}</span><span>! ${t("muscles.lgMissed")}</span><span>&ndash; ${t("muscles.lgRest")}</span><span>${t("muscles.lgToday")}</span></div></section>`;
 }
 
 export function render(root, ctx) {

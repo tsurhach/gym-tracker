@@ -133,6 +133,7 @@ export default {
   "muscles.today": "היום",
   "muscles.lgTrained": "אומן",
   "muscles.lgMissed": "תוכנן ולא בוצע",
+  "muscles.lgRest": "מנוחה",
   "muscles.lgToday": "מסגרת = היום",
   "muscles.noneHint": "העמודות יופיעו כאן אחרי שיירשם אימון.",
   "muscles.title": "שרירים",
