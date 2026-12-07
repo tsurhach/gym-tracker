@@ -1,6 +1,6 @@
 // Settings > Weekly schedule > Calendar: one subscribed link shows the training days in any calendar app.
 // The box repaints only itself (never the whole screen), so a time picker or a typed value is not disturbed.
-import { esc, confirmSheet, infoSheet, showBanner } from "../ui.js";
+import { esc, confirmSheet, infoSheet, showBanner, isIos } from "../ui.js";
 import { avgMins } from "../logic.js";
 import { t, ltr, ltrText } from "../i18n/index.js";
 import {
@@ -21,7 +21,7 @@ const tip = () => [t("cal.tip1"), t("cal.tip2"), t("cal.tip3"), t("cal.tip4")];
 const hasDays = (state) =>
   Object.keys(state.settings.schedule?.days ?? {}).length > 0;
 
-export function calHtml(state) {
+export function calHtml(state, { ios = isIos() } = {}) {
   const c = state.settings.calendar;
   const days = hasDays(state);
   const off = !c && !days;
@@ -40,10 +40,10 @@ export function calHtml(state) {
   for (let m = 15; m <= 240; m += 15) mins.push(m);
   const shown = c.autoMins && avg ? avg : c.mins;
   if (!mins.includes(shown)) mins.push(shown);
-  h += `<a class="btn btn-primary" href="${esc(webcalUrl(c.id))}" style="margin-top:8px">${t("cal.addApple")}</a>
+  h += `${ios ? `<a class="btn btn-primary" href="${esc(webcalUrl(c.id))}" style="margin-top:8px">${t("cal.addApple")}</a>` : ""}
     <a class="btn" href="${esc(googleUrl(c.id))}" target="_blank" rel="noopener">${t("cal.addGoogle")}</a>
     <p class="muted small" style="margin-top:0">${t("cal.googleHelp")}</p>
-    <button class="btn" data-cal="copy">${t("cal.copyLink")}</button>
+    <button class="btn${ios ? "" : " btn-primary"}" data-cal="copy">${t("cal.copyLink")}</button>
     ${ui.showLink ? `<input readonly value="${esc(feedUrl(c.id))}" aria-label="${esc(t("cal.linkLabel"))}" onfocus="this.select()" />` : ""}
     <p class="muted small">${t("cal.private")}</p>`;
   h += `<div class="seg" role="group" aria-label="${esc(t("cal.whenLabel"))}" style="margin-top:8px">

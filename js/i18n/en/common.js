@@ -25,6 +25,7 @@ export default {
   "goal.muscle": "Build muscle",
   "goal.endurance": "Endurance",
   "help.install.title": "Put it on your home screen",
+  "install.btn": "Install the app",
   "help.install.sub": "Then it opens like a normal app.",
   "help.install.body": `<p><b>iPhone:</b></p>
     <ol>
@@ -39,6 +40,7 @@ export default {
       <li>Tap the <b>⋮</b> menu (three dots, top right).</li>
       <li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li>
     </ol>
+    <p>Or tap <b>Install the app</b> below.</p>
     <p><b>Important:</b> your data is kept on this phone. If you delete the app from your home screen, it is deleted too, unless sync is on or you saved a backup file. See "Sync" and "Backup file".</p>`,
   "help.plan.title": "Set up your plan",
   "help.plan.sub": "Your workouts and exercises.",
@@ -94,7 +96,7 @@ export default {
     <ul>
       <li><b>Appearance:</b> <b>Mode</b> is Light, Dark or Match phone. <b>Theme</b> is Lime, Violet, Red, Blue, Orange, Light or Custom. For Custom, pick any colour with the colour picker or tap a swatch. The app chooses black or white for the text on buttons so it stays easy to read, and nudges a colour that would be hard to see on the background. <b>Reset to Lime</b> brings back the default. Lime is the default look, and you can change it any time.</li>
       <li><b>Language / שפה:</b> Auto (phone), English or עברית. The words, and the direction of the screen, change at once. Your data and exercise names stay as they are. In Hebrew, <b>Wording</b> sets how the app speaks to you: Neutral, Male or Female.</li>
-      <li><b>Week starts on:</b> Auto (phone), Sunday or Monday. It sets which days make up a week for your streak. A web app cannot read the "Start week on" setting inside the iPhone Calendar app, so Auto follows your phone's region. If that is wrong for you, pick Sunday or Monday. The weekly goal counts only from the week you change it, so past weeks keep the goal they had.</li>
+      <li><b>Week starts on:</b> Auto (phone), Sunday or Monday. It sets which days make up a week for your streak. A web app cannot read the "Start week on" setting inside your phone's Calendar app, so Auto follows your phone's region. If that is wrong for you, pick Sunday or Monday. The weekly goal counts only from the week you change it, so past weeks keep the goal they had.</li>
       <li><b>Show exercise photos:</b> turns the pictures on or off everywhere. Each picture has two frames, the start and the end of the move, and they fade into each other. On an exercise, the <b>Show picture</b> and <b>Show how-to</b> ticks show or hide the picture and the written steps.</li>
       <li><b>Pictures saved on this phone:</b> shows how many of the drawings are stored on the phone, so they open fast and work offline. Tap <b>Download all pictures now</b> to fetch the rest, and keep that screen open on Wi-Fi until it says <b>All pictures saved</b>.</li>
       <li><b>Body-weight suggestions:</b> the "add a rep or two" tips on push-ups and similar moves.</li>
@@ -119,9 +121,9 @@ export default {
     <p><b>Body weight:</b> on Today, tap <b>Body weight</b> to log your weight now and then.</p>`,
   "help.sync.title": "Sync",
   "help.sync.sub": "Optional. Keeps your data if you lose your phone.",
-  "help.sync.body": `<p>Go to <b>Settings</b>, then <b>Sync and sign-in</b>, and tap <b>Turn on sync with Face ID</b>. The app works fine without it.</p>
+  "help.sync.body": `<p>Go to <b>Settings</b>, then <b>Sync and sign-in</b>, and tap <b>Turn on sync</b>. It uses your fingerprint, face or screen lock. The app works fine without it.</p>
     <p>It saves your workouts, plan, settings, photos and rest sound. Videos stay on this phone. Your data is locked before it leaves the phone, so nobody else can read it, not even us.</p>
-    <p><b>Recovery code:</b> the app shows it once. Tap <b>Save in iPhone Passwords</b>. You need it if Face ID alone cannot open your data, for example on an Android phone. Nobody can reset it.</p>
+    <p><b>Recovery code:</b> the app shows it once. Tap <b>Save in my password manager</b>. You need it if your fingerprint or face unlock alone cannot open your data, for example on a new phone. Nobody can reset it.</p>
     <p><b>Another phone or iPad:</b> open the app there, go to <b>Sync and sign-in</b>, and tap <b>I already use sync</b>.</p>
     <p>Syncing happens by itself. <b>Sign out on this device</b> stops it on this phone. <b>Delete my cloud data</b> removes the saved copy. Either way, your data on the phone stays.</p>`,
   "help.backup.title": "Backup file",

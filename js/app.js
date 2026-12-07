@@ -2,7 +2,7 @@ import { appearanceOf, createStore } from "./store.js";
 import { libraryView, noteGoal } from "./logic.js";
 import { fixTimedPlans, linkCustomsToLibrary } from "./migrate.js";
 import { allMediaKeys } from "./media.js";
-import { armBackClose, confirmSheet, esc, preloadPictures, showBanner } from "./ui.js";
+import { armBackClose, setInstallPrompt, confirmSheet, esc, preloadPictures, showBanner } from "./ui.js";
 import * as setup from "./screens/setup.js";
 import * as plan from "./screens/plan.js";
 import * as settings from "./screens/settingstab.js";
@@ -297,6 +297,11 @@ async function main() {
     if (ctx.sync?.active()) Promise.race([ctx.sync.syncNow(), new Promise((r) => setTimeout(r, 2000))]).catch(() => {}).then(go);
     else go();
   }
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    setInstallPrompt(e);
+  });
+  window.addEventListener("appinstalled", () => setInstallPrompt(null));
   window.addEventListener("hashchange", render);
   armBackClose();
   render();

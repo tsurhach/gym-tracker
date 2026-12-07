@@ -211,3 +211,20 @@ export function armBackClose(win = window, doc = document) {
     }
   });
 }
+
+// Same phone check the tour always used (iPad on iPadOS 13+ reports as a Mac with touch).
+export const isIos = (nav = globalThis.navigator) => {
+  const ua = nav?.userAgent ?? "";
+  return /iP(hone|ad|od)/.test(ua) || (nav?.maxTouchPoints > 1 && /Mac/.test(ua));
+};
+
+// Chrome's install prompt, kept here once. Only set when the browser offers it; cleared after use or install.
+let deferred = null;
+export const setInstallPrompt = (e) => (deferred = e);
+export const installBtnHtml = (e = deferred) =>
+  e ? `<button class="btn btn-primary" data-act="install">${t("install.btn")}</button>` : "";
+export async function runInstall() {
+  const e = deferred;
+  deferred = null;
+  await e?.prompt?.();
+}

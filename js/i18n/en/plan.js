@@ -318,7 +318,7 @@ export default {
   "plan.set.rest.off": "{time} turns the timer off",
   "plan.set.notify": "Rest alert when I leave the app",
   "plan.set.notify.sub":
-    "Add to Home Screen first (Share, then Add to Home Screen), then open the app from there.",
+    "On iPhone, add the app to your Home Screen first, then open it from there. On Android it works in Chrome and in the installed app.",
   "plan.sec.plates": "Plate sizes",
   "plan.plates.aria": "Plates the gym has",
   "plan.plates.label": "Plates the gym has (kg, pairs)",
@@ -357,7 +357,7 @@ export default {
   "plan.export.full.done": "Full backup created ({size}).",
   "plan.export.done": "Backup file created.",
   "plan.notify.blocked":
-    "Notifications are blocked for this app. Allow them in iPhone Settings → Notifications.",
+    "Notifications are blocked for this app. Allow them in your phone's Settings, under Notifications.",
   "plan.err.empty": "Empty weight must be a number, 0 or more, like 20 or 0.",
   "plan.err.step": "Step must be a number above 0, like 2.5 or 1,25.",
   "plan.err.sets": "Sets must be a whole number, 1 or more.",
@@ -383,7 +383,7 @@ export default {
   "plan.snd.record": "Record",
   "plan.snd.default": "Use default chime",
   "plan.snd.note":
-    "Your sound plays while the app is open. Notifications use the iPhone's own sound. It is saved in the full backup, and synced if sync is on.",
+    "Your sound plays while the app is open. Notifications use the phone's own sound. It is saved in the full backup, and synced if sync is on.",
   "plan.snd.bad": "Could not use that audio. Choose another file.",
   "plan.snd.reset": "Go back to the default chime? Your sound will be deleted.",
   "plan.imp.big":

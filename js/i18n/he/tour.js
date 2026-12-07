@@ -44,7 +44,7 @@ export default {
   "tour.done.ios":
     'ב-\u200FSafari לוחצים על Share ואז על "Add to Home Screen"\u200F, כדי שהאפליקציה במסך הבית תשמור את הנתונים. כדאי לעשות את זה לפני שמתעדים אימונים.',
   "tour.done.installed":
-    "הכול מוכן. האפליקציה פתוחה ממסך הבית, אז הנתונים נשמרים.",
+    "הכול מוכן. האפליקציה מותקנת אצלך, אז הנתונים נשמרים.",
   "tour.done.other": "בתפריט הדפדפן: Install app / Add to Home screen.",
   "tour.done.programs": "בחירת תוכנית",
   "tour.done.build": "מתחילים לבנות",

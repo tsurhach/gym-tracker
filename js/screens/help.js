@@ -1,12 +1,16 @@
 // "How to use" guide for people who are new to the app. Static text; no app data is read or changed.
 import { t } from "../i18n/index.js";
 import { startTour } from "../tour.js";
+import { installBtnHtml, runInstall } from "../ui.js";
 const FLAG = "gymtracker.helpSeen";
 
 export const isInstalled = () => {
   try {
     return !!(
-      matchMedia("(display-mode: standalone)").matches || navigator.standalone
+      matchMedia("(display-mode: standalone)").matches ||
+      matchMedia("(display-mode: minimal-ui)").matches ||
+      matchMedia("(display-mode: fullscreen)").matches ||
+      navigator.standalone
     );
   } catch {
     return false;
@@ -118,10 +122,14 @@ export function render(root, ctx) {
         body,
       ]) => `<details class="card sec help" id="help-${k}"${open(k) ? " open" : ""}>
       <summary><span class="sec-title">${title}</span><span class="sec-count muted">${sub}</span></summary>
-      <div class="sec-body">${body}</div>
+      <div class="sec-body">${body}${k === "install" ? installBtnHtml() : ""}</div>
     </details>`,
     ).join("")}
     <a class="btn" href="#/today">${t("help.back")}</a>`;
   root.querySelector("[data-act=tour]").onclick = () => startTour(ctx, { replay: true });
+  root.querySelector("[data-act=install]")?.addEventListener("click", (e) => {
+    e.currentTarget.remove();
+    runInstall();
+  });
   if (want) root.querySelector(`#help-${CSS.escape(want)}`)?.scrollIntoView();
 }

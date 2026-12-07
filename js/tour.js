@@ -5,7 +5,7 @@ import { applyLang, lang, ltr, t, weekday } from "./i18n/index.js";
 import { appearanceOf } from "./store.js";
 import { THEMES } from "./screens/appearance.js";
 import { isInstalled } from "./screens/help.js";
-import { exImageUrls } from "./ui.js";
+import { exImageUrls, installBtnHtml, isIos, runInstall } from "./ui.js";
 
 // ---------- pure parts ----------
 
@@ -25,12 +25,7 @@ const ROUTES = {
 };
 export const routeFor = (choice) => ROUTES[choice] ?? "#/today";
 
-export const isIos = (nav = globalThis.navigator) => {
-  const ua = nav?.userAgent ?? "";
-  return (
-    /iP(hone|ad|od)/.test(ua) || (nav?.maxTouchPoints > 1 && /Mac/.test(ua))
-  );
-};
+export { isIos };
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const reduced = () => {
@@ -171,7 +166,7 @@ const doneStep = (m) => {
         <div class="ts-bar"><span class="ts-glyph">${SHARE}</span></div>
         <div class="ts-menu"><span>${IOS_ADD}</span><b>+</b><i class="ts-tap"></i></div>
       </div>`;
-  else hint = `<p class="tour-note">${t("tour.done.other")}</p>`;
+  else hint = `<p class="tour-note">${t("tour.done.other")}</p>${installBtnHtml()}`;
   return `<div class="tour-confetti" aria-hidden="true"></div>
     <svg class="tour-check" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--accent)" stroke-width="6"/><path d="M30 52l14 14 27-30" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h1 class="tour-title">${t(!m.installed && m.ios ? "tour.done.almost" : "tour.done.title")}</h1>
@@ -386,7 +381,10 @@ async function onClick(c, e) {
   if (act === "tour-skip") await skip(c.ctx, { replay: c.replay });
   else if (act === "tour-finish")
     await finish(c.ctx, c.choice, { replay: c.replay });
-  else if (act === "tour-back") back(c);
+  else if (act === "install") {
+    b.remove();
+    await runInstall();
+  } else if (act === "tour-back") back(c);
   else if (act === "tour-next") (c.ids[c.i] === "workout" ? beatNext : next)(c);
   else if (act === "tour-beat") beatNext(c);
   else if (act === "tour-lang") {

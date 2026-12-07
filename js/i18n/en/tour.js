@@ -44,7 +44,7 @@ export default {
   "tour.done.ios":
     'In Safari tap Share, then "Add to Home Screen", so the Home Screen app keeps your data. Do it before you log workouts.',
   "tour.done.installed":
-    "You're all set. You're using the Home Screen app, so your data stays.",
+    "You're all set. You're using the installed app, so your data stays.",
   "tour.done.other": "Use your browser menu: Install app / Add to Home screen.",
   "tour.done.programs": "Pick a program",
   "tour.done.build": "Start building",

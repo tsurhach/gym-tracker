@@ -23,6 +23,8 @@ const PRECACHE = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
+  "./icons/icon-512-maskable.png",
+  "./icons/badge-96.png",
   "./js/app.js",
   "./js/backup.js",
   "./js/calendar.js",
@@ -179,6 +181,7 @@ self.addEventListener("push", (event) => {
           tag: "rest",
           renotify: true,
           icon: "./icons/icon-192.png",
+          badge: "./icons/badge-96.png",
         },
       );
     })(),
