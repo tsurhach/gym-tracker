@@ -64,6 +64,7 @@ export default {
       <li>Machine taken? On the exercise, tap <b>Swap exercise</b>. The app lists up to 5 close matches: the same muscle and a similar move. Ones you picked before show <b>★ Usual</b>. Tap <b>Show all</b> to see every exercise for that muscle. Tick <b>Also change it in my plan</b> to swap it in your plan too.</li>
       <li>Plank and other holds count time, not reps. Tap <b>▶</b> on a set to time it, and <b>■</b> to stop. Or type the seconds. Your own exercises can count time too (Plan, Your exercises).</li>
       <li>When all sets are ticked, tap <b>Next</b> to go to the next exercise, or <b>Done, back to list</b>. No rest starts after the very last set of the workout.</li>
+      <li>Training with a friend? Tap <b>Workout together</b>: open Spotify, start a Jam, paste its link and send it to your friend.</li>
       <li>At the end, tap <b>Finish workout</b>.</li>
     </ol>`,
   "help.supersets.title": "Supersets (optional)",

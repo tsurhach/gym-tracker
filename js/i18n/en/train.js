@@ -95,6 +95,18 @@ export default {
     'Tap "Add another exercise" below to build this workout.',
   "workout.add": "+ Add another exercise",
   "workout.finish": "Finish workout",
+  "jam.button": "Workout together",
+  "jam.title": "Workout together",
+  "jam.step1": "Open Spotify and start a Jam",
+  "jam.open": "Open Spotify",
+  "jam.premium": "Jam needs Spotify Premium for the person who starts it.",
+  "jam.step2": "Paste the Jam link here",
+  "jam.bad": "That is not a Spotify link. It should start with https://open.spotify.com/ or https://spotify.link/",
+  "jam.step3": "Send it to your friend",
+  "jam.send": "Send link",
+  "jam.close": "Close",
+  "jam.shareText": "Join my Spotify Jam for our workout",
+  "jam.copied": "Link copied",
   "workout.noneConfirmed":
     "No sets are confirmed, so nothing will be saved and this workout will be discarded.",
   "workout.openAsk": {

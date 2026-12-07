@@ -6,6 +6,7 @@ import { openPicker } from "../picker.js";
 import { confirmSheet, esc, fmtKg } from "../ui.js";
 import { askRating } from "../ratesheet.js";
 import { endRest } from "../rest.js";
+import { openJam } from "../jamsheet.js";
 
 // "50 kg × 10, 10, 9". Mixed weights: "50 × 10, 52.5 × 8".
 export function lastText(sets, timed = false) {
@@ -102,6 +103,7 @@ export function render(root, ctx) {
     <p class="subtitle">${t("workout.subtitle")}</p>
     ${listHtml || `<div class="card list"><div class="empty"><b>${t("workout.empty")}</b><p class="muted">${t("workout.emptyHint")}</p></div></div>`}
     <button class="btn" data-act="add">${t("workout.add")}</button>
+    <button class="btn" data-act="jam">${t("jam.button")}</button>
     <button class="btn btn-primary" data-act="finish">${t("workout.finish")}</button>`;
 
   root.addEventListener("click", async (ev) => {
@@ -120,6 +122,10 @@ export function render(root, ctx) {
           bodyweight: bwMode(state.workouts.find((x) => x.id === state.active?.workoutId)),
         },
       );
+      return;
+    }
+    if (el.dataset.act === "jam") {
+      openJam(ctx);
       return;
     }
     const sets = a.entries.flatMap((e) => e.sets);
