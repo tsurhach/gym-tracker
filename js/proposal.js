@@ -1,6 +1,7 @@
 import { MUSCLES, MAJOR_MUSCLES } from "./constants.js";
 import { newItem } from "./session.js";
 import { t } from "./i18n/index.js";
+import { isBodyweight } from "./logic.js";
 
 export const PRESETS = [
   {
@@ -89,7 +90,9 @@ function countFor(m, n) {
   return MINOR_SOLO.includes(m) && n > 1 ? 1 : 2;
 }
 
-export function proposeItems(muscles, library, goalKey) {
+// noEquip: bodyweight exercises only (a muscle with none, like Biceps, gets nothing).
+export function proposeItems(muscles, library, goalKey, noEquip = false) {
+  if (noEquip) library = library.filter(isBodyweight);
   const seen = new Set();
   const items = [];
   for (const m of muscles) {
@@ -107,6 +110,7 @@ export function buildPlan(drafts, library, goalKey) {
     id: crypto.randomUUID(),
     name: d.name,
     muscles: [...d.muscles],
-    items: proposeItems(d.muscles, library, goalKey),
+    ...(d.noEquipment ? { noEquipment: true } : {}),
+    items: proposeItems(d.muscles, library, goalKey, d.noEquipment === true),
   }));
 }

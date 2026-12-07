@@ -22,6 +22,7 @@ function finish(ctx, propose, root) {
   const named = d.drafts.map((w, i) => ({
     name: w.name.trim() || blankWorkouts(i + 1)[i].name,
     muscles: MUSCLES.filter((m) => w.muscles.includes(m)),
+    ...(w.noEquipment ? { noEquipment: true } : {}),
   }));
   ctx.state.settings.goal = d.goal;
   ctx.state.workouts = propose
@@ -79,6 +80,7 @@ function stepHtml(d, ctx) {
             (m) =>
               `<button class="chip" data-m="${esc(m)}" aria-pressed="${w.muscles.includes(m)}">${esc(tk("muscle", m))}</button>`,
           ).join("")}</div>
+          <div class="chips" style="margin-top:8px"><button class="chip" data-noequip aria-pressed="${w.noEquipment === true}">${tr("plan.w.noequip")}</button></div>
         </section>`,
       )
       .join("")}
@@ -132,6 +134,9 @@ export function render(root, ctx) {
       w.muscles = w.muscles.includes(t.dataset.m)
         ? w.muscles.filter((m) => m !== t.dataset.m)
         : [...w.muscles, t.dataset.m];
+    } else if (t.matches("[data-noequip]")) {
+      const w = d.drafts[+t.closest("[data-i]").dataset.i];
+      w.noEquipment = !w.noEquipment;
     } else if (t.dataset.finish)
       return finish(ctx, t.dataset.finish === "propose", root);
     else return;

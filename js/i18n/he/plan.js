@@ -10,7 +10,7 @@ export default {
   "setup.next": "הבא",
   "setup.back": "חזרה",
   "setup.muscles.title": "מה מאמנים בכל אימון?",
-  "setup.muscles.sub": "אפשר לתת לכל אימון שם ולסמן את השרירים שלו.",
+  "setup.muscles.sub": "אפשר לתת לכל אימון שם ולסמן את השרירים שלו. מתאמנים בבית? מסמנים בלי ציוד באותו אימון.",
   "setup.name.aria": "שם אימון {n}",
   "setup.propose": "להציע לי תוכנית",
   "setup.empty": "להתחיל מאפס",

@@ -48,7 +48,7 @@ export default {
   "setup.next": "Next",
   "setup.back": "Back",
   "setup.muscles.title": "What does each workout train?",
-  "setup.muscles.sub": "Rename a workout and tick its muscles.",
+  "setup.muscles.sub": "Rename a workout and tick its muscles. Training at home? Tick No equipment on that workout.",
   "setup.name.aria": "Workout {n} name",
   "setup.propose": "Propose my plan",
   "setup.empty": "Start from empty",
