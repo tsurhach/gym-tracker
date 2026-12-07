@@ -59,6 +59,7 @@ Updated 2026-12-07. Start here in a new session. Read `CLAUDE.md` (9 working rul
 
 - Workout together (above).
 - **Android (owner: "make sure everything also works for android, not only iPhone"):** audit docs/android-audit.md. Back gesture closes an open sheet (`armBackClose` in js/ui.js, called from js/app.js; runs on iPhone too, so the iPhone home check starts with opening/closing sheets). Install button via beforeinstallprompt (guide + tour end). Maskable icon icons/icon-512-maskable.png + manifest id. Calendar on non-iOS hides the webcal button, Copy link is primary. Notification badge icons/badge-96.png. ~11 sentences reworded from iPhone/Face ID to neutral, EN + HE. Tests tests/android-back.test.mjs, tests/android.test.mjs. Pictures docs/android-calendar.png, docs/android-icon-maskable.png.
+- **Owner check 1 (Swap closes by tapping outside) done 7 Dec.** Check 8 failed: "biceps doesnt even appear in the muscles available" with No equipment. Fix on local main 5736e84 (NOT published): picker files the BW_STAND_IN under Biceps (inMuscleGroup in js/picker.js), test tests/bw-biceps-picker.test.mjs. Leg raise sample shown again: docs/leg-raise-review.png.
 - Owed by owner: home check for 6f0a49fca7eb and 0e6885513fb5 (one combined list given 7 Dec); whether he has an Android phone to try.
 
 
