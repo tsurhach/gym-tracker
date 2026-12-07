@@ -1,10 +1,10 @@
 # Gym Tracker: hand-over
 
-Updated 2026-12-06. Start here in a new session. Read `CLAUDE.md` (9 working rules) first.
+Updated 2026-12-07. Start here in a new session. Read `CLAUDE.md` (9 working rules) first.
 
 ## Where things stand
 
-- **Live:** https://tsurhach.github.io/gym-tracker/ (main `173fb65`, sw.js VERSION `e71bdb2e68f6`, 586/586 tests). The phone shows its version at the bottom of Plan > Settings.
+- **Live:** https://tsurhach.github.io/gym-tracker/ (main `f7b7398`, sw.js VERSION `0e6885513fb5`, 724/724 tests, released 7 Dec). The phone shows its version at the bottom of Plan > Settings.
 - **Everything released so far is confirmed on the owner's iPhone.**
 
 ### Released 1–3 Dec
@@ -54,6 +54,12 @@ Updated 2026-12-06. Start here in a new session. Read `CLAUDE.md` (9 working rul
 - **Workout with a friend research:** docs/friend-workout-research.md. A web app cannot start/join a Spotify Jam (no API). Smallest option: "Workout together" button that opens Spotify, host pastes the Jam link, friend gets it via existing People/sync. Not checked: whether a Spotify link opens the Spotify app from the Home Screen app. Nothing built.
 - **Workout together (main 1f62f91, 1026a20, NOT published):** owner 7 Dec "workout together option is best for now, later seeing your friends workout (with their permission)". Workout screen button -> sheet: Open Spotify, paste Jam link (only open.spotify.com / spotify.link; kept in active.jam, dropped on finish), Send link (share sheet, else copy). js/jamsheet.js, tests/workout-together.test.mjs, docs/workout-together.png. Share, copy and Spotify app hand-off NOT checked on iPhone. Female pictures: owner "leave for now"; if ever drawn, one method so all match.
 - Leg raise choice for the machine/cable branch: owner will review after the workout.
+
+## RELEASED 7 Dec, sw.js 0e6885513fb5: Workout together + Android (NOT checked on iPhone or any Android phone)
+
+- Workout together (above).
+- **Android (owner: "make sure everything also works for android, not only iPhone"):** audit docs/android-audit.md. Back gesture closes an open sheet (`armBackClose` in js/ui.js, called from js/app.js; runs on iPhone too, so the iPhone home check starts with opening/closing sheets). Install button via beforeinstallprompt (guide + tour end). Maskable icon icons/icon-512-maskable.png + manifest id. Calendar on non-iOS hides the webcal button, Copy link is primary. Notification badge icons/badge-96.png. ~11 sentences reworded from iPhone/Face ID to neutral, EN + HE. Tests tests/android-back.test.mjs, tests/android.test.mjs. Pictures docs/android-calendar.png, docs/android-icon-maskable.png.
+- Owed by owner: home check for 6f0a49fca7eb and 0e6885513fb5 (one combined list given 7 Dec); whether he has an Android phone to try.
 
 
 
