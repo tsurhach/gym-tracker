@@ -38,6 +38,12 @@ Updated 2026-12-06. Start here in a new session. Read `CLAUDE.md` (9 working rul
 - **Later idea:** work out with a friend, mainly synced Spotify jams (memory note; not built).
 - Still open: leg-raise choice (Keep 1 picture vs first sample) before the machine/cable branch is released.
 
+## 7 Dec, owner at the gym (testing bb51a50da11d) — done meanwhile, NOT published
+
+- **Weekly schedule in Muscles:** research docs/weekly-muscles-research.md (top apps keep calendar and muscle volume apart; none puts muscles per day), mockup docs/mockup-weekly-muscles.html + .png (EN + HE): 7-day strip on top of Muscles (check = trained, ! = planned missed, dash = rest, outline = today; workout name + muscles per day; "Edit schedule" link to Settings), per-muscle bars below. Open question: bars switch from rolling 7 days to this calendar week so they match the strip. Waiting for owner OK on the mockup; nothing built.
+- **Machine/cable branch** worktree-agent-ae25ed5d6db020d85 rebased onto main (incl. V-bar 196a66a); 700 pass, only 2 stamp tests fail. Still waits on leg-raise choice (Keep 1 picture = revert the 1599b1f-equivalent commit).
+- **Setup "I train at home" (main 3232514, NOT published):** step 3 has a No equipment chip per workout; proposed exercises for that workout are bodyweight only (Biceps gets none), workout gets noEquipment. Test tests/setup-home.test.mjs; EN+HE hint.
+
 ## Owner request 6 Dec: 2 pictures for every moving exercise
 
 Branch worktree-agent-ae25ed5d6db020d85 (NOT published): machine/cable batch (15 + 4 aliases) + 055889c real WG pairs for donkey-kick, inchworm, high-knees, typewriter-push-up. 42 moving exercises still have 1 picture: WG has no usable pair (near-identical, mixed style, wrong equipment) or no source at all (muscle-up, ninety-degree-push-up, one-arm-push-up, ring-dip, hamstring-bridge, decline-crunch, incline-cable-triceps-extension). Holds (9 timed) stay 1 picture. Hand-made sample flat-bench-leg-raise (1599b1f, leg rotated about the hem): owner round 1 "good apart from: should be flat and straight from the hips, looks bent at the knees". Round 2 failed (hem geometry; nothing committed). **PARKED by rule 6** — no third try without owner "try again". The method only suits one-joint moves; did not scale. Was: owner decides: hand-made second frame from the still (1 sample first, Opus checks; past attempts were mixed, rule 6) vs keep 1 picture.

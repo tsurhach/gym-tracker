@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mockup: weekly strip on Muscles</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../design.css" />
+    <style>
+      /* mockup-only: the week strip */
+      .phones {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 16px;
+      }
+      .phone {
+        width: 390px;
+        padding: 8px 12px 24px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+      }
+      .week {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+      }
+      .day {
+        background: var(--surface2);
+        border-radius: 10px;
+        padding: 6px 2px 8px;
+        text-align: center;
+        min-height: 112px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        border: 2px solid transparent;
+      }
+      .day .dn {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .day .mk {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        font-weight: 700;
+        border: 2px solid var(--line);
+        color: var(--muted);
+      }
+      .day.done .mk {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+      }
+      .day.today {
+        border-color: var(--accent);
+      }
+      .day.missed .mk {
+        border-color: var(--warning);
+        color: var(--warning);
+      }
+      .day .wn {
+        font-size: 10px;
+        line-height: 1.15;
+        word-break: break-word;
+      }
+      .day .ms {
+        font-size: 9px;
+        line-height: 1.2;
+        color: var(--tag-text);
+      }
+      .day.rest {
+        opacity: 0.6;
+      }
+      .legend {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .link {
+        color: var(--accent);
+        font-size: 13px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+    </style>
+  </head>
+  <body style="min-height: 0">
+    <div class="phones">
+      <!-- ENGLISH -->
+      <div class="phone" dir="ltr">
+        <h1 class="title">Muscles</h1>
+        <p class="subtitle">This week: what you trained, and when</p>
+
+        <section class="card">
+          <div class="top">
+            <b>This week</b><span class="link">Edit schedule</span>
+          </div>
+          <div class="week" style="margin-top: 10px">
+            <div class="day done">
+              <span class="dn">Sun</span><span class="mk">&#10003;</span
+              ><span class="wn">Push</span
+              ><span class="ms">Chest<br />Shoulders<br />Triceps</span>
+            </div>
+            <div class="day done">
+              <span class="dn">Mon</span><span class="mk">&#10003;</span
+              ><span class="wn">Pull</span
+              ><span class="ms">Back<br />Biceps</span>
+            </div>
+            <div class="day rest">
+              <span class="dn">Tue</span><span class="mk">&ndash;</span
+              ><span class="wn">Rest</span>
+            </div>
+            <div class="day missed">
+              <span class="dn">Wed</span><span class="mk">!</span
+              ><span class="wn">Legs</span
+              ><span class="ms muted">not done</span>
+            </div>
+            <div class="day today">
+              <span class="dn">Thu</span><span class="mk"></span
+              ><span class="wn">Push</span><span class="ms muted">today</span>
+            </div>
+            <div class="day">
+              <span class="dn">Fri</span><span class="mk"></span
+              ><span class="wn">Pull</span>
+            </div>
+            <div class="day rest">
+              <span class="dn">Sat</span><span class="mk">&ndash;</span
+              ><span class="wn">Rest</span>
+            </div>
+          </div>
+          <div class="legend small muted">
+            <span>&#10003; trained</span><span>! planned, missed</span
+            ><span>&ndash; rest</span><span>outline = today</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="row">
+            <span class="grow">Chest</span><span class="muted">9 sets</span>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="width: 100%"></i></div>
+          <div class="row">
+            <span class="grow">Back</span><span class="muted">8 sets</span>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="width: 89%"></i></div>
+          <div class="row">
+            <span class="grow">Shoulders</span><span class="muted">6 sets</span>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="width: 67%"></i></div>
+          <div class="row">
+            <span class="grow">Biceps</span><span class="muted">5 sets</span>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="width: 56%"></i></div>
+          <div class="row">
+            <span class="grow">Triceps</span><span class="muted">4 sets</span>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="width: 44%"></i></div>
+          <div class="row">
+            <span class="grow">Abs</span><span class="muted">1 set</span>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="width: 11%"></i></div>
+        </section>
+        <section class="card">
+          <div class="stuck">Not trained this week</div>
+          <div class="tags">
+            <span class="tag">Quads</span> <span class="tag">Hamstrings</span>
+            <span class="tag">Glutes</span> <span class="tag">Calves</span>
+            <span class="tag">Forearms</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- HEBREW RTL -->
+      <div class="phone" dir="rtl" lang="he">
+        <h1 class="title">שרירים</h1>
+        <p class="subtitle">השבוע: מה אימנת ומתי</p>
+
+        <section class="card">
+          <div class="top">
+            <b>השבוע</b><span class="link">עריכת לוח אימונים</span>
+          </div>
+          <div class="week" style="margin-top: 10px">
+            <div class="day done">
+              <span class="dn">א׳</span><span class="mk">&#10003;</span
+              ><span class="wn">דחיפה</span
+              ><span class="ms">חזה<br />כתפיים<br />יד אחורית</span>
+            </div>
+            <div class="day done">
+              <span class="dn">ב׳</span><span class="mk">&#10003;</span
+              ><span class="wn">משיכה</span
+              ><span class="ms">גב<br />יד קדמית</span>
+            </div>
+            <div class="day rest">
+              <span class="dn">ג׳</span><span class="mk">&ndash;</span
+              ><span class="wn">מנוחה</span>
+            </div>
+            <div class="day missed">
+              <span class="dn">ד׳</span><span class="mk">!</span
+              ><span class="wn">רגליים</span
+              ><span class="ms muted">לא בוצע</span>
+            </div>
+            <div class="day today">
+              <span class="dn">ה׳</span><span class="mk"></span
+              ><span class="wn">דחיפה</span><span class="ms muted">היום</span>
+            </div>
+            <div class="day">
+              <span class="dn">ו׳</span><span class="mk"></span
+              ><span class="wn">משיכה</span>
+            </div>
+            <div class="day rest">
+              <span class="dn">ש׳</span><span class="mk">&ndash;</span
+              ><span class="wn">מנוחה</span>
+            </div>
+          </div>
+          <div class="legend small muted">
+            <span>&#10003; אומן</span><span>! תוכנן ולא בוצע</span
+            ><span>&ndash; מנוחה</span><span>מסגרת = היום</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="row">
+            <span class="grow">חזה</span><span class="muted">9 סטים</span>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="width: 100%"></i></div>
+          <div class="row">
+            <span class="grow">גב</span><span class="muted">8 סטים</span>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="width: 89%"></i></div>
+          <div class="row">
+            <span class="grow">כתפיים</span><span class="muted">6 סטים</span>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="width: 67%"></i></div>
+          <div class="row">
+            <span class="grow">יד קדמית</span><span class="muted">5 סטים</span>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="width: 56%"></i></div>
+          <div class="row">
+            <span class="grow">יד אחורית</span><span class="muted">4 סטים</span>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="width: 44%"></i></div>
+          <div class="row">
+            <span class="grow">בטן</span><span class="muted">סט אחד</span>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="width: 11%"></i></div>
+        </section>
+        <section class="card">
+          <div class="stuck">לא קיבלו אימון השבוע</div>
+          <div class="tags">
+            <span class="tag">ארבע ראשי</span>
+            <span class="tag">ירך אחורית</span> <span class="tag">ישבן</span>
+            <span class="tag">תאומים</span> <span class="tag">אמות</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
