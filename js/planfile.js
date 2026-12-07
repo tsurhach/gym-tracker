@@ -44,6 +44,10 @@ export const PLAN_FILE_SCHEMA = {
             type: "boolean",
             description: "Optional. true for a workout done at home or without gym equipment (bodyweight exercises)",
           },
+          homeWeights: {
+            type: "boolean",
+            description: "Optional. true (with noEquipment) when the user trains at home with improvised weights (water bottles, a backpack)",
+          },
           exercises: {
             type: "array",
             minItems: LIMITS.exercises[0],
@@ -1089,7 +1093,7 @@ export function planFromFile(obj, library, customExercises = []) {
   const tooMany = [];
   const days = obj.days.map((d) => ({
     name: clean(d.name),
-    ...(d.noEquipment === true ? { noEquipment: true } : {}),
+    ...(d.noEquipment === true ? { noEquipment: true, ...(d.homeWeights === true ? { homeWeights: true } : {}) } : {}),
     exercises: d.exercises.map((x) => {
       const name = clean(x.name);
       const [repMin, repMax] = x.reps;
@@ -1215,7 +1219,7 @@ export function applyPlan(state, preview) {
       id: crypto.randomUUID(),
       name: d.name,
       muscles: MUSCLES.filter((m) => prim.has(m)),
-      ...(d.noEquipment === true ? { noEquipment: true } : {}),
+      ...(d.noEquipment === true ? { noEquipment: true, ...(d.homeWeights === true ? { homeWeights: true } : {}) } : {}),
       items,
     };
   });
@@ -1445,7 +1449,7 @@ RULES
 - Limits: ${LIMITS.days[0]} to ${LIMITS.days[1]} days; ${LIMITS.exercises[0]} to ${LIMITS.exercises[1]} exercises per day; sets ${LIMITS.sets[0]} to ${LIMITS.sets[1]}; reps ${LIMITS.reps[0]} to ${LIMITS.reps[1]} as [lowest, highest]; step ${LIMITS.step[0]} to ${LIMITS.step[1]}; names up to ${LIMITS.name} characters (day names up to ${LIMITS.dayName}); no exercise twice in one day.
 - "sets" and both "reps" numbers are whole numbers. Write "reps" as plain numbers only: no words, and no "per side" (write [10, 10] for 10 each side). For "AMRAP" or to failure, pick a range.
 - For a hold or any exercise done for time (plank, hang, carry), write "reps" as text in seconds, like "45s" or "30-45s". Never write 0:45 or minutes.
-- "noEquipment" is optional on a day: set it to true for a workout the user does at home or without gym equipment, and use bodyweight exercises for it (pull-ups, dips, push-ups, squats, planks). Leave it out for gym workouts.
+- "noEquipment" is optional on a day: set it to true for a workout the user does at home or without gym equipment, and use bodyweight exercises for it (pull-ups, dips, push-ups, squats, planks). Leave it out for gym workouts. Also set "homeWeights" to true on such a day when the user trains at home with improvised weights (water bottles, a backpack); then dumbbell and kettlebell exercises are fine too.
 - Use plain straight quotes. "notes" is optional: one or two sentences, at most ${LIMITS.notes} characters.
 
 IMPORTANT: copy the field names exactly: "format", "version", "name", "goal", "days", "exercises", "sets", "reps". Do not rename them or add other structure.

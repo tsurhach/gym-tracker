@@ -200,6 +200,8 @@ export default {
   "plan.w.down.aria": "הזזת האימון למטה",
   "plan.w.copy": "שכפול היום",
   "plan.w.noequip": "בלי ציוד",
+  "plan.w.homew": "משקולות בבית",
+  "plan.w.homew.hint": "אפשר להשתמש בבקבוקי מים, תיק גב או שקית אורז כמשקולות.",
   "plan.w.noequip.hint": "הוספת תרגילים מתחילה בתרגילי משקל גוף, ובהחלפה הם מופיעים ראשונים.",
   "plan.w.del.aria": "מחיקת האימון",
   "plan.drag.hint":

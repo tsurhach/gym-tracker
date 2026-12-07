@@ -234,6 +234,8 @@ export default {
   "plan.w.down.aria": "Move workout down",
   "plan.w.copy": "Duplicate day",
   "plan.w.noequip": "No equipment",
+  "plan.w.homew": "Home weights",
+  "plan.w.homew.hint": "Use water bottles, a backpack or a bag of rice as weights.",
   "plan.w.noequip.hint": "Adding exercises starts on bodyweight ones, and swaps list them first.",
   "plan.w.del.aria": "Delete workout",
   "plan.drag.hint":

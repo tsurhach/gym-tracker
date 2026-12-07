@@ -1,5 +1,5 @@
 import { GOALS, MUSCLES } from "../constants.js";
-import { parseNum, plateRule } from "../logic.js";
+import { bwMode, parseNum, plateRule, toggleHomeWeights, toggleNoEquip } from "../logic.js";
 import { blankWorkouts } from "../proposal.js";
 import { applyGoal, deleteCustomExercise, setCustomTimed } from "../session.js";
 import { openPicker } from "../picker.js";
@@ -249,7 +249,8 @@ function workoutHtml(w, ctx, i, n) {
       ).join("")}</div>
     </details>
     <button class="chip" data-act="w-noequip" aria-pressed="${w.noEquipment === true}">${tr("plan.w.noequip")}</button>
-    <p class="muted small" style="margin:4px 0 var(--gap)">${tr("plan.w.noequip.hint")}</p>
+    <button class="chip" data-act="w-homew" aria-pressed="${w.homeWeights === true}">${tr("plan.w.homew")}</button>
+    <p class="muted small" style="margin:4px 0 var(--gap)">${tr(w.homeWeights === true ? "plan.w.homew.hint" : "plan.w.noequip.hint")}</p>
     <ul class="items xlist">${itemsHtml(w, ctx)}</ul>
     ${k > 1 ? `<p class="muted small" style="margin-bottom:var(--gap)">${tr("plan.drag.hint")}</p>` : ""}
     <button class="btn" data-act="add-ex">${tr("plan.add.ex")}</button>
@@ -385,10 +386,12 @@ export function render(root, ctx) {
         ctx.save({ render: false });
         return;
       case "w-noequip":
-        if (w.noEquipment === true) delete w.noEquipment;
-        else w.noEquipment = true;
-        t.setAttribute("aria-pressed", String(w.noEquipment === true));
-        ctx.save({ render: false });
+        toggleNoEquip(w);
+        ctx.save();
+        return;
+      case "w-homew":
+        toggleHomeWeights(w);
+        ctx.save();
         return;
       case "add-ex":
         openPicker(
@@ -399,7 +402,7 @@ export function render(root, ctx) {
           {
             exclude: new Set(w.items.map((it) => it.exerciseId)),
             muscles: w.muscles,
-            bodyweight: w.noEquipment === true,
+            bodyweight: bwMode(w),
             multi: true,
             title: tr("plan.add.to", { name: w.name }),
           },
@@ -483,7 +486,7 @@ export function render(root, ctx) {
               ctx.save({ render: false });
             },
           },
-          w.noEquipment === true,
+          bwMode(w),
         );
         return;
       }

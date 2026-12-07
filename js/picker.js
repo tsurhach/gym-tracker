@@ -1,5 +1,5 @@
 import { MUSCLES } from "./constants.js";
-import { BW_STAND_IN, isBodyweight, muscleName } from "./logic.js";
+import { BW_STAND_IN, homeOk, isBodyweight, muscleName } from "./logic.js";
 import { exTwo, t } from "./i18n/index.js";
 import { esc, exImageUrls, showBanner } from "./ui.js";
 import { checkFile, getMedia, saveMedia } from "./media.js";
@@ -14,7 +14,7 @@ import { recentIds, searchExercises } from "./planbuild.js";
 // opts.muscles: the workout's muscle groups; by default only exercises whose primary is one of them are listed.
 // opts.bodyweight: start with the Bodyweight filter on (a "No equipment" workout). The button turns it off and on; ticked picks stay ticked.
 export function pickerExercises(all, muscles, showAll, bodyweightOnly = false) {
-  const pool = bodyweightOnly ? all.filter(isBodyweight) : all;
+  const pool = bodyweightOnly ? all.filter((e) => homeOk(e, bodyweightOnly === "home")) : all;
   if (showAll || !muscles?.length) return pool;
   const standIn = bodyweightOnly ? new Set(muscles.flatMap((m) => BW_STAND_IN[m] ?? [])) : new Set();
   return pool.filter((e) => muscles.includes(e.primary) || standIn.has(e.id));
@@ -120,7 +120,7 @@ export function openPicker(ctx, onPick, { exclude = new Set(), muscles = [], tit
     const q = search.value.trim();
     const custom = new Set(ctx.state.customExercises.map((c) => c.id));
     const every = [...ctx.library, ...ctx.state.customExercises];
-    const pool = bw ? every.filter(isBodyweight) : every;
+    const pool = bw ? every.filter((e) => homeOk(e, bodyweight === "home")) : every;
     // A typed search looks at every exercise; the ones in this workout's muscles come first.
     const inDay = pickerExercises(every, muscles, showAll, bw);
     const dayIds = new Set(inDay.map((e) => e.id));

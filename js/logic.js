@@ -90,6 +90,19 @@ export const BW_STAND_IN = { Biceps: ["chin-up", "inverted-row", "towel-row", "r
 
 export const isBodyweight = (e) => !!e && !BW_OUT.has(e.id) && (e.equipment === "body only" || BW_IN.has(e.id));
 
+// Home weights: a "No equipment" workout may also use free weights you can improvise at home (bottles, a backpack, a rice bag).
+// ponytail: every dumbbell/kettlebell move counts, some need a bench; add a per-exercise "needs bench" tag if that bites.
+export const homeOk = (e, homeWeights) => isBodyweight(e) || (!!homeWeights && ["dumbbell", "kettlebells"].includes(e?.equipment));
+// The one value screens pass around for a workout: false (gym), true (No equipment), "home" (No equipment + Home weights).
+// Plan chips: Home weights needs No equipment, so each switch drags the other along.
+export function toggleNoEquip(w) {
+  if (w.noEquipment === true) { delete w.noEquipment; delete w.homeWeights; } else w.noEquipment = true;
+}
+export function toggleHomeWeights(w) {
+  if (w.homeWeights === true) delete w.homeWeights; else { w.homeWeights = true; w.noEquipment = true; }
+}
+export const bwMode = (w) => (w?.noEquipment === true ? (w.homeWeights === true ? "home" : true) : false);
+
 export function alternatives(
   current,
   all,
@@ -137,7 +150,7 @@ export function alternatives(
     .filter((x) => x.f <= maxFit || x.u > 0)
     .sort(
       (a, b) =>
-        (bodyweightFirst ? +isBodyweight(b.e) - +isBodyweight(a.e) : 0) ||
+        (bodyweightFirst ? +homeOk(b.e, bodyweightFirst === "home") - +homeOk(a.e, bodyweightFirst === "home") : 0) ||
         b.u - a.u ||
         a.f - b.f ||
         a.r[0] - b.r[0] ||

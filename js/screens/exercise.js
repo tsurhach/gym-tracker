@@ -12,6 +12,7 @@ import {
   plateRule,
   plateText,
   validSet,
+  bwMode,
 } from "../logic.js";
 import { fmtDate, t, exTwo, exName } from "../i18n/index.js";
 import {
@@ -369,7 +370,7 @@ export function render(root, ctx) {
     const s = entry.sets[i];
     if (act === "swap") {
       ctx.save({ render: false });
-      return openSwap(ctx, entry, undefined, state.workouts.find((x) => x.id === state.active?.workoutId)?.noEquipment === true);
+      return openSwap(ctx, entry, undefined, bwMode(state.workouts.find((x) => x.id === state.active?.workoutId)));
     }
     if (act === "photos") {
       state.settings.showPhotos = !state.settings.showPhotos;

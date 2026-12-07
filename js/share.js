@@ -89,7 +89,7 @@ export function buildView(
   const workouts = plan
     ? state.workouts.map((w) => ({
         ...pick(w, ["id", "name", "muscles"]),
-        ...(w.noEquipment === true ? { noEquipment: true } : {}),
+        ...(w.noEquipment === true ? { noEquipment: true, ...(w.homeWeights === true ? { homeWeights: true } : {}) } : {}),
         items: w.items.map((it) =>
           pick(it, ["exerciseId", "sets", "repMin", "repMax", "step"]),
         ),
@@ -145,7 +145,7 @@ export function cleanView(v) {
       id: String(w?.id),
       name: String(w?.name ?? ""),
       muscles: arr(w?.muscles).map(String),
-      ...(w?.noEquipment === true ? { noEquipment: true } : {}),
+      ...(w?.noEquipment === true ? { noEquipment: true, ...(w.homeWeights === true ? { homeWeights: true } : {}) } : {}),
       items: arr(w?.items).map((it) => ({ exerciseId: String(it?.exerciseId), sets: n0(it?.sets), repMin: n0(it?.repMin), repMax: n0(it?.repMax), step: n0(it?.step) })),
     }));
   if (o.bodyWeights) out.bodyWeights = arr(o.bodyWeights).map((w) => ({ id: String(w?.id), date: String(w?.date ?? ""), kg: n0(w?.kg) }));
@@ -222,6 +222,7 @@ function dayCopy(view, d, state, has, cx) {
   const r = make(view, state, d.name, rows, cx, has, false);
   if (r.workout) r.workout.muscles = arr(d.muscles).filter((m) => MUSCLES.includes(m)).slice(0, 8);
   if (r.workout && d.noEquipment === true) r.workout.noEquipment = true;
+  if (r.workout && d.noEquipment === true && d.homeWeights === true) r.workout.homeWeights = true;
   return r;
 }
 // A finished workout becomes a plan day: its exercises in order, sets = sets done, reps from the reps done.

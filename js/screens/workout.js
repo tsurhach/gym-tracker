@@ -1,4 +1,4 @@
-import { advice, exerciseHistory, fmtTime, minHtml } from "../logic.js";
+import { advice, bwMode, exerciseHistory, fmtTime, minHtml } from "../logic.js";
 import { ltr, ltrText, t, exTwo } from "../i18n/index.js";
 import { addEntry, finishSession, newItem } from "../session.js";
 import { groupItems, supersetsOf } from "../planbuild.js";
@@ -117,7 +117,7 @@ export function render(root, ctx) {
         {
           exclude: new Set(a.entries.map((e) => e.exerciseId)),
           muscles: state.workouts.find((x) => x.id === state.active?.workoutId)?.muscles,
-          bodyweight: state.workouts.find((x) => x.id === state.active?.workoutId)?.noEquipment === true,
+          bodyweight: bwMode(state.workouts.find((x) => x.id === state.active?.workoutId)),
         },
       );
       return;
