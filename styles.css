@@ -835,16 +835,11 @@ a.btn-primary {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: 2.4s ease-in-out infinite;
 }
 /* Drawings are never cropped. The PNG ones are black on white, so flip them for the dark theme. */
 .photo .a,
 .photo .b {
   object-fit: contain;
-}
-.photo.still .a {
-  animation: none;
-  opacity: 1;
 }
 .photo-hint {
   margin: calc(-1 * var(--gap) + 6px) 0 var(--gap);
@@ -889,49 +884,10 @@ a.btn-primary {
 .media-ctl .btn {
   margin-bottom: 0;
 }
-.photo .a {
-  animation-name: flip-a;
-}
+/* Frame 2 is never shown itself: it only loads. Once both have loaded, armPhotos swaps frame 1's file
+   (owner chose this "D" look on the iPhone test page, 7 Dec: it reads as movement, not a fade). */
 .photo .b {
-  opacity: 0;
-  animation-name: flip-b;
-}
-/* Until both drawings are decoded (.ready): show the first one still, no fade. */
-.photo:not(.ready) .a,
-.photo:not(.ready) .b {
-  animation: none;
-}
-.photo:not(.ready) .a {
-  opacity: 1;
-}
-.photo img {
-  will-change: opacity;
-}
-@keyframes flip-a {
-  0%,
-  45% {
-    opacity: 1;
-  }
-  55%,
-  95% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes flip-b {
-  0%,
-  45% {
-    opacity: 0;
-  }
-  55%,
-  95% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
+  display: none;
 }
 .last-sets {
   font-size: var(--fs-xl);
@@ -1068,16 +1024,6 @@ a.btn-primary {
   .sheet,
   #banner {
     animation: none;
-  }
-  .photo .a,
-  .photo .b {
-    animation: none;
-  }
-  .photo .a {
-    opacity: 1;
-  }
-  .photo .b {
-    opacity: 0;
   }
   .set.shake {
     animation: none;

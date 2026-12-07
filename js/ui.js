@@ -40,8 +40,9 @@ export function photoHtml(ex) {
   return `<div class="photo${urls.length === 1 ? " still" : ""}">${imgs}</div>${hint}`;
 }
 
-// The cross-fade starts only once both drawings have loaded, however late: a fade started against a frame
-// that is still downloading shows a blank picture. Until then frame 1 stays still. A drawing that errors
+// Movement: once both drawings have loaded, however late, the one visible picture swaps its file between
+// frame 1 and frame 2 every 1.2 s (frame 2's own <img> is never shown, so iPhone never has a hidden drawing to
+// drop: owner, 6 Dec "the second picture isn't loading"). Until then frame 1 stays still. No swap with Reduce Motion. A drawing that errors
 // (retried after 2 s) or has not loaded after 8 s is requested again as the same URL plus ?r=<n>, up to 3
 // times, 8 s apart; the service worker ignores the query. The retries stop when the box leaves the page.
 // Not img.decode(): WebKit never settles it for SVG (bug 198527).
@@ -63,7 +64,18 @@ export function armPhotos(root) {
             img.addEventListener("error", () => (clearTimeout(timer), (timer = setTimeout(retry, 2000))));
             timer = setTimeout(retry, 8000);
           });
-    Promise.all([...box.querySelectorAll("img")].map(loaded)).then(() => box.classList.add("ready"));
+    const [a, b] = box.querySelectorAll("img");
+    Promise.all([a, b].map(loaded)).then(() => {
+      box.classList.add("ready");
+      if (globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+      const files = [a.src, b.src];
+      let k = 0;
+      const iv = setInterval(() => {
+        if (box.isConnected === false) return clearInterval(iv);
+        a.src = files[(k = 1 - k)];
+      }, 1200);
+      iv?.unref?.();
+    });
   }
 }
 

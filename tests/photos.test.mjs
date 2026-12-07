@@ -148,3 +148,21 @@ test("a picture that was loaded again keeps its colours: no CSS selector ends th
   assert.match(css, /\.photo img\[src\*="\.svg"\]/);
   assert.match(css, /\.photo img\[src\*="\.png"\]/);
 });
+
+// Owner, 7 Dec, after the iPhone test page: "probably D is the best ... it doesnt seem like the pictures switch but
+// rather that there is movment". One visible picture swaps its file; frame 2's own <img> is never shown.
+test("armPhotos: once both load, the one visible picture swaps between frame 1 and frame 2 every 1.2 s", async (t) => {
+  t.mock.timers.enable({ apis: ["setInterval"] });
+  const [a, b] = [fakeImg(true), fakeImg(true)];
+  a.src = "x/0.svg";
+  b.src = "x/1.svg";
+  const { box, root } = fakeRoot([a, b]);
+  armPhotos(root);
+  await tick();
+  assert.equal(box.ready, true);
+  t.mock.timers.tick(1200);
+  assert.equal(a.src, "x/1.svg");
+  t.mock.timers.tick(1200);
+  assert.equal(a.src, "x/0.svg");
+  assert.match(readFileSync(new URL("../styles.css", import.meta.url), "utf8"), /\.photo \.b \{\s*display: none;/);
+});
