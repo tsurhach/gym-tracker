@@ -178,6 +178,8 @@ Object.freeze(LEGACY_ALIASES);
 // re-links an existing custom exercise spelled exactly like it (see looseMatch), so nothing else needs keeping in sync.
 // Only the same movement on the same equipment belongs here; when in doubt, leave it out.
 const MORE_ALIASES = {
+  "overhead-cable-curl": ["high cable curl"],
+  "cable-rear-delt-fly": ["bent over cable lateral raise", "seated cable rear lateral raise"],
   "close-grip-front-lat-pulldown": [
     "close grip lat pulldown",
     "close grip pulldown",
@@ -260,7 +262,9 @@ const MORE_ALIASES = {
   "cable-rope-overhead-triceps-extension": [
     "cable overhead triceps extension",
     "rope overhead triceps extension",
+    "kneeling cable triceps extension",
   ],
+  "v-bar-cable-overhead-triceps-extension": ["v bar overhead triceps extension", "overhead cable extension with v bar"],
   "bench-dips": ["bench tricep dip"],
   "dumbbell-one-arm-triceps-extension": ["single arm dumbbell triceps extension"],
   crunch: ["abdominal crunch", "ab crunch"],
