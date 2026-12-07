@@ -47,7 +47,14 @@ Updated 2026-12-06. Start here in a new session. Read `CLAUDE.md` (9 working rul
 - **Home weights (RELEASED 7 Dec sw.js 6f0a49fca7eb, NOT checked on iPhone):** owner 7 Dec: "Add an option for non-gym-workout, aka at home, to still add weights that are from home". Per-workout `homeWeights: true` (needs noEquipment; toggles drag each other). homeOk() = bodyweight + dumbbell/kettlebell (ponytail: some need a bench). Plan + setup chips, hint "water bottles, a backpack or a bag of rice", picker/swaps/proposals, share + plan file + AI prompt carry it. Test tests/home-weights.test.mjs; screenshot docs/home-weights.png.
 - **Setup "I train at home" (RELEASED 7 Dec sw.js 6f0a49fca7eb, NOT checked on iPhone):** step 3 has a No equipment chip per workout; proposed exercises for that workout are bodyweight only (Biceps gets none), workout gets noEquipment. Test tests/setup-home.test.mjs; EN+HE hint.
 
-## Owner request 6 Dec: 2 pictures for every moving exercise
+## 7 Dec, owner at the gym again (testing 6f0a49fca7eb; home check owed) — done meanwhile
+
+- picture-test.html removed from the live site (404 confirmed).
+- **Female pictures research:** docs/female-pictures-research.md. No free female line-art set exists in any of our sources (Everkinetic, Workout Guide, Open Exercise Art all one male model). Options: Workout Labs paid (~$1,200/yr or $3,500+ one-off, cartoon style, partial female coverage) or an illustrator. Nothing built; owner decides.
+- **Workout with a friend research:** docs/friend-workout-research.md. A web app cannot start/join a Spotify Jam (no API). Smallest option: "Workout together" button that opens Spotify, host pastes the Jam link, friend gets it via existing People/sync. Not checked: whether a Spotify link opens the Spotify app from the Home Screen app. Nothing built.
+- Leg raise choice for the machine/cable branch: owner will review after the workout.
+
+
 
 Branch worktree-agent-ae25ed5d6db020d85 (NOT published): machine/cable batch (15 + 4 aliases) + 055889c real WG pairs for donkey-kick, inchworm, high-knees, typewriter-push-up. 42 moving exercises still have 1 picture: WG has no usable pair (near-identical, mixed style, wrong equipment) or no source at all (muscle-up, ninety-degree-push-up, one-arm-push-up, ring-dip, hamstring-bridge, decline-crunch, incline-cable-triceps-extension). Holds (9 timed) stay 1 picture. Hand-made sample flat-bench-leg-raise (1599b1f, leg rotated about the hem): owner round 1 "good apart from: should be flat and straight from the hips, looks bent at the knees". Round 2 failed (hem geometry; nothing committed). **PARKED by rule 6** — no third try without owner "try again". The method only suits one-joint moves; did not scale. Was: owner decides: hand-made second frame from the still (1 sample first, Opus checks; past attempts were mixed, rule 6) vs keep 1 picture.
 
