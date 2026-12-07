@@ -487,6 +487,38 @@ export function muscleTally(sessions, now) {
   return tally;
 }
 
+// Same as muscleTally but for the current calendar week (week start = firstDayOf), so the Muscles bars match weekMuscles().
+export function muscleTallyWeek(sessions, now, first = 1) {
+  const wk = localDate(weekStartOf(now, first));
+  return muscleTally(
+    sessions.filter((s) => localDate(weekStartOf(s.startedAt, first)) === wk),
+    -Infinity,
+  );
+}
+
+// The Muscles-tab week row: 7 days from the week start, each
+// { date "YYYY-MM-DD", dow, isToday, state: "trained" | "missed" | "planned" | "rest", workout (name or null), muscles [primary of done sets] }.
+// missed = planned day in the past with no session. Planned = today/future with a plan. No plan and no session = rest.
+export function weekMuscles(sessions, schedule, workouts, now, settings) {
+  const raw = schedule?.days;
+  const plan = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  const ws = Array.isArray(workouts) ? workouts : [];
+  const today = localDate(new Date(now));
+  const d = weekStartOf(now, firstDayOf(settings));
+  return Array.from({ length: 7 }, () => {
+    const date = localDate(d);
+    const dow = d.getDay();
+    d.setDate(d.getDate() + 1);
+    const did = sessions.filter((s) => localDate(new Date(s.startedAt)) === date);
+    const muscles = [...new Set(did.flatMap((s) => s.entries.filter((e) => e.sets.some((x) => x.done)).map((e) => e.primary)))].filter((m) => MUSCLES.includes(m));
+    const planned = Object.hasOwn(plan, dow) && /^[0-6]$/.test(String(dow));
+    const w = ws.find((x) => x.id === plan[dow]) ?? (planned && date >= today ? ws.find((x) => x.id === nextWorkoutId(ws, sessions)) : undefined);
+    const state = did.length ? "trained" : !planned ? "rest" : date < today ? "missed" : "planned";
+    const name = did.length ? did[0].workoutName ?? null : w?.name ?? null;
+    return { date, dow, isToday: date === today, state, workout: name, muscles };
+  });
+}
+
 // ---- Plate calculator (kg, pairs, unlimited count; whole grams so sums stay exact) ----
 export const PLATE_SIZES = [25, 20, 15, 10, 5, 2.5, 1.25];
 
