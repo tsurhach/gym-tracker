@@ -1,5 +1,5 @@
 import { MUSCLES } from "./constants.js";
-import { isBodyweight, muscleName } from "./logic.js";
+import { BW_STAND_IN, isBodyweight, muscleName } from "./logic.js";
 import { exTwo, t } from "./i18n/index.js";
 import { esc, exImageUrls, showBanner } from "./ui.js";
 import { checkFile, getMedia, saveMedia } from "./media.js";
@@ -15,7 +15,9 @@ import { recentIds, searchExercises } from "./planbuild.js";
 // opts.bodyweight: start with the Bodyweight filter on (a "No equipment" workout). The button turns it off and on; ticked picks stay ticked.
 export function pickerExercises(all, muscles, showAll, bodyweightOnly = false) {
   const pool = bodyweightOnly ? all.filter(isBodyweight) : all;
-  return showAll || !muscles?.length ? pool : pool.filter((e) => muscles.includes(e.primary));
+  if (showAll || !muscles?.length) return pool;
+  const standIn = bodyweightOnly ? new Set(muscles.flatMap((m) => BW_STAND_IN[m] ?? [])) : new Set();
+  return pool.filter((e) => muscles.includes(e.primary) || standIn.has(e.id));
 }
 
 export function openPicker(ctx, onPick, { exclude = new Set(), muscles = [], title = t("picker.addExercise"), multi = false, bodyweight = false } = {}) {

@@ -1,7 +1,7 @@
 import { MUSCLES, MAJOR_MUSCLES } from "./constants.js";
 import { newItem } from "./session.js";
 import { t } from "./i18n/index.js";
-import { isBodyweight } from "./logic.js";
+import { BW_STAND_IN, isBodyweight } from "./logic.js";
 
 export const PRESETS = [
   {
@@ -90,13 +90,15 @@ function countFor(m, n) {
   return MINOR_SOLO.includes(m) && n > 1 ? 1 : 2;
 }
 
-// noEquip: bodyweight exercises only (a muscle with none, like Biceps, gets nothing).
+// noEquip: bodyweight exercises only; a muscle with none of its own (Biceps) gets its BW_STAND_IN moves.
 export function proposeItems(muscles, library, goalKey, noEquip = false) {
   if (noEquip) library = library.filter(isBodyweight);
   const seen = new Set();
   const items = [];
   for (const m of muscles) {
-    for (const ex of library.filter((e) => e.primary === m).slice(0, countFor(m, muscles.length))) {
+    let own = library.filter((e) => e.primary === m);
+    if (noEquip && !own.length) own = (BW_STAND_IN[m] ?? []).map((id) => library.find((e) => e.id === id)).filter((e) => e && !seen.has(e.id));
+    for (const ex of own.slice(0, countFor(m, muscles.length))) {
       if (seen.has(ex.id)) continue;
       seen.add(ex.id);
       items.push(newItem(ex.id, goalKey, ex));

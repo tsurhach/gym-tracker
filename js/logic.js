@@ -85,6 +85,9 @@ export const pairKey = (a, b) => [a, b].sort().join("|");
 // weight, plus a few "other" ones that are only a bar, bench or straps. Custom exercises have no equipment choice: never bodyweight.
 const BW_OUT = new Set(["weighted-pull-up", "weighted-triceps-dip"]); // "body only" in the data, but done with a weight
 const BW_IN = new Set(["chest-dip", "captains-chair-leg-raise", "trx-push-up", "trx-row", "towel-pull-up", "towel-row", "lying-hamstring-walkout", "seated-knee-tuck", "dragon-flag", "ring-row", "ring-dip", "towel-hamstring-curl"]);
+// A muscle with no bodyweight exercise of its own: these bodyweight moves train it hard as a secondary (owner, 7 Dec).
+export const BW_STAND_IN = { Biceps: ["chin-up", "inverted-row", "towel-row", "ring-row", "trx-row"] };
+
 export const isBodyweight = (e) => !!e && !BW_OUT.has(e.id) && (e.equipment === "body only" || BW_IN.has(e.id));
 
 export function alternatives(

@@ -30,3 +30,21 @@ test("setup step 3 shows a No equipment chip on each workout", () => {
   assert.match(src, /data-noequip/);
   assert.match(src, /plan\.w\.noequip/);
 });
+
+// Owner, 7 Dec: "The no biceps for no equipment is problematic we need a solution".
+test("every muscle gets bodyweight exercises in a No equipment workout, Biceps included", async () => {
+  const { MUSCLES } = await import("../js/constants.js");
+  for (const m of MUSCLES) {
+    const [w] = buildPlan([{ name: "Home", muscles: [m], noEquipment: true }], lib, "muscle");
+    assert.ok(w.items.length >= 1, `${m} got nothing`);
+    for (const it of w.items) assert.ok(isBodyweight(byId.get(it.exerciseId)), it.exerciseId);
+  }
+  const [arms] = buildPlan([{ name: "Arms", muscles: ["Biceps"], noEquipment: true }], lib, "muscle");
+  assert.equal(arms.items[0].exerciseId, "chin-up");
+});
+
+test("Bodyweight filter on a Biceps workout lists the biceps stand-ins when adding exercises", async () => {
+  const { pickerExercises } = await import("../js/picker.js");
+  const ids = pickerExercises(lib, ["Biceps"], false, true).map((e) => e.id);
+  assert.ok(ids.includes("chin-up") && ids.includes("inverted-row"), ids.join(","));
+});
