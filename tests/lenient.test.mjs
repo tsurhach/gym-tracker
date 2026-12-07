@@ -329,7 +329,7 @@ test("prompt: convert mode is robust for long files; field-name reminder", () =>
     assert.ok(
       t.indexOf("copy the field names exactly") < t.indexOf("FORMAT (example"),
     );
-    assert.ok(t.length < 10000, String(t.length));
+    assert.ok(t.length < 11000 /* grows with the library; 334 exercises = ~10070 */, String(t.length));
   }
 });
 

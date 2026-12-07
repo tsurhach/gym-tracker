@@ -467,7 +467,7 @@ test("buildAiPrompt: both modes, request, format, all names, size", () => {
     assert.ok(t.includes("Zercher Carry"));
     for (const m of MUSCLES) assert.ok(t.includes(m));
     assert.ok(/strength, muscle, endurance/.test(t));
-    assert.ok(t.length < 10000, `${mode} ${t.length}`);
+    assert.ok(t.length < 11000 /* grows with the library; 334 exercises = ~10070 */, `${mode} ${t.length}`);
     console.log(`prompt ${mode}: ${t.length} chars`);
   }
   assert.match(buildAiPrompt({ library: lib, mode: "convert" }), /faithful/i);
