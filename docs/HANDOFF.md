@@ -55,6 +55,8 @@ Updated 2026-12-07. Start here in a new session. Read `CLAUDE.md` (9 working rul
 - **Workout together (main 1f62f91, 1026a20, NOT published):** owner 7 Dec "workout together option is best for now, later seeing your friends workout (with their permission)". Workout screen button -> sheet: Open Spotify, paste Jam link (only open.spotify.com / spotify.link; kept in active.jam, dropped on finish), Send link (share sheet, else copy). js/jamsheet.js, tests/workout-together.test.mjs, docs/workout-together.png. Share, copy and Spotify app hand-off NOT checked on iPhone. Female pictures: owner "leave for now"; if ever drawn, one method so all match.
 - Leg raise choice for the machine/cable branch: owner will review after the workout.
 
+## iPhone home check CONFIRMED 7 Dec (owner: "about the older checks- all fine"): weekly row, No equipment Biceps stand-ins, Home weights (6f0a49fca7eb); sheets close by tapping outside, normal workout, Workout together Spotify/share/link filter (0e6885513fb5). Android items still NOT checked (no Android phone). c2eebcc44017 home check (Biceps chip, V-bar, leg raise, Smith, pictures count) still owed.
+
 ## RELEASED 7 Dec, sw.js 0e6885513fb5: Workout together + Android (NOT checked on iPhone or any Android phone)
 
 - Workout together (above).
