@@ -2,7 +2,7 @@ import { appearanceOf, createStore } from "./store.js";
 import { libraryView, noteGoal } from "./logic.js";
 import { fixTimedPlans, linkCustomsToLibrary } from "./migrate.js";
 import { allMediaKeys } from "./media.js";
-import { confirmSheet, esc, preloadPictures, showBanner } from "./ui.js";
+import { armBackClose, confirmSheet, esc, preloadPictures, showBanner } from "./ui.js";
 import * as setup from "./screens/setup.js";
 import * as plan from "./screens/plan.js";
 import * as settings from "./screens/settingstab.js";
@@ -298,6 +298,7 @@ async function main() {
     else go();
   }
   window.addEventListener("hashchange", render);
+  armBackClose();
   render();
   // A workout is already running (app reopened): make sure its pictures are on the phone.
   if (ctx.state.active && ctx.state.settings.showPhotos !== false) preloadPictures(ctx.state.active.entries.map((e) => e.exerciseId), ctx.lookup);

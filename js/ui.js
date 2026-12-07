@@ -185,3 +185,29 @@ export function confirmSheet(
     no.focus();
   });
 }
+
+// Android Back (gesture or button) closes an open sheet or picker instead of leaving the screen behind it.
+// Opening one adds a history step on the same URL; Back pops it and sends Escape, which every sheet closes on.
+// A sheet closed by tapping removes its step again, unless the app moved to another screen meanwhile.
+// iPhone Home Screen apps have no Back, so nothing changes there.
+const SHEET = "body > .scrim, body > .overlay";
+export function armBackClose(win = window, doc = document) {
+  let openedAt = null;
+  new win.MutationObserver(() => {
+    const open = !!doc.querySelector(SHEET);
+    if (open && openedAt === null) {
+      openedAt = win.location.href;
+      win.history.pushState({ sheet: 1 }, "");
+    } else if (!open && openedAt !== null) {
+      const same = win.location.href === openedAt && win.history.state?.sheet;
+      openedAt = null;
+      if (same) win.history.back();
+    }
+  }).observe(doc.body, { childList: true });
+  win.addEventListener("popstate", () => {
+    if (openedAt !== null && doc.querySelector(SHEET)) {
+      openedAt = null; // this Back already removed the step
+      doc.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    }
+  });
+}
