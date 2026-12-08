@@ -89,7 +89,7 @@ Add a 5th bottom tab "Settings" (Today, History, Muscles, Plan, Settings). Plan 
 2. **Chime: done.** Owner checked 4 Dec, earphones out: ringer on = chime, silent switch on = no chime (iPhone mutes web sounds on silent; expected).
 3. **Rename to "Workout Tracker"** (owner idea 4 Dec, now that bodyweight moves are coming). Name approved 4 Dec; released 4 Dec (sw.js fd5c6c8978a7); owner checked the Hebrew tour: it says "האפליקציה", not the name, and he wants it kept that way (my check line 4 was wrong, written without reading he/tour.js). Other lines NOT confirmed on iPhone yet. Calendar name (server/src/calendar.js X-WR-CALNAME + cal.offAsk/help text) left as Gym Tracker: needs a Worker deploy, ask first. Change display text only (index.html title + apple-mobile-web-app-title, manifest name/short_name, tour/backup/people strings). Keep: the URL, passkey rp name and the hidden "Gym Tracker" username in sync.js (Passwords matches on it), backup detection must still accept old files. Home Screen label likely keeps the old name (NOT checked on iPhone); never tell him to re-add the app.
 4. **Already built (handoff used to call them "not started"):** calendar subscription (Settings > Weekly schedule > Calendar), opt-in sync with Face ID + sharing with coach/friends (Settings > Sync and sign-in, People), body-weight advice, stuck advice, rest per exercise, note per exercise.
-5. **Not built, from the research** (`docs/superpowers/plans/2026-11-17-research-ideas.md`): ask iPhone to keep the data (`navigator.storage.persist`), warm-up line, import history from Strong/Hevy.
+5. **From the research** (`docs/superpowers/plans/2026-11-17-research-ideas.md`): keep-the-data request is ALREADY BUILT (js/app.js startup, `navigator.storage.persist`, since d57726f 16 Nov). Warm-up line: design in the research plan section 6; build only if the owner does warm-up sets (asked 8 Dec). Import from Strong/Hevy: plan in docs/import-strong-hevy-plan.md (8 Dec night), not built.
 
 ## How the owner wants work done
 
@@ -132,6 +132,8 @@ Add a 5th bottom tab "Settings" (Today, History, Muscles, Plan, Settings). Plan 
 
 ## Housekeeping
 
+- 8 Dec night: merged worktrees ae25ed5d6db020d85 and afa2d61546982a4dd and their branches deleted. 4 EMPTY folders under .claude/worktrees (a1c4…, ac3c…, aef2…, afa2…) stay: Windows refuses to delete them (locked), harmless.
+- Hebrew weekly row: two-word muscle names (ירך אחורית) wrap to 2 lines in a day cell; left as is (owner confirmed the row looks fine; fitting needs text below 9px).
 - Remaining worktrees, kept on the owner's request on 3 Dec:
   - `.claude/worktrees/agent-ab98e777022413439`: the rejected generated outline drawings, unpublished.
   - `.worktrees/hebrew`: 2 scratch review pages only.
