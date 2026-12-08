@@ -137,6 +137,10 @@ export function render(root, ctx) {
         <input type="checkbox" data-field="bodyAdvice"${settings.bodyAdvice === false ? "" : " checked"} />
       </label>
       <p class="muted small">${tr("plan.set.bodyadvice.sub")}</p>
+      <label class="setting">${tr("plan.set.warmups")}
+        <input type="checkbox" data-field="warmups"${settings.warmups === true ? " checked" : ""} />
+      </label>
+      <p class="muted small">${tr("plan.set.warmups.sub")}</p>
       <label class="setting">${tr("plan.set.stuck")}
         <input type="checkbox" data-field="stuckNote"${settings.stuckNote === false ? "" : " checked"} />
       </label>
@@ -327,7 +331,7 @@ export function render(root, ctx) {
     if (!field) return;
 
     if (field === "showPhotos") settings.showPhotos = t.checked;
-    else if (field === "bodyAdvice" || field === "stuckNote")
+    else if (field === "bodyAdvice" || field === "stuckNote" || field === "warmups")
       settings[field] = t.checked;
     else if (field === "plate")
       settings.plates = PLATE_SIZES.filter((k) =>

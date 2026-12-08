@@ -958,6 +958,21 @@ a.btn-primary {
   color: var(--muted);
   text-align: center;
 }
+.set-n.warm {
+  color: var(--warning);
+  font-weight: 700;
+}
+.warm-note {
+  margin: -2px 0 6px;
+}
+.btn.dashed {
+  background: transparent;
+  border-style: dashed;
+  color: var(--muted);
+}
+.warm-opt {
+  margin-bottom: 4px;
+}
 .confirm {
   width: 48px;
   height: 48px;

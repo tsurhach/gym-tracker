@@ -20,10 +20,11 @@ export function summary(ses, sessions, timedOf = () => false) {
   let volume = 0;
   const bests = [];
   for (const en of ses.entries) {
-    sets += en.sets.length;
-    if (!timedOf(en.exerciseId)) volume += en.sets.reduce((n, s) => n + s.weight * s.reps, 0);
+    const work = en.sets.filter((s) => !s.warm); // warm-up sets are not counted
+    sets += work.length;
+    if (!timedOf(en.exerciseId)) volume += work.reduce((n, s) => n + s.weight * s.reps, 0);
     const past = earlier(sessions, ses, en.exerciseId);
-    const top = en.sets
+    const top = work
       .filter((s) => isPersonalBest(past, s))
       .sort((a, b) => b.weight - a.weight || b.reps - a.reps)[0];
     if (top) bests.push({ name: exName(en.exerciseId, en.name), weight: top.weight, reps: timedOf(en.exerciseId) ? fmtTime(top.reps) : top.reps });
@@ -166,7 +167,7 @@ function listHtml(state, ctx) {
   const rows = exerciseRows(state.sessions, timedOf(ctx));
   return `${trendHtml(state.sessions)}${sessions
     .map((s) => {
-      const sets = s.entries.reduce((n, e) => n + e.sets.length, 0);
+      const sets = s.entries.reduce((n, e) => n + e.sets.filter((x) => !x.warm).length, 0);
       return `<a class="card block" href="#/history/${encodeURIComponent(s.id)}">
         <div class="row"><b class="grow ex-name">${esc(s.workoutName)}</b><span class="muted nowrap">${esc(fmtDate(s.startedAt))}</span></div>
         <div class="muted small">${t("history.rowLine", { ex: t("history.exercises", { n: s.entries.length }), sets: t("history.sets", { n: sets }), min: minHtml(durationMin(s)) })}</div>${rateLine(s.rating)}
@@ -255,13 +256,13 @@ if (typeof window !== "undefined") {
   });
 }
 
-function setRow(s, e, i, past, timed) {
+function setRow(s, e, i, past, timed, n = i + 1) {
   return `<div class="set hist done" data-e="${e}" data-i="${i}"${timed ? ' data-timed="1"' : ""}>
-    <span class="set-n">${i + 1}</span>
+    <span class="set-n${s.warm ? " warm" : ""}">${s.warm ? t("exercise.warmMark") : n}</span>
     <input data-f="weight" inputmode="decimal" enterkeyhint="next" placeholder="${t("exercise.kg")}" aria-label="${t("exercise.setWeight", { n: i + 1 })}" value="${esc(fmtKg(s.weight))}" />
     <input data-f="reps" inputmode="numeric" enterkeyhint="done" placeholder="${t(timed ? "exercise.timePh" : "exercise.repsPh")}" aria-label="${t(timed ? "exercise.setTime" : "exercise.setReps", { n: i + 1 })}" value="${esc(timed ? fmtTime(s.reps) : s.reps)}" />
     <button class="icon-btn" data-act="del-set" aria-label="${t("history.deleteSet", { n: i + 1 })}">✕</button>
-  </div>${isPersonalBest(past, s) ? pbHtml() : ""}`;
+  </div>${!s.warm && isPersonalBest(past, s) ? pbHtml() : ""}`;
 }
 
 // Every set of this exercise logged in workouts before ses.
@@ -297,7 +298,7 @@ function sessionScreen(root, ctx) {
       <div class="row"><a class="grow ex-name block ex-link" href="#/progress/${encodeURIComponent(en.exerciseId)}">${exTwo(en.exerciseId, en.name)}</a>${en.primary ? `<span class="tag">${esc(muscleName(en.primary))}</span>` : ""}</div>
       ${en.note ? `<p class="muted small">${esc(en.note)}</p>` : ""}
       <div class="set hist set-head muted small"><span></span><span>${t("exercise.kg")}</span><span>${t(timedOf(ctx)(en.exerciseId) ? "exercise.timeHead" : "exercise.repsHead")}</span><span></span></div>
-      ${en.sets.map((s, i) => setRow(s, e, i, earlier(ctx.state.sessions, ses, en.exerciseId), timedOf(ctx)(en.exerciseId))).join("")}
+      ${en.sets.map((s, i) => setRow(s, e, i, earlier(ctx.state.sessions, ses, en.exerciseId), timedOf(ctx)(en.exerciseId), en.sets.slice(0, i + 1).filter((x) => !x.warm).length)).join("")}
     </section>`,
       )
       .join("")}

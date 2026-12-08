@@ -41,8 +41,9 @@ export function lastSets(state, exerciseId) {
 
 function rowHtml(e, ctx) {
   const { state } = ctx;
-  const done = e.sets.filter((s) => s.done).length;
-  const total = e.sets.length;
+  const work = e.sets.filter((s) => !s.warm); // warm-up rows are not counted
+  const done = work.filter((s) => s.done).length;
+  const total = work.length;
   let status = `<span class="st st-no" aria-label="${t("workout.notStarted")}"></span>`;
   let sub;
   if (total > 0 && done === total) {
@@ -128,7 +129,7 @@ export function render(root, ctx) {
       openJam(ctx);
       return;
     }
-    const sets = a.entries.flatMap((e) => e.sets);
+    const sets = a.entries.flatMap((e) => e.sets.filter((s) => !s.warm));
     const open = sets.filter((s) => !s.done).length;
     const anyDone = sets.length - open > 0;
     let msg = null;

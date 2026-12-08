@@ -28,7 +28,7 @@ import { deleteMedia, getMedia, saveMedia } from "../media.js";
 import { itemFor, lastSets, lastText } from "./workout.js";
 import { cancelRest, startRest } from "../rest.js";
 import { openSwap } from "../swapsheet.js";
-import { afterSupersetSet, carryWeight, nextEntryId, supersetOf } from "../session.js";
+import { addWarmSet, afterSupersetSet, carryWeight, nextEntryId, setWarmup, supersetOf } from "../session.js";
 
 // Pure: a set plus the two input texts gives the updated set. A confirmed set whose
 // values are no longer valid becomes unconfirmed; weight may stay null while unconfirmed.
@@ -112,7 +112,7 @@ function paintBadges() {
     const badge = row.nextElementSibling?.matches(".pb")
       ? row.nextElementSibling
       : null;
-    const want = cur.done && isPersonalBest(past, cur);
+    const want = cur.done && !s.warm && isPersonalBest(past, cur);
     if (want && !badge) row.insertAdjacentHTML("afterend", pbHtml());
     else if (!want && badge) badge.remove();
   }
@@ -196,27 +196,37 @@ if (typeof document !== "undefined")
 
 export const pbHtml = () => `<div class="pb" role="note"><span aria-hidden="true">🏆</span> ${t("exercise.newBest")}</div>`;
 
-function setHtml(s, i, past, next, timed) {
-  return `<div class="set${s.done ? " done" : ""}${next ? " next" : ""}${timed ? " timed" : ""}" data-i="${i}">
-    <span class="set-n">${i + 1}</span>
-    <input data-f="weight" inputmode="decimal" enterkeyhint="next" placeholder="${t("exercise.kg")}" aria-label="${t("exercise.setWeight", { n: i + 1 })}" value="${esc(val(s.weight))}" />
+// n: the number shown for a working set (warm-up rows show the W mark instead and do not take a number).
+function setHtml(s, i, past, next, timed, n = i + 1) {
+  const w = !!s.warm;
+  const lab = (key, wkey) => (w ? t(wkey) : t(key, { n }));
+  return `<div class="set${s.done ? " done" : ""}${next ? " next" : ""}${timed ? " timed" : ""}${w ? " warm" : ""}" data-i="${i}">
+    <span class="set-n${w ? " warm" : ""}"${w ? ` title="${t("exercise.warmSet")}"` : ""}>${w ? t("exercise.warmMark") : n}</span>
+    <input data-f="weight" inputmode="decimal" enterkeyhint="next" placeholder="${t("exercise.kg")}" aria-label="${lab("exercise.setWeight", "exercise.warmWeight")}" value="${esc(val(s.weight))}" />
     ${timed
-      ? `<input data-f="reps" inputmode="numeric" enterkeyhint="done" placeholder="${t("exercise.timePh")}" aria-label="${t("exercise.setTime", { n: i + 1 })}" value="${esc(s.reps == null ? "" : fmtTime(s.reps))}" />
-    <button class="hold" data-act="hold" aria-label="${t("exercise.holdStart", { n: i + 1 })}">▶</button>`
-      : `<input data-f="reps" inputmode="numeric" enterkeyhint="done" placeholder="${t("exercise.repsPh")}" aria-label="${t("exercise.setReps", { n: i + 1 })}" value="${esc(s.reps ?? "")}" />`}
-    <button class="confirm" data-act="confirm" aria-pressed="${!!s.done}" aria-label="${s.done ? t("exercise.unconfirmSet", { n: i + 1 }) : t("exercise.confirmSet", { n: i + 1 })}">✓</button>
-    <button class="icon-btn" data-act="remove" aria-label="${t("exercise.removeSet", { n: i + 1 })}">✕</button>
-  </div>${s.done && isPersonalBest(past, s) ? pbHtml() : ""}`;
+      ? `<input data-f="reps" inputmode="numeric" enterkeyhint="done" placeholder="${t("exercise.timePh")}" aria-label="${t("exercise.setTime", { n })}" value="${esc(s.reps == null ? "" : fmtTime(s.reps))}" />
+    <button class="hold" data-act="hold" aria-label="${t("exercise.holdStart", { n })}">▶</button>`
+      : `<input data-f="reps" inputmode="numeric" enterkeyhint="done" placeholder="${t("exercise.repsPh")}" aria-label="${lab("exercise.setReps", "exercise.warmReps")}" value="${esc(s.reps ?? "")}" />`}
+    <button class="confirm" data-act="confirm" aria-pressed="${!!s.done}" aria-label="${s.done ? lab("exercise.unconfirmSet", "exercise.unconfirmWarm") : lab("exercise.confirmSet", "exercise.confirmWarm")}">✓</button>
+    <button class="icon-btn" data-act="remove" aria-label="${lab("exercise.removeSet", "exercise.removeWarm")}">✕</button>
+  </div>${s.done && !w && isPersonalBest(past, s) ? pbHtml() : ""}`;
 }
 
 // Only this section is redrawn when sets change, so the photo is never touched.
-const setsInner = (
-  entry,
-  past,
-  timed,
-) => `<div class="set set-head muted small${timed ? " timed" : ""}"><span></span><span>${t("exercise.kg")}</span><span>${t(timed ? "exercise.timeHead" : "exercise.repsHead")}</span>${timed ? "<span></span>" : ""}<span></span><span></span></div>
-      ${entry.sets.map((s, i) => setHtml(s, i, past, i === entry.sets.findIndex((x) => !x.done), timed)).join("")}
-      <button class="btn" data-act="add" style="margin:8px 0 0">${t("exercise.addSet")}</button>`;
+const setsInner = (entry, past, timed) => {
+  const lastWarm = entry.sets.map((x) => !!x.warm).lastIndexOf(true);
+  const firstOpen = entry.sets.findIndex((x) => !x.done);
+  let n = 0;
+  const rows = entry.sets
+    .map((s, i) => setHtml(s, i, past, i === firstOpen, timed, s.warm ? 0 : ++n) + (i === lastWarm ? `<div class="muted small warm-note">${t("exercise.warmNote")}</div>` : ""))
+    .join("");
+  // Warm-up switch: today only, the plan is not touched. Not for holds (seconds).
+  const warmOpt = timed ? "" : `<label class="check warm-opt"><input type="checkbox" data-act="warm-toggle"${lastWarm >= 0 ? " checked" : ""} /> ${t("exercise.warmToggle")}</label>`;
+  return `${warmOpt}<div class="set set-head muted small${timed ? " timed" : ""}"><span></span><span>${t("exercise.kg")}</span><span>${t(timed ? "exercise.timeHead" : "exercise.repsHead")}</span>${timed ? "<span></span>" : ""}<span></span><span></span></div>
+      ${rows}
+      <button class="btn" data-act="add" style="margin:8px 0 0">${t("exercise.addSet")}</button>
+      ${timed ? "" : `<button class="btn dashed" data-act="add-warm" style="margin:8px 0 0">${t("exercise.addWarm")}</button>`}`;
+};
 
 export function render(root, ctx) {
   const { state } = ctx;
@@ -285,7 +295,8 @@ export function render(root, ctx) {
   // "Next: <exercise> ›" once every set here is ticked and another exercise still has open sets.
   function paintNext() {
     const link = root.querySelector("[data-primary]");
-    const id = entry.sets.length && entry.sets.every((s) => s.done) ? nextEntryId(a, entry.exerciseId) : null;
+    const work = entry.sets.filter((s) => !s.warm); // a skipped warm-up does not hold back "Next"
+    const id = work.length && work.every((s) => s.done) ? nextEntryId(a, entry.exerciseId) : null;
     const nx = id && a.entries.find((e) => e.exerciseId === id);
     link.innerHTML = nx ? `${t("exercise.next", { name: esc(exName(nx.exerciseId, nx.name)) })} <span class="flip">›</span>` : t("exercise.done");
     link.setAttribute("href", nx ? `#/exercise/${encodeURIComponent(id)}` : "#/workout");
@@ -301,8 +312,9 @@ export function render(root, ctx) {
     const others = g.ids
       .filter((id) => id !== entry.exerciseId)
       .map((id) => `<b>${esc(exName(id, a.entries.find((e) => e.exerciseId === id).name))}</b>`);
-    const round = Math.min(entry.sets.filter((s) => s.done).length + 1, entry.sets.length);
-    el.innerHTML = t("exercise.superset", { others: others.join(" + "), round, total: entry.sets.length });
+    const work = entry.sets.filter((s) => !s.warm);
+    const round = Math.min(work.filter((s) => s.done).length + 1, work.length);
+    el.innerHTML = t("exercise.superset", { others: others.join(" + "), round, total: work.length });
   }
   paintSs();
   // Arriving mid-workout (superset partner, "Next"): bring the next set above the rest bar.
@@ -389,8 +401,12 @@ export function render(root, ctx) {
         a.hold = { exerciseId: entry.exerciseId, i, startedAt: Date.now() }; // starting here replaces any other running hold
         cancelRest(ctx); // owner: starting a plank shuts down the rest timer, no Skip needed
       }
+    } else if (act === "warm-toggle") {
+      setWarmup(entry, entry.sets.some((x) => x.warm) ? 0 : item.warm || 1, item.step);
+    } else if (act === "add-warm") {
+      addWarmSet(entry, item.step);
     } else if (act === "add") {
-      const last = entry.sets[entry.sets.length - 1];
+      const last = [...entry.sets].reverse().find((x) => !x.warm);
       entry.sets.push(
         last
           ? { weight: last.weight, reps: last.reps, done: false }
