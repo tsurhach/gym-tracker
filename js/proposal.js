@@ -1,7 +1,7 @@
 import { MUSCLES, MAJOR_MUSCLES } from "./constants.js";
 import { newItem } from "./session.js";
 import { t } from "./i18n/index.js";
-import { BW_STAND_IN, bwMode, homeOk } from "./logic.js";
+import { BW_STAND_IN, bwMode, homeOk, isHeavy } from "./logic.js";
 
 export const PRESETS = [
   {
@@ -108,13 +108,19 @@ export function proposeItems(muscles, library, goalKey, noEquip = false) {
   return items;
 }
 
-export function buildPlan(drafts, library, goalKey) {
+// Settings switch "warm-up sets": the first heavy exercise of a workout gets 1 warm-up set (the order already puts the big lifts first).
+function warmFirst(items, library, on) {
+  const i = on ? items.findIndex((x) => isHeavy(library.find((e) => e.id === x.exerciseId))) : -1;
+  return items.map((it, k) => (k === i ? { ...it, warm: 1 } : it));
+}
+
+export function buildPlan(drafts, library, goalKey, warmups = false) {
   return drafts.map((d) => ({
     id: crypto.randomUUID(),
     name: d.name,
     muscles: [...d.muscles],
     ...(d.noEquipment ? { noEquipment: true } : {}),
     ...(d.noEquipment && d.homeWeights ? { homeWeights: true } : {}),
-    items: proposeItems(d.muscles, library, goalKey, bwMode(d)),
+    items: warmFirst(proposeItems(d.muscles, library, goalKey, bwMode(d)), library, warmups),
   }));
 }

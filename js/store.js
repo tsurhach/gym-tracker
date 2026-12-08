@@ -316,7 +316,7 @@ export function exportCsv(state, timedOf = () => false) {
   for (const s of state.sessions)
     for (const e of s.entries)
       e.sets
-        .filter((x) => x.done)
+        .filter((x) => x.done && !x.warm) // warm-up sets are left out
         .forEach((x, i) =>
           rows.push([
             localDate(new Date(s.startedAt)),

@@ -26,6 +26,12 @@ import { ltr, ltrText, t as tr, tk, exTwo } from "../i18n/index.js";
 // The one exercise line that is expanded (`dayId|exerciseId`). In memory only; opening one closes the other.
 let openX = null;
 
+// Warm-up sets for one exercise: Off / 1 / 2 (the plan's number; a workout can still switch it on or off per exercise).
+export const warmHtml = (it) => `<div class="setting" data-warm>${tr("plan.x.warm")}
+      <span class="seg" role="group" aria-label="${tr("plan.x.warm")}">${[0, 1, 2].map((n) => `<button class="chip" data-act="x-warm" data-n="${n}" aria-pressed="${(it.warm ?? 0) === n}">${n ? ltrText(n) : tr("plan.x.warm.off")}</button>`).join("")}</span>
+    </div>
+    <p class="muted small">${tr("plan.x.warm.sub")}</p>`;
+
 function itemHtml(it, ctx, i, n, wid) {
   const ex = ctx.lookup(it.exerciseId);
   const name = ex ? ex.name : tr("plan.unknown");
@@ -63,6 +69,7 @@ function itemHtml(it, ctx, i, n, wid) {
         <input data-field="xRestSec" inputmode="numeric" aria-label="${tr("plan.x.restsec.aria")}" value="${it.restSec == null ? "" : it.restSec % 60}" /> ${tr("plan.unit.sec")}
       </span>
     </div>
+    ${ex?.timed === true ? "" : warmHtml(it)}
     <label class="setting">${tr("plan.x.plates")}
       <input type="checkbox" data-field="uses"${rule.on ? " checked" : ""} />
     </label>
@@ -426,6 +433,16 @@ export function render(root, ctx) {
           itemEl(dayEl(root, w.id), it.exerciseId)?.scrollIntoView({
             block: "nearest",
           });
+        return;
+      }
+      case "x-warm": {
+        const it = w?.items[xi];
+        if (!it) return;
+        const n = Number(t.dataset.n);
+        if (n > 0) it.warm = n;
+        else delete it.warm;
+        paintItem(root, ctx, w, it.exerciseId);
+        ctx.save({ render: false });
         return;
       }
       case "x-up":

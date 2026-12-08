@@ -84,6 +84,10 @@ export const PLAN_FILE_SCHEMA = {
                   maximum: LIMITS.step[1],
                   description: `kg added when ready for more; default ${DEFAULT_STEP}`,
                 },
+                warmup: {
+                  enum: [0, 1, 2],
+                  description: "Optional. Light warm-up sets before the working sets (0, 1 or 2). Do not list them in sets",
+                },
                 muscle: {
                   enum: MUSCLES,
                   description:
@@ -755,6 +759,8 @@ export function validatePlanFile(obj) {
             errors.push(
               tr("pf.err.step", { e, v: show(x.step), min: N(LIMITS.step[0]), max: N(LIMITS.step[1]) }),
             );
+          if (x.warmup !== undefined && ![0, 1, 2].includes(x.warmup))
+            errors.push(tr("pf.err.warmup", { e, v: show(x.warmup) }));
           if (
             x.muscle !== undefined &&
             !(typeof x.muscle === "string" && muscleOf(x.muscle))
@@ -1090,7 +1096,9 @@ function exercise(x, at, fix) {
 // ---- preview ----
 // kind: "library" | "existing" (one of the owner's own exercises) | "new" (will be created).
 // newExercises lists each new exercise once; the screen sets .muscle on those that have none.
-export function planFromFile(obj, library, customExercises = []) {
+// heavy: optional (exercise) => boolean. When given (Settings "warm-up sets" is on), a day whose file names no warm-up
+// gives warm-up 1 to its first heavy library exercise. A "warmup" written in the file always wins.
+export function planFromFile(obj, library, customExercises = [], heavy = null) {
   const v = validatePlanFile(obj);
   if (!v.ok) return { ok: false, errors: v.errors };
   const news = new Map();
@@ -1107,6 +1115,7 @@ export function planFromFile(obj, library, customExercises = []) {
         repMin,
         repMax,
         step: x.step ?? DEFAULT_STEP,
+        ...(x.warmup === 1 || x.warmup === 2 ? { warm: x.warmup } : {}),
       };
       // One of the owner's own exercises with this exact name beats an alias, so its history stays linked.
       const own = customExercises.find((c) => norm(c.name) === norm(name));
@@ -1150,6 +1159,12 @@ export function planFromFile(obj, library, customExercises = []) {
     }),
   }));
   if (tooMany.length) return { ok: false, errors: tooMany };
+  if (heavy)
+    days.forEach((d, i) => {
+      if (obj.days[i].exercises.some((y) => y.warmup !== undefined)) return; // the file chose for this day
+      const x = d.exercises.find((e) => e.kind === "library" && heavy(library.find((l) => l.id === e.id)));
+      if (x) x.warm = 1;
+    });
   return {
     ok: true,
     name: clean(obj.name),
@@ -1216,6 +1231,7 @@ export function applyPlan(state, preview) {
         repMin: x.repMin,
         repMax: x.repMax,
         step: x.step,
+        ...(x.warm ? { warm: x.warm } : {}),
         ...kept.get(exerciseId),
       };
     });
@@ -1454,6 +1470,7 @@ RULES
 - "sets" and both "reps" numbers are whole numbers. Write "reps" as plain numbers only: no words, and no "per side" (write [10, 10] for 10 each side). For "AMRAP" or to failure, pick a range.
 - For a hold or any exercise done for time (plank, hang, carry), write "reps" as text in seconds, like "45s" or "30-45s". Never write 0:45 or minutes.
 - "noEquipment" is optional on a day: set it to true for a workout the user does at home or without gym equipment, and use bodyweight exercises for it (pull-ups, dips, push-ups, squats, planks). Leave it out for gym workouts. Also set "homeWeights" to true on such a day when the user trains at home with improvised weights (water bottles, a backpack); then dumbbell and kettlebell exercises are fine too.
+- "warmup" is optional on an exercise: 1 or 2 light warm-up sets before its work sets, only for the first heavy lift of a day. Never list warm-up sets in "sets".
 - Use plain straight quotes. "notes" is optional: one or two sentences, at most ${LIMITS.notes} characters.
 
 IMPORTANT: copy the field names exactly: "format", "version", "name", "goal", "days", "exercises", "sets", "reps". Do not rename them or add other structure.

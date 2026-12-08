@@ -1,5 +1,5 @@
 import { GOALS, DEFAULT_STEP } from "./constants.js";
-import { prefill, exerciseHistory, pairKey } from "./logic.js";
+import { prefill, exerciseHistory, pairKey, isTimed } from "./logic.js";
 import { supersetsOf, renameInSupersets } from "./planbuild.js";
 
 export function newItem(exerciseId, goalKey, ex) {
@@ -41,19 +41,50 @@ export function deleteCustomExercise(state, id) {
   return state;
 }
 
+// Warm-up rows (set.warm = true) sit on top of an exercise: about 50% then 75% of the first working weight, rounded to the step.
+// Blank weight when there is no working weight yet (first time); 0 for body weight. ponytail: fixed 50/75%, editable percentages only if asked.
+const WARM = [{ f: 0.5, reps: 8 }, { f: 0.75, reps: 5 }];
+export function warmRow(k, first, step) {
+  const { f, reps } = WARM[Math.min(k, 1)];
+  const w = first == null ? null : step > 0 ? Math.round((first * f) / step) * step : first * f;
+  return { weight: w == null ? null : Math.round(w * 100) / 100, reps, done: false, warm: true };
+}
+const firstWork = (sets) => sets.find((s) => !s.warm)?.weight ?? null;
+
+// Today only, never touches the plan: make this entry have n warm-up rows on top (done ones stay, the rest are redrawn). n = 0 removes the not-done ones.
+export function setWarmup(entry, n, step) {
+  const first = firstWork(entry.sets);
+  entry.sets = entry.sets.filter((s) => !s.warm || s.done);
+  const have = entry.sets.filter((s) => s.warm).length;
+  const add = [];
+  for (let k = have; k < n; k++) add.push(warmRow(k, first, step));
+  entry.sets.splice(have, 0, ...add);
+  return entry;
+}
+
+// "+ Add warm-up set": one more row under the existing warm-up rows.
+export function addWarmSet(entry, step) {
+  const k = entry.sets.filter((s) => s.warm).length;
+  entry.sets.splice(k, 0, warmRow(k, firstWork(entry.sets), step));
+  return entry;
+}
+
 function makeEntry(state, item, lookup) {
   const ex = lookup(item.exerciseId);
   if (!ex) return null;
   const history = exerciseHistory(state.sessions, item.exerciseId);
   const last = history.length ? history[history.length - 1].sets : null;
   const note = history.at(-1)?.note;
-  return {
+  const sets = prefill(last, item, ex, state.settings).map((s) => ({ ...s, done: false }));
+  const entry = {
     exerciseId: ex.id,
     name: ex.name,
     primary: ex.primary,
-    sets: prefill(last, item, ex, state.settings).map((s) => ({ ...s, done: false })),
+    sets,
     ...(note ? { note } : {}),
   };
+  if (item.warm > 0 && !isTimed(ex)) setWarmup(entry, item.warm, item.step);
+  return entry;
 }
 
 export function startSession(state, workoutId, lookup, now) {
@@ -79,15 +110,18 @@ export function supersetOf(active, exerciseId) {
   return supersetsOf(active?.supersets, ids).find((g) => g.ids.includes(exerciseId)) ?? null;
 }
 
+// An open set is a working set not yet ticked: a skipped warm-up never keeps an exercise or the workout waiting.
+const open = (s) => !s.done && !s.warm;
+
 // After a set is ticked: { rest: start the rest timer?, goTo: next exercise id or null }.
 // Not in a superset: today's behaviour. Mid-round: go to the next member (rest only with "each").
 // Round over: rest, then the first member with open sets (maybe this one), or null when the superset is finished.
 export function afterSupersetSet(active, exerciseId) {
   // Last open set of the whole workout: no "next set" to wait for, so no rest and no "Rest over" alert.
-  if (!active.entries.some((e) => e.sets.some((s) => !s.done))) return { rest: false, goTo: null };
+  if (!active.entries.some((e) => e.sets.some(open))) return { rest: false, goTo: null };
   const g = supersetOf(active, exerciseId);
   if (!g) return { rest: true, goTo: null };
-  const pending = (id) => active.entries.find((e) => e.exerciseId === id)?.sets.some((s) => !s.done);
+  const pending = (id) => active.entries.find((e) => e.exerciseId === id)?.sets.some(open);
   const after = g.ids.slice(g.ids.indexOf(exerciseId) + 1).find(pending);
   if (after) return { rest: g.rest === "each", goTo: after };
   return { rest: true, goTo: g.ids.find(pending) ?? null };
@@ -120,7 +154,8 @@ export function swapEntry(state, oldId, newId, lookup, { inPlan = false } = {}) 
   if ((lookup(oldId)?.timed === true) !== (lookup(newId)?.timed === true))
     ({ repMin, repMax } = newItem(newId, state.settings.goal, lookup(newId)));
   const done = old.sets.filter((s) => s.done);
-  const left = done.length ? Math.max(1, sets - done.length) : sets;
+  const doneWork = done.filter((s) => !s.warm).length;
+  const left = doneWork ? Math.max(1, sets - doneWork) : sets;
   const entry = makeEntry(state, { exerciseId: newId, sets: left, repMin, repMax, step }, lookup);
   if (!entry) return state;
   entry.target = { sets, repMin, repMax, step };
@@ -138,9 +173,9 @@ export function swapEntry(state, oldId, newId, lookup, { inPlan = false } = {}) 
 
 // Weight typed on set i fills later unticked sets whose weight is blank or still the old value.
 export function carryWeight(sets, i, oldWeight) {
-  if (sets[i]?.weight == null) return sets;
+  if (sets[i]?.weight == null || sets[i].warm) return sets; // a typed warm-up weight never overwrites working weights
   for (let j = i + 1; j < sets.length; j++)
-    if (!sets[j].done && (sets[j].weight == null || sets[j].weight === oldWeight))
+    if (!sets[j].done && !sets[j].warm && (sets[j].weight == null || sets[j].weight === oldWeight))
       sets[j].weight = sets[i].weight;
   return sets;
 }
@@ -151,7 +186,7 @@ export function nextEntryId(active, currentId) {
   const k = es.findIndex((e) => e.exerciseId === currentId);
   for (let n = 1; n < es.length; n++) {
     const e = es[(k + n) % es.length];
-    if (e.exerciseId !== currentId && e.sets.some((s) => !s.done)) return e.exerciseId;
+    if (e.exerciseId !== currentId && e.sets.some(open)) return e.exerciseId;
   }
   return null;
 }
@@ -164,7 +199,7 @@ export function finishSession(state, now) {
   delete a.jam; // nor the Spotify Jam link
   a.entries = a.entries
     .map((e) => ({ ...e, sets: e.sets.filter((s) => s.done) }))
-    .filter((e) => e.sets.length > 0);
+    .filter((e) => e.sets.some((s) => !s.warm)); // warm-ups alone are not a logged exercise
   if (a.entries.length > 0) {
     a.finishedAt = now;
     state.sessions.push(a);

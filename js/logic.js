@@ -1,4 +1,4 @@
-import { MUSCLES } from "./constants.js";
+import { MUSCLES, MAJOR_MUSCLES } from "./constants.js";
 import { localDate } from "./weight.js";
 import { LIMITS } from "./planfile.js";
 import { ltr, ltrText, t, tk } from "./i18n/index.js";
@@ -67,7 +67,7 @@ export function exerciseHistory(sessions, exerciseId) {
     out.push({
       startedAt: ses.startedAt,
       sets: entry.sets
-        .filter((x) => x.done)
+        .filter((x) => x.done && !x.warm) // warm-up sets never count: not in advice, prefill, bests, history
         .map(({ weight, reps }) => ({ weight, reps })),
       note: typeof entry.note === "string" ? entry.note : "",
     });
@@ -89,6 +89,9 @@ const BW_IN = new Set(["chest-dip", "captains-chair-leg-raise", "trx-push-up", "
 export const BW_STAND_IN = { Biceps: ["chin-up", "inverted-row", "towel-row", "ring-row", "trx-row"] };
 
 export const isBodyweight = (e) => !!e && !BW_OUT.has(e.id) && (e.equipment === "body only" || BW_IN.has(e.id));
+
+// A move worth a warm-up: loaded (not body weight, not timed) and one of the big muscle groups.
+export const isHeavy = (e) => !!e && !isBodyweight(e) && e.timed !== true && MAJOR_MUSCLES.includes(e.primary);
 
 // Home weights: a "No equipment" workout may also use free weights you can improvise at home (bottles, a backpack, a rice bag).
 // ponytail: every dumbbell/kettlebell move counts, some need a bench; add a per-exercise "needs bench" tag if that bites.
@@ -494,7 +497,7 @@ export function muscleTally(sessions, now) {
     if (ses.startedAt < now - WEEK_MS) continue;
     for (const e of ses.entries) {
       if (!(e.primary in tally)) continue;
-      tally[e.primary] += e.sets.filter((x) => x.done).length;
+      tally[e.primary] += e.sets.filter((x) => x.done && !x.warm).length;
     }
   }
   return tally;
@@ -523,7 +526,7 @@ export function weekMuscles(sessions, schedule, workouts, now, settings) {
     const dow = d.getDay();
     d.setDate(d.getDate() + 1);
     const did = sessions.filter((s) => localDate(new Date(s.startedAt)) === date);
-    const muscles = [...new Set(did.flatMap((s) => s.entries.filter((e) => e.sets.some((x) => x.done)).map((e) => e.primary)))].filter((m) => MUSCLES.includes(m));
+    const muscles = [...new Set(did.flatMap((s) => s.entries.filter((e) => e.sets.some((x) => x.done && !x.warm)).map((e) => e.primary)))].filter((m) => MUSCLES.includes(m));
     const planned = Object.hasOwn(plan, dow) && /^[0-6]$/.test(String(dow));
     const w = ws.find((x) => x.id === plan[dow]) ?? (planned && date >= today ? ws.find((x) => x.id === nextWorkoutId(ws, sessions)) : undefined);
     const state = did.length ? "trained" : !planned ? "rest" : date < today ? "missed" : "planned";

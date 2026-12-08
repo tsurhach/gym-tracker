@@ -82,7 +82,7 @@ export function buildView(
       entries: s.entries.map((e) => ({
         ...pick(e, ["exerciseId", "name", "primary"]),
         sets: e.sets
-          .filter((t) => num(t.weight) && num(t.reps))
+          .filter((t) => num(t.weight) && num(t.reps) && !t.warm) // warm-ups are not shared
           .map((t) => ({ weight: t.weight, reps: t.reps, done: true })), // done: the shared history helpers count done sets only
       })),
     }));

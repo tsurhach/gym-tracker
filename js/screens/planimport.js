@@ -1,6 +1,7 @@
 // Ready-made programs, plan files and the AI route all end at one preview screen (#/import/preview).
 // Nothing here redraws from a timer or async work except filling a list that is not being typed in.
 import { GOALS, MUSCLES } from "../constants.js";
+import { isHeavy } from "../logic.js";
 import {
   applyPlan,
   buildAiPrompt,
@@ -26,11 +27,14 @@ const repsText = (x) =>
   (x.repMin === x.repMax ? `${x.repMin}` : `${x.repMin}–${x.repMax}`) +
   (x.timed ? ` ${tr("plan.unit.sec")}` : "");
 
+// Settings "add warm-up sets to plans the app writes": the check a plan file uses to find the first heavy exercise.
+const heavyIfOn = (ctx) => (ctx.state.settings.warmups === true ? isHeavy : null);
+
 // Text -> preview, or plain errors shown in `box`. Changes nothing in the saved data.
 function submit(text, ctx, box, backTo) {
   const read = parsePlanText(text);
   const p = read.ok
-    ? planFromFile(read.obj, ctx.library, ctx.state.customExercises)
+    ? planFromFile(read.obj, ctx.library, ctx.state.customExercises, heavyIfOn(ctx))
     : read;
   if (!p.ok) {
     box.innerHTML = `<section class="card"><h3 style="margin-top:0">${tr("import.err.title")}</h3><ul>${p.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul><p class="muted small">${tr("import.err.nothing")}</p></section>`;
@@ -97,6 +101,7 @@ function programsView(root, ctx) {
           list[+b.dataset.i],
           ctx.library,
           ctx.state.customExercises,
+          heavyIfOn(ctx),
         );
         if (!p.ok) return showBanner(tr("import.program.unreadable"));
         pending = { preview: p, back: "#/import/programs" };

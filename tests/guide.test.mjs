@@ -34,6 +34,7 @@ const DOC = {
   showHowTo: ["exercise.showHowto"],
   bodyAdvice: ["plan.set.bodyadvice"],
   stuckNote: ["plan.set.stuck"],
+  warmups: ["plan.set.warmups"],
   restSeconds: ["plan.set.rest"],
   notifyRest: ["plan.set.notify"],
   plates: ["plan.sec.plates"],

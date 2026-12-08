@@ -56,7 +56,7 @@ export function render(root, ctx) {
   let main;
 
   if (a) {
-    const all = a.entries.flatMap((e) => e.sets);
+    const all = a.entries.flatMap((e) => e.sets.filter((s) => !s.warm));
     const done = all.filter((s) => s.done).length;
     const mins = Math.max(0, Math.floor((now - a.startedAt) / 60000));
     main = `${hero(

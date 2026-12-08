@@ -28,7 +28,7 @@ function finish(ctx, propose, root) {
   }));
   ctx.state.settings.goal = d.goal;
   ctx.state.workouts = propose
-    ? buildPlan(named, ctx.library, d.goal)
+    ? buildPlan(named, ctx.library, d.goal, settings.warmups === true)
     : named.map((w) => ({ id: crypto.randomUUID(), ...w, items: [] }));
   ctx.save({ render: false }).then((saved) => {
     if (saved) {
