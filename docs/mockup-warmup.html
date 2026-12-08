@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup: warm-up sets</title>
+<link rel="stylesheet" href="../styles.css" /><link rel="stylesheet" href="../design.css" />
+<style>
+.phones{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;padding:16px}
+.phone{width:390px;padding:8px 12px 24px;background:var(--bg);border:1px solid var(--line);border-radius:24px}
+.cap{color:var(--accent);font-size:12px;margin:14px 0 6px;font-weight:700}
+.set.warm .set-n.w{color:var(--warning);font-weight:700}
+.set.warm input{font-size:20px;min-height:48px}
+.note{margin:-2px 0 8px;padding:0 4px}
+.warmbtn{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.seg .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.advice{margin:4px 0 12px}
+html:has(#he:target) #en,html:has(#en:target) #he{display:none}</style></head>
+<body style="min-height:0"><div class="phones">
+<div class="phone" id="en" dir="ltr">
+  <div class="cap">1. Exercise screen (warm-up rows)</div>
+  <div class="row topbar"><a class="back"><span class="flip">‹</span> Push day</a></div>
+  <h1 class="title">Bench Press</h1>
+  <div class="tags"><span class="tag">Chest</span> <span class="tag">Triceps</span></div>
+  <div class="last-sets" style="margin-top:10px"><span dir="ltr">60 kg × 8, 8, 7</span></div>
+  <p class="advice">Last time 60 kg × 8, 8, 7. Try 60 kg again.</p>
+  <section class="card">
+    <div class="set set-head muted small"><span></span><span>kg</span><span>reps</span><span></span><span></span></div>
+    <div class="set warm done" data-i="0"><span class="set-n w">W</span><input value="30" readonly /><input value="8" readonly /><button class="confirm" aria-pressed="true">✓</button><button class="icon-btn">✕</button></div>
+    <div class="set warm next" data-i="1"><span class="set-n w">W</span><input value="45" readonly /><input value="5" readonly /><button class="confirm">✓</button><button class="icon-btn">✕</button></div>
+    <div class="note muted small">Warm-up: not counted in your records or advice</div>
+    <div class="set" data-i="2"><span class="set-n">1</span><input value="60" readonly /><input value="8" readonly /><button class="confirm">✓</button><button class="icon-btn">✕</button></div>
+    <div class="set" data-i="3"><span class="set-n">2</span><input value="60" readonly /><input value="8" readonly /><button class="confirm">✓</button><button class="icon-btn">✕</button></div>
+    <div class="set" data-i="4"><span class="set-n">3</span><input value="60" readonly /><input value="8" readonly /><button class="confirm">✓</button><button class="icon-btn">✕</button></div>
+    <button class="btn" style="margin:8px 0 0">+ Add set</button>
+    <button class="btn warmbtn" style="margin:8px 0 0">+ Add warm-up set</button>
+  </section>
+  <div class="cap">2. Plan: edit exercise</div>
+  <section class="card">
+    <b>Bench Press</b><div class="muted small" dir="ltr" style="text-align:start">3 × 8–10</div>
+    <div class="setting" style="margin:10px 0 0"><span>Warm-up sets</span></div>
+    <div class="seg"><span class="chip">Off</span><span class="chip on">1</span><span class="chip">2</span></div>
+    <div class="muted small" style="margin-top:8px">Light sets before the real ones. Weights are worked out from last time.</div>
+  </section>
+  <div class="cap">3. Settings, plan help</div>
+  <section class="card">
+    <label class="check" style="color:var(--text)"><input type="checkbox" checked /> Add warm-up sets to plans the app writes for me</label>
+    <div class="muted small">Ready-made programs, the setup proposal and plan files. You can still change each exercise.</div>
+  </section>
+</div>
+<div class="phone" id="he" dir="rtl" lang="he">
+  <div class="cap">1. מסך התרגיל (שורות חימום)</div>
+  <div class="row topbar"><a class="back"><span class="flip">›</span> יום דחיפה</a></div>
+  <h1 class="title">לחיצת חזה</h1>
+  <div class="tags"><span class="tag">חזה</span> <span class="tag">יד אחורית</span></div>
+  <div class="last-sets" style="margin-top:10px"><span dir="rtl">60 ק״ג × 8, 8, 7</span></div>
+  <p class="advice">בפעם שעברה: 60 ק״ג. נסה שוב 60 ק״ג.</p>
+  <section class="card">
+    <div class="set set-head muted small"><span></span><span>ק״ג</span><span>חזרות</span><span></span><span></span></div>
+    <div class="set warm done" data-i="0"><span class="set-n w">ח</span><input value="30" readonly /><input value="8" readonly /><button class="confirm" aria-pressed="true">✓</button><button class="icon-btn">✕</button></div>
+    <div class="set warm next" data-i="1"><span class="set-n w">ח</span><input value="45" readonly /><input value="5" readonly /><button class="confirm">✓</button><button class="icon-btn">✕</button></div>
+    <div class="note muted small">חימום: לא נספר בשיאים ובהמלצות</div>
+    <div class="set" data-i="2"><span class="set-n">1</span><input value="60" readonly /><input value="8" readonly /><button class="confirm">✓</button><button class="icon-btn">✕</button></div>
+    <div class="set" data-i="3"><span class="set-n">2</span><input value="60" readonly /><input value="8" readonly /><button class="confirm">✓</button><button class="icon-btn">✕</button></div>
+    <div class="set" data-i="4"><span class="set-n">3</span><input value="60" readonly /><input value="8" readonly /><button class="confirm">✓</button><button class="icon-btn">✕</button></div>
+    <button class="btn" style="margin:8px 0 0">+ הוסף סט</button>
+    <button class="btn warmbtn" style="margin:8px 0 0">+ הוסף סט חימום</button>
+  </section>
+  <div class="cap">2. תוכנית: עריכת תרגיל</div>
+  <section class="card">
+    <b>לחיצת חזה</b><div class="muted small" dir="ltr" style="text-align:start">3 × 8–10</div>
+    <div class="setting" style="margin:10px 0 0"><span>סטי חימום</span></div>
+    <div class="seg"><span class="chip">כבוי</span><span class="chip on">1</span><span class="chip">2</span></div>
+    <div class="muted small" style="margin-top:8px">סטים קלים לפני הסטים האמיתיים. המשקל מחושב לפי הפעם הקודמת.</div>
+  </section>
+  <div class="cap">3. הגדרות, עזרה בתוכנית</div>
+  <section class="card">
+    <label class="check" style="color:var(--text)"><input type="checkbox" checked /> הוסף חימום לתוכניות שהאפליקציה כותבת עבורי</label>
+    <div class="muted small">תוכניות מוכנות, הצעת ההתחלה וקבצי תוכנית. אפשר לשנות כל תרגיל.</div>
+  </section>
+</div>
+</div></body></html>
