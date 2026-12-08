@@ -967,8 +967,13 @@ a.btn-primary {
 }
 .btn.dashed {
   background: transparent;
-  border-style: dashed;
+  border: 2px dashed var(--line);
   color: var(--muted);
+}
+/* Off / 1 / 2: big enough to tap with a thumb */
+[data-warm] .seg .chip {
+  min-width: 52px;
+  min-height: 44px;
 }
 .warm-opt {
   margin-bottom: 4px;
