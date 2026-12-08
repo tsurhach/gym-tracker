@@ -4,7 +4,7 @@ Updated 2026-12-07. Start here in a new session. Read `CLAUDE.md` (9 working rul
 
 ## Where things stand
 
-- **Live:** https://tsurhach.github.io/gym-tracker/ (main `daa62cd`, sw.js VERSION `484e29cc1d84`, 731/731 tests, released 7 Dec). The phone shows its version at the bottom of Plan > Settings.
+- **Live:** https://tsurhach.github.io/gym-tracker/ (main `daa62cd`, sw.js VERSION `fcb016360f68`, 747/747 tests, released 7 Dec). The phone shows its version at the bottom of Plan > Settings.
 - **Everything released so far is confirmed on the owner's iPhone.**
 
 ### Released 1–3 Dec
@@ -55,7 +55,7 @@ Updated 2026-12-07. Start here in a new session. Read `CLAUDE.md` (9 working rul
 - **Workout together (main 1f62f91, 1026a20, NOT published):** owner 7 Dec "workout together option is best for now, later seeing your friends workout (with their permission)". Workout screen button -> sheet: Open Spotify, paste Jam link (only open.spotify.com / spotify.link; kept in active.jam, dropped on finish), Send link (share sheet, else copy). js/jamsheet.js, tests/workout-together.test.mjs, docs/workout-together.png. Share, copy and Spotify app hand-off NOT checked on iPhone. Female pictures: owner "leave for now"; if ever drawn, one method so all match.
 - Leg raise choice for the machine/cable branch: owner will review after the workout.
 
-## Warm-up sets (8 Dec, merged on local main, NOT published, NOT checked on iPhone)
+## Warm-up sets (RELEASED 8 Dec sw.js fcb016360f68, NOT checked on iPhone)
 
 Owner: "lets go with b, but have the option for it to be dynamic, that the user can toggle on and off warm ups for each exercise". Research docs/warmup-research.md, mockups docs/mockup-warmup-*.png. Built: plan item warm 0/1/2 (plan editor Off/1/2), settings.warmups (plans the app writes give warm=1 to the first heavy exercise; planfile "warmup" field), W/ח rows at ~50%/75% on top, Warm-up checkbox + "+ Add warm-up set" on the exercise screen (today only). Warm-ups excluded from exerciseHistory (advice, prefill, bests, stuck, history), muscle tally, weekMuscles, carryWeight, swap count, history volume, share, CSV. Tests tests/warmup.test.mjs (16). Screens docs/warmup-en.png, -he.png, -plan.png. Known gaps: sharing a plan does not carry warm; full rest timer after a warm-up tick; ticked W rows stay when the switch is turned off.
 
