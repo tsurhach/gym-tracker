@@ -57,7 +57,7 @@ Updated 2026-12-08. Start here in a new session. Read `CLAUDE.md` (9 working rul
 
 ## Warm-up sets (RELEASED 8 Dec sw.js fcb016360f68; owner checked on iPhone 8 Dec: all 7 steps OK)
 
-- Owner asked why History still shows the W row: by design, totals ("1 set · 640 kg") skip it. Offered hiding it; no answer yet.
+- Owner asked why History still shows the W row: by design, totals ("1 set · 640 kg") skip it. Owner decided 8 Dec: keep the W row in History.
 - 8 Dec, sw.js d0b1a8a68656: plan exercise settings spaced out with a line between rows (owner: "too cramped"). Pictures docs/plan-editor-before.jpg, docs/plan-editor-after.jpg. Owner confirmed on iPhone 8 Dec ("looks good"; first needed a full close and reopen to update).
 
 
