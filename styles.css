@@ -1645,3 +1645,22 @@ button.card.rate-card .muted {
   color: var(--accent);
   font-size: 13px;
 }
+
+/* Plan exercise editor: room between rows, a thin line between settings (owner, 8 Dec: "too cramped... no space in between"). */
+.xbody .xbtns {
+  margin-bottom: 16px;
+}
+.xbody .fields {
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.xbody .setting {
+  gap: 16px;
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.xbody .setting + .small {
+  margin: -4px 0 0;
+  padding-bottom: 12px;
+}
