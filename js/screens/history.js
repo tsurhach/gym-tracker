@@ -405,7 +405,7 @@ export function renderProgress(root, ctx) {
       : t("history.noteOk");
   const est = ctx.state.settings.showMax === true && !isT ? estimateMax(ctx.state.sessions, id) : null;
   const maxLine = est
-    ? `<p class="muted small">${t("history.max", { kg: kgHtml(fmtKg(est.kg)), set: kgHtml(fmtKg(est.weight)) + " × " + est.reps, date: esc(fmtDate(est.at)) })}</p>`
+    ? `<p class="muted small">${t("history.max", { kg: kgHtml(fmtKg(est.kg)), set: ltr(kgHtml(fmtKg(est.weight)) + " × " + est.reps), date: esc(fmtDate(est.at)) })}</p>`
     : "";
   root.innerHTML = `<div class="row topbar"><a class="back" href="#/history"><span class="flip">‹</span> ${t("history.back")}</a></div>
     <h1 class="title">${esc(name)}</h1>

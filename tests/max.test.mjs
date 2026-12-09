@@ -149,7 +149,7 @@ test("with the switch on, the exercise screen has a closed Your max panel showin
   const { root, maxBox } = drawScreen(withHistory(true, [[80, 8]]));
   assert.match(root.innerHTML, /<details class="card max" data-max>/);
   assert.doesNotMatch(root.innerHTML, /data-max[^>]*\bopen\b/);
-  assert.equal(maxBox.parts.summary.innerHTML, "Your max: 101.3 kg");
+  assert.equal(maxBox.parts.summary.innerHTML, "<span>Your max: 101.3 kg</span>");
   assert.match(maxBox.parts.body.innerHTML, /approximate/i);
 });
 
@@ -235,7 +235,7 @@ test("no estimate without a set of 1 to 10 reps, and none for body weight only",
   );
   assert.equal(L.estimateMax([], "barbell-bench-press"), null);
   const { maxBox } = drawScreen(withHistory(true, [[0, 8]]));
-  assert.equal(maxBox.parts.summary.innerHTML, "Your max");
+  assert.equal(maxBox.parts.summary.innerHTML, "<span>Your max</span>");
   assert.match(maxBox.parts.body.innerHTML, /No estimate yet/);
   assert.doesNotMatch(maxBox.parts.body.innerHTML, /<table/);
 });
@@ -256,11 +256,11 @@ test("my typed max replaces the estimate, can be cleared, and only sane numbers 
       .kg,
     110,
   );
-  assert.equal(maxBox.parts.summary.innerHTML, "Your max: 110 kg");
+  assert.equal(maxBox.parts.summary.innerHTML, "<span>Your max: 110 kg</span>");
   assert.equal(saves(), 1);
   click(maxBox, "data-max-clear");
   assert.equal(ctx.state.settings.maxes, undefined);
-  assert.equal(maxBox.parts.summary.innerHTML, "Your max: 101.3 kg");
+  assert.equal(maxBox.parts.summary.innerHTML, "<span>Your max: 101.3 kg</span>");
   for (const bad of ["", "0", "-5", "abc", "1001", "1e3"])
     assert.equal(L.parseMax(bad), null, bad);
   assert.equal(L.parseMax("100,5"), 100.5);
@@ -313,20 +313,20 @@ test("without plates the weights round to the step (2.5 by default)", () => {
     L.percentTable(57, { step: 2.5 })
       .map((r) => r.kg)
       .slice(0, 2),
-    [57.5, 55],
+    [55, 52.5],
   );
   assert.equal(L.loadable(10.3), 10);
 });
 
 test("the panel table uses the real plate rule: barbell on the bar, dumbbell on steps", () => {
   const bar = drawScreen(withHistory(true, [[80, 8]]));
-  assert.match(bar.maxBox.parts.body.innerHTML, /<td>100%<\/td><td>102\.5<\/td>/);
+  assert.match(bar.maxBox.parts.body.innerHTML, /<td>100%<\/td><td><bdi dir="ltr">100 kg<\/bdi><\/td>|<td>100%<\/td><td>100 kg<\/td>/);
   const db = drawScreen(
     withHistory(true, [[30, 8]], "dumbbell-bench-press"),
     "dumbbell-bench-press",
   );
-  assert.equal(db.maxBox.parts.summary.innerHTML, "Your max: 38 kg");
-  assert.match(db.maxBox.parts.body.innerHTML, /<td>37\.5<\/td>/); // 38 kg x 100% on a 2.5 step
+  assert.equal(db.maxBox.parts.summary.innerHTML, "<span>Your max: 38 kg</span>");
+  assert.match(db.maxBox.parts.body.innerHTML, /<td>37\.5 kg<\/td>/); // 38 kg x 100% on a 2.5 step
 });
 
 // ---- old data, backup, sync ----
@@ -394,4 +394,22 @@ test("Hebrew: every new panel string exists in Hebrew", async () => {
   );
   assert.ok(keys.length >= 14);
   for (const k of keys) assert.ok(typeof he[k] === "string" && he[k], k);
+});
+
+test("the table never tells me to lift more than my max", () => {
+  for (const max of [101.3, 57, 100, 143.7, 38])
+    for (const opts of [{ empty: 20 }, { empty: 20, plates: [20, 5] }, { step: 2.5 }, { step: 1.25 }])
+      for (const r of L.percentTable(max, opts)) assert.ok(r.kg <= (max * r.pct) / 100 + 1e-9 || r.kg <= (opts.empty ?? opts.step), `${max} at ${r.pct}% shows ${r.kg}`);
+  assert.equal(L.percentTable(101.3, { empty: 20 })[0].kg, 100);
+  const { maxBox } = drawScreen(withHistory(true, [[80, 8]]));
+  assert.match(maxBox.parts.body.innerHTML, /100 kg/);
+  assert.doesNotMatch(maxBox.parts.body.innerHTML, /102\.5/);
+});
+
+test("Hebrew panel: weights are isolated left-to-right with the app's kg unit, a space after the colon", () => {
+  const he = fs.readFileSync(new URL("../js/i18n/he/train.js", import.meta.url), "utf8");
+  assert.doesNotMatch(he, /exercise\.max[^\n]*ק״ג/);
+  const { maxBox } = drawScreen(withHistory(true, [[80, 8]]));
+  assert.equal(maxBox.parts.summary.innerHTML, "<span>Your max: 101.3 kg</span>");
+  assert.doesNotMatch(maxBox.parts.body.innerHTML, /about/);
 });

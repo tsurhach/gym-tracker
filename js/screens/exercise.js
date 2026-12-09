@@ -15,6 +15,7 @@ import {
   bwMode,
   estimateMax,
   maxInUse,
+  kgHtml,
   parseMax,
   percentTable,
   MAX_KG,
@@ -241,18 +242,18 @@ export function maxParts(ctx, entry, rule, item) {
   const typed = settings.maxes?.[id];
   const est = estimateMax(sessions, id);
   const m = maxInUse(settings, sessions, id);
-  const kgT = (n) => t("logic.kg", { n: fmtKg(n) });
+  const kgT = (n) => kgHtml(fmtKg(n));
   const opts = rule.on ? { empty: rule.empty, plates: gymPlates(settings) } : { step: item.step > 0 ? item.step : 2.5 };
-  const sum = m ? t("exercise.max.sum", { kg: ltr(kgT(m.kg)) }) : t("exercise.max.sumNone");
+  const sum = m ? `${t("exercise.max.sum")} ${kgT(m.kg)}` : t("exercise.max.sumNone");
   const lines = [
-    typed ? `<div>${t("exercise.max.typed", { kg: ltr(kgT(typed.kg)), date: esc(fmtDate(typed.at)) })}</div>` : "",
+    typed ? `<div>${t("exercise.max.typed", { kg: kgT(typed.kg), date: esc(fmtDate(typed.at)) })}</div>` : "",
     est
-      ? `<div class="muted small">${t("exercise.max.est", { set: ltr(`${kgT(est.weight)} × ${est.reps}`), date: esc(fmtDate(est.at)), kg: ltr(kgT(est.kg)) })}</div>`
+      ? `<div class="muted small">${t("exercise.max.est", { set: ltr(`${kgT(est.weight)} × ${est.reps}`), date: esc(fmtDate(est.at)) })}</div>`
       : `<div class="muted small">${t("exercise.max.none")}</div>`,
   ].join("");
   const table = m
-    ? `<table class="max-table"><thead><tr><th>${t("exercise.max.pct")}</th><th>${t("exercise.kg")}</th><th>${t("exercise.max.reps")}</th></tr></thead><tbody>${percentTable(m.kg, opts)
-        .map((r) => `<tr><td>${ltr(`${r.pct}%`)}</td><td>${ltr(fmtKg(r.kg))}</td><td>${r.reps}</td></tr>`)
+    ? `<table class="max-table"><thead><tr><th>${t("exercise.max.pct")}</th><th>${t("exercise.max.weight")}</th><th>${t("exercise.max.reps")}</th></tr></thead><tbody>${percentTable(m.kg, opts)
+        .map((r) => `<tr><td>${ltr(`${r.pct}%`)}</td><td>${kgT(r.kg)}</td><td>${r.reps}</td></tr>`)
         .join("")}</tbody></table><p class="muted small">${t("exercise.max.note")}</p>`
     : "";
   const body = `${lines}
@@ -364,7 +365,7 @@ export function render(root, ctx) {
   const maxBox = root.querySelector("[data-max]");
   function paintMax() {
     const { sum, body } = maxParts(ctx, entry, rule, item);
-    maxBox.querySelector("summary").innerHTML = sum;
+    maxBox.querySelector("summary").innerHTML = `<span>${sum}</span>`; // one span: the summary is a flex row, which would drop the space
     maxBox.querySelector("[data-max-body]").innerHTML = body;
   }
   if (maxBox) {

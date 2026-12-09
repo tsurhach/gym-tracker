@@ -712,15 +712,15 @@ export function maxInUse(settings, sessions, exerciseId) {
   return e && { kind: "estimate", ...e };
 }
 
-// Weight rounded to what can be loaded. Plate-loaded (empty = bar weight): the nearest total the smallest pair of
-// plates allows, then checked against the plates (the closest one at or below if not reachable). Otherwise the nearest step.
+// Weight rounded DOWN to what can be loaded (never above the max). Plate-loaded (empty = bar weight): the largest total at or below it that the smallest pair of
+// plates allows, then checked against the plates (the closest one at or below if not reachable). Otherwise the step at or below.
 export function loadable(kg, { empty = null, plates = PLATE_SIZES, step = 2.5 } = {}) {
   if (empty !== null && plates.length) {
     const inc = 2 * Math.min(...plates);
-    const w = round2(Math.max(empty, empty + Math.round((kg - empty) / inc) * inc));
+    const w = round2(Math.max(empty, empty + Math.floor((kg - empty) / inc + 1e-9) * inc));
     return platesPerSide(w, empty, plates)?.total ?? w;
   }
-  return round2(Math.max(step, Math.round(kg / step) * step));
+  return round2(Math.max(step, Math.floor(kg / step + 1e-9) * step));
 }
 
 // [{ pct, reps, kg }] for a max. opts as for loadable.
