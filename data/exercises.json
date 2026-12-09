@@ -3732,5 +3732,88 @@
     "equipment": "cable",
     "images": 1,
     "howto": "Lie back on an incline bench with the cable behind your head and hold the handle above you. Keep your upper arms still and straighten your elbows to push the handle up. Lower it slowly behind your head."
+  },
+  {
+    "id": "reverse-lunge",
+    "name": "Reverse Lunge",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Stand tall, then step one foot back and lower until both knees are bent about 90 degrees. Push through the front foot to stand and bring the back foot in. Keep your chest up and your front knee over your foot."
+  },
+  {
+    "id": "front-foot-elevated-split-squat",
+    "name": "Front-Foot-Elevated Split Squat",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Stand in a split stance with your front foot on a low box or step and your back leg straight behind you. Lower your back knee toward the floor, then push up through the front foot. Keep your chest tall."
+  },
+  {
+    "id": "step-up",
+    "name": "Step-Up",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Stand facing a bench or sturdy box and put one foot fully on top. Push through that heel to stand up on the bench, then step back down with control. Finish all reps on one leg, then switch."
+  },
+  {
+    "id": "deficit-reverse-lunge",
+    "name": "Deficit Reverse Lunge",
+    "primary": "Quads",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Stand on a low step and step one foot back off it, lowering until the back knee nearly touches the floor. Push through the front foot to return to the step. The extra depth works the glutes more."
+  },
+  {
+    "id": "heel-tap",
+    "name": "Heel Tap",
+    "primary": "Abs",
+    "secondary": [
+      "Shoulders"
+    ],
+    "equipment": "body only",
+    "images": 2,
+    "howto": "Lie on your back with your knees bent and your shoulders slightly off the floor. Reach one hand down to touch the same-side heel, then switch sides. Keep your neck relaxed and your lower back on the floor."
+  },
+  {
+    "id": "weighted-push-up",
+    "name": "Weighted Push-Up",
+    "primary": "Chest",
+    "secondary": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Get into a push-up position with a weight plate resting across your upper back. Lower your chest toward the floor with your body in a straight line, then press back up. Ask a partner to place the plate if you can."
+  },
+  {
+    "id": "stability-ball-back-extension",
+    "name": "Stability Ball Back Extension",
+    "primary": "Back",
+    "secondary": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "body only",
+    "images": 1,
+    "howto": "Lie face down over a stability ball with your hips on it, your feet braced on the floor and your arms crossed on your chest. Raise your upper body until it is in line with your legs, then lower slowly. Do not lean back past a straight line."
   }
 ]

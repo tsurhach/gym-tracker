@@ -149,7 +149,6 @@ test("different or ambiguous source names stay unmatched", () => {
     "Seated Leg Press", // a different machine from the 45 degree sled
     "Lower Back Extensions", // machine or bench
     "Seated Military Press", // barbell, dumbbell or machine
-    "Reverse lunges",
     "Dumbbell Rear Lunge",
     "Barbell Walking Lunge",
     "Dumbbell Front Squat",
