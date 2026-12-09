@@ -11,6 +11,7 @@ import { deleteBlob, getBlob, putBlob, SOUND_KEY } from "./media.js";
 // push.schedule(endsAt) / push.cancel() are already called at exactly those points.
 
 export const DEFAULT_REST = 90;
+const WARM_REST = 60; // after a warm-up set. docs/warmup-research.md does not decide it, so: 60 s or the normal rest, whichever is shorter
 const OVER_MS = 5000; // how long "Rest over" stays
 const PUSH_CUT_MS = 3000; // visible this close to the end: the bar is enough, drop the push
 const MAX_REST = 3600; // longest rest you can set: 60 minutes
@@ -462,9 +463,10 @@ export function sync(name, shellCtx) {
 }
 
 // Call inside the set-confirm tap: iOS only lets audio start from a tap.
-export function startRest(shellCtx, item) {
+// warm: a warm-up set was ticked, so the rest is short (never longer than WARM_REST or the normal rest).
+export function startRest(shellCtx, item, warm = false) {
   ctx = shellCtx;
-  const len = restLength(ctx.state.settings, item);
+  const len = warm ? Math.min(WARM_REST, restLength(ctx.state.settings, item)) : restLength(ctx.state.settings, item);
   if (!len || !ctx.state.active) return;
   unlock();
   ctx.state.active.rest = { endsAt: Date.now() + len * 1000, total: len };

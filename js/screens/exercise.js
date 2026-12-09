@@ -441,7 +441,7 @@ export function render(root, ctx) {
         entry.sets.forEach((x) => base.set(x, x.weight));
         justConfirmed = { s, at: Date.now() };
         const after = afterSupersetSet(a, entry.exerciseId);
-        if (after.rest) startRest(ctx, item);
+        if (after.rest) startRest(ctx, item, !!s.warm);
         if (after.goTo && after.goTo !== entry.exerciseId) goTo = after.goTo;
       } else {
         row.classList.add("bad");

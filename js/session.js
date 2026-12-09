@@ -69,7 +69,7 @@ export function addWarmSet(entry, step) {
   return entry;
 }
 
-function makeEntry(state, item, lookup) {
+function makeEntry(state, item, lookup, warm = item.warm) {
   const ex = lookup(item.exerciseId);
   if (!ex) return null;
   const history = exerciseHistory(state.sessions, item.exerciseId);
@@ -83,7 +83,7 @@ function makeEntry(state, item, lookup) {
     sets,
     ...(note ? { note } : {}),
   };
-  if (item.warm > 0 && !isTimed(ex)) setWarmup(entry, item.warm, item.step);
+  if (warm > 0 && !isTimed(ex)) setWarmup(entry, warm, item.step);
   return entry;
 }
 
@@ -156,7 +156,8 @@ export function swapEntry(state, oldId, newId, lookup, { inPlan = false } = {}) 
   const done = old.sets.filter((s) => s.done);
   const doneWork = done.filter((s) => !s.warm).length;
   const left = doneWork ? Math.max(1, sets - doneWork) : sets;
-  const entry = makeEntry(state, { exerciseId: newId, sets: left, repMin, repMax, step }, lookup);
+  // not-yet-done W rows carry over to the new exercise (done ones stay with the old one)
+  const entry = makeEntry(state, { exerciseId: newId, sets: left, repMin, repMax, step }, lookup, old.sets.filter((s) => s.warm && !s.done).length);
   if (!entry) return state;
   entry.target = { sets, repMin, repMax, step };
   if (done.length) a.entries.splice(i, 1, { ...old, sets: done }, entry);

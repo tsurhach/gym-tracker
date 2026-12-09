@@ -91,7 +91,7 @@ export function buildView(
         ...pick(w, ["id", "name", "muscles"]),
         ...(w.noEquipment === true ? { noEquipment: true, ...(w.homeWeights === true ? { homeWeights: true } : {}) } : {}),
         items: w.items.map((it) =>
-          pick(it, ["exerciseId", "sets", "repMin", "repMax", "step"]),
+          pick(it, ["exerciseId", "sets", "repMin", "repMax", "step", "warm"]),
         ),
       }))
     : null;
@@ -146,7 +146,7 @@ export function cleanView(v) {
       name: String(w?.name ?? ""),
       muscles: arr(w?.muscles).map(String),
       ...(w?.noEquipment === true ? { noEquipment: true, ...(w.homeWeights === true ? { homeWeights: true } : {}) } : {}),
-      items: arr(w?.items).map((it) => ({ exerciseId: String(it?.exerciseId), sets: n0(it?.sets), repMin: n0(it?.repMin), repMax: n0(it?.repMax), step: n0(it?.step) })),
+      items: arr(w?.items).map((it) => ({ exerciseId: String(it?.exerciseId), sets: n0(it?.sets), repMin: n0(it?.repMin), repMax: n0(it?.repMax), step: n0(it?.step), ...([1, 2].includes(it?.warm) ? { warm: it.warm } : {}) })),
     }));
   if (o.bodyWeights) out.bodyWeights = arr(o.bodyWeights).map((w) => ({ id: String(w?.id), date: String(w?.date ?? ""), kg: n0(w?.kg) }));
   return out;
@@ -217,7 +217,7 @@ function dayCopy(view, d, state, has, cx) {
   const rows = arr(d.items).map((it) => {
     const repMin = clamp(it.repMin, 1, MAX_SEC, 8);
     const step = num(it.step) && it.step > 0 ? Math.min(LIMITS.step[1], Math.max(LIMITS.step[0], Math.round(it.step * 100) / 100)) : DEFAULT_STEP;
-    return { exerciseId: it.exerciseId, rest: { sets: clamp(it.sets, 1, LIMITS.sets[1], 3), repMin, repMax: Math.max(repMin, clamp(it.repMax, 1, MAX_SEC, 12)), step } };
+    return { exerciseId: it.exerciseId, rest: { sets: clamp(it.sets, 1, LIMITS.sets[1], 3), repMin, repMax: Math.max(repMin, clamp(it.repMax, 1, MAX_SEC, 12)), step, ...([1, 2].includes(it.warm) ? { warm: it.warm } : {}) } };
   });
   const r = make(view, state, d.name, rows, cx, has, false);
   if (r.workout) r.workout.muscles = arr(d.muscles).filter((m) => MUSCLES.includes(m)).slice(0, 8);
