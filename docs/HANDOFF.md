@@ -55,6 +55,10 @@ Updated 2026-12-09. Start here in a new session. Read `CLAUDE.md` (9 working rul
 - **Workout together (main 1f62f91, 1026a20, NOT published):** owner 7 Dec "workout together option is best for now, later seeing your friends workout (with their permission)". Workout screen button -> sheet: Open Spotify, paste Jam link (only open.spotify.com / spotify.link; kept in active.jam, dropped on finish), Send link (share sheet, else copy). js/jamsheet.js, tests/workout-together.test.mjs, docs/workout-together.png. Share, copy and Spotify app hand-off NOT checked on iPhone. Female pictures: owner "leave for now"; if ever drawn, one method so all match.
 - Leg raise choice for the machine/cable branch: owner will review after the workout.
 
+## Feedback page (claude.ai artifact "Workout Tracker Feedback", https://claude.ai/artifact/SJt1YoHJWRy558rVs9SArN)
+
+- Updated 9 Dec to match the app (name, new features, Settings paths, Android install, trophies question). Answers save in its db collection `responses` only for testers with interact level or higher; 0 saved before 9 Dec (viewers could only copy). Owner sent it 9 Dec to all testers incl. 2 new ones, as **Editors** (warned: Editors can edit the page and read all answers; he chose it). Read answers with db_list on collection responses.
+
 ## RELEASED 9 Dec, sw.js 27d2d590535a (780/780): warm-up fixes, Strong/Hevy import, 7 exercises. NOT checked on iPhone; home check (5 steps, sample file docs/import-sample.csv) given 9 Dec
 
 - **Warm-up fixes:** rest after a warm-up tick = min(60 s, normal rest) (`startRest(..., warm)` js/rest.js); swap mid-workout carries not-yet-done W rows (`swapEntry` js/session.js); shared plans carry `warm` (js/share.js buildView/cleanView/dayCopy). Tests tests/warmup-rest.test.mjs, tests/warmup-carry.test.mjs (5 of 7 failed on old code, checked). Known gap left: ticked W rows stay when the switch is turned off.
