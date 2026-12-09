@@ -13,8 +13,13 @@ import {
   plateText,
   validSet,
   bwMode,
+  estimateMax,
+  maxInUse,
+  parseMax,
+  percentTable,
+  MAX_KG,
 } from "../logic.js";
-import { fmtDate, t, exTwo, exName } from "../i18n/index.js";
+import { fmtDate, t, exTwo, exName, ltr } from "../i18n/index.js";
 import {
   confirmSheet,
   esc,
@@ -228,6 +233,39 @@ const setsInner = (entry, past, timed) => {
       ${timed ? "" : `<button class="btn dashed" data-act="add-warm" style="margin:8px 0 0">${t("exercise.addWarm")}</button>`}`;
 };
 
+// "Your max" panel (settings.showMax, not for timed moves): the typed or estimated max, and the percent table.
+// Returns the summary line and the body; only these two are redrawn, so the panel stays open.
+export function maxParts(ctx, entry, rule, item) {
+  const { settings, sessions } = ctx.state;
+  const id = entry.exerciseId;
+  const typed = settings.maxes?.[id];
+  const est = estimateMax(sessions, id);
+  const m = maxInUse(settings, sessions, id);
+  const kgT = (n) => t("logic.kg", { n: fmtKg(n) });
+  const opts = rule.on ? { empty: rule.empty, plates: gymPlates(settings) } : { step: item.step > 0 ? item.step : 2.5 };
+  const sum = m ? t("exercise.max.sum", { kg: ltr(kgT(m.kg)) }) : t("exercise.max.sumNone");
+  const lines = [
+    typed ? `<div>${t("exercise.max.typed", { kg: ltr(kgT(typed.kg)), date: esc(fmtDate(typed.at)) })}</div>` : "",
+    est
+      ? `<div class="muted small">${t("exercise.max.est", { set: ltr(`${kgT(est.weight)} × ${est.reps}`), date: esc(fmtDate(est.at)), kg: ltr(kgT(est.kg)) })}</div>`
+      : `<div class="muted small">${t("exercise.max.none")}</div>`,
+  ].join("");
+  const table = m
+    ? `<table class="max-table"><thead><tr><th>${t("exercise.max.pct")}</th><th>${t("exercise.kg")}</th><th>${t("exercise.max.reps")}</th></tr></thead><tbody>${percentTable(m.kg, opts)
+        .map((r) => `<tr><td>${ltr(`${r.pct}%`)}</td><td>${ltr(fmtKg(r.kg))}</td><td>${r.reps}</td></tr>`)
+        .join("")}</tbody></table><p class="muted small">${t("exercise.max.note")}</p>`
+    : "";
+  const body = `${lines}
+    <div class="row max-in">
+      <input data-max-in inputmode="decimal" enterkeyhint="done" placeholder="${t("exercise.max.ph")}" aria-label="${t("exercise.max.field")}" value="${typed ? esc(fmtKg(typed.kg)) : ""}" />
+      <button class="btn" data-max-save>${t("exercise.max.save")}</button>
+      ${typed ? `<button class="btn" data-max-clear>${t("exercise.max.clear")}</button>` : ""}
+    </div>
+    <div class="muted small" data-max-bad role="alert" hidden>${t("exercise.max.bad", { max: MAX_KG })}</div>
+    ${table}`;
+  return { sum, body };
+}
+
 export function render(root, ctx) {
   const { state } = ctx;
   const a = state.active;
@@ -283,6 +321,7 @@ export function render(root, ctx) {
     </section>
     <section class="card" data-sets>${setsInner(entry, past, timed)}</section>
     <div data-rest-slot></div>
+    ${state.settings.showMax === true && !timed ? `<details class="card max" data-max><summary></summary><div data-max-body></div></details>` : ""}
     <a class="btn btn-primary" href="#/workout" data-primary>${t("exercise.done")}</a>
     <button class="btn" data-act="swap" style="margin-top:var(--gap)">${t("exercise.swap")}</button>`;
 
@@ -320,6 +359,34 @@ export function render(root, ctx) {
   // Arriving mid-workout (superset partner, "Next"): bring the next set above the rest bar.
   if (entry.sets.some((s) => s.done) || supersetOf(a, entry.exerciseId))
     requestAnimationFrame(() => root.querySelector(".set.next")?.scrollIntoView({ block: "nearest" }));
+
+  // "Your max": save or clear the typed max for this exercise (kept in settings.maxes, so backup and sync carry it).
+  const maxBox = root.querySelector("[data-max]");
+  function paintMax() {
+    const { sum, body } = maxParts(ctx, entry, rule, item);
+    maxBox.querySelector("summary").innerHTML = sum;
+    maxBox.querySelector("[data-max-body]").innerHTML = body;
+  }
+  if (maxBox) {
+    paintMax();
+    maxBox.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-max-save], [data-max-clear]");
+      if (!b) return;
+      if (b.hasAttribute("data-max-clear")) {
+        delete state.settings.maxes?.[entry.exerciseId];
+        if (!Object.keys(state.settings.maxes ?? {}).length) delete state.settings.maxes;
+      } else {
+        const kg = parseMax(maxBox.querySelector("[data-max-in]").value);
+        if (kg === null) {
+          maxBox.querySelector("[data-max-bad]").hidden = false;
+          return;
+        }
+        (state.settings.maxes ??= {})[entry.exerciseId] = { kg, at: Date.now() };
+      }
+      paintMax();
+      ctx.save({ render: false });
+    });
+  }
 
   // Tapping a number box selects it, so typing replaces the value (the timeout beats iOS undoing it on release).
   root.addEventListener("focusin", (e) => {

@@ -315,6 +315,8 @@ export default {
   "plan.set.weekstart.sun": "Sunday",
   "plan.set.weekstart.mon": "Monday",
   "plan.set.weekstart.sub": "Sets which days make up a week for your streak. Auto follows your phone's region.",
+  "plan.set.max": "Show my max and percentages",
+  "plan.set.max.sub": "Off by default. On each exercise: an estimated max from your logged sets, a field for your own tested max, and a table of percentages with weights.",
   "plan.set.stuck": "Stuck reminder",
   "plan.set.stuck.sub":
     "A gentle note when your numbers have stayed the same for {n} workouts.",

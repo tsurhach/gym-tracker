@@ -125,6 +125,20 @@ export function isValidState(o) {
     return false;
   if (o.settings.tourDone !== undefined && typeof o.settings.tourDone !== "boolean")
     return false;
+  // "Your max" (optional, off when missing): the switch, and typed maxes per exercise { kg, at (ms) }.
+  if (o.settings.showMax !== undefined && typeof o.settings.showMax !== "boolean")
+    return false;
+  const mx = o.settings.maxes;
+  if (
+    mx !== undefined &&
+    !(
+      isObj(mx) &&
+      Object.values(mx).every(function (m) {
+        return isObj(m) && num(m.kg) && 0 < m.kg && m.kg <= 1000 && num(m.at);
+      })
+    )
+  )
+    return false;
   // Weekly-goal history and first day of the week (both optional; junk is dropped on load).
   if (
     o.settings.goalLog !== undefined &&

@@ -1,4 +1,4 @@
-import { exerciseHistory, fmtTime, isPersonalBest, isStuck, kgHtml, kgText, minHtml, muscleName, validSet } from "../logic.js";
+import { estimateMax, exerciseHistory, fmtTime, isPersonalBest, isStuck, kgHtml, kgText, minHtml, muscleName, validSet } from "../logic.js";
 import { deleteSession, removeSet } from "../session.js";
 import { confirmSheet, esc, fmtKg } from "../ui.js";
 import { fmtDate, ltr, ltrText, t, exTwo, exName } from "../i18n/index.js";
@@ -403,10 +403,15 @@ export function renderProgress(root, ctx) {
     : hist.length < 3
       ? t("history.noteFew")
       : t("history.noteOk");
+  const est = ctx.state.settings.showMax === true && !isT ? estimateMax(ctx.state.sessions, id) : null;
+  const maxLine = est
+    ? `<p class="muted small">${t("history.max", { kg: kgHtml(fmtKg(est.kg)), set: kgHtml(fmtKg(est.weight)) + " × " + est.reps, date: esc(fmtDate(est.at)) })}</p>`
+    : "";
   root.innerHTML = `<div class="row topbar"><a class="back" href="#/history"><span class="flip">‹</span> ${t("history.back")}</a></div>
     <h1 class="title">${esc(name)}</h1>
     <p class="${stuck ? "stuck" : "muted"}" style="margin-bottom:var(--gap)">${esc(note)}</p>
     <section class="card">${chartHtml(hist.map((h) => (isT ? longest(h.sets) : heaviest(h.sets))), isT)}</section>
+    ${maxLine}
     ${[...hist]
       .reverse()
       .map((h) => {

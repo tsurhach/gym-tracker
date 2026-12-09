@@ -147,6 +147,10 @@ export function render(root, ctx) {
         <input type="checkbox" data-field="stuckNote"${settings.stuckNote === false ? "" : " checked"} />
       </label>
       <p class="muted small">${tr("plan.set.stuck.sub", { n: ltr(3) })}</p>
+      <label class="setting">${tr("plan.set.max")}
+        <input type="checkbox" data-field="showMax"${settings.showMax === true ? " checked" : ""} />
+      </label>
+      <p class="muted small">${tr("plan.set.max.sub")}</p>
       <div class="setting" role="group" aria-label="${tr("plan.set.rest")}">${tr("plan.set.rest")}
         <span class="rest-in">
           <input data-field="restMin" inputmode="numeric" aria-label="${tr("plan.set.restmin.aria")}" value="${Math.floor(restLength(settings) / 60)}" /> ${tr("plan.unit.min")}
@@ -346,7 +350,7 @@ export function render(root, ctx) {
     if (!field) return;
 
     if (field === "showPhotos") settings.showPhotos = t.checked;
-    else if (field === "bodyAdvice" || field === "stuckNote" || field === "warmups")
+    else if (field === "bodyAdvice" || field === "stuckNote" || field === "warmups" || field === "showMax")
       settings[field] = t.checked;
     else if (field === "plate")
       settings.plates = PLATE_SIZES.filter((k) =>

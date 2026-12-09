@@ -689,6 +689,31 @@ details.card summary {
   font-weight: 600;
   color: var(--accent);
 }
+.max-in {
+  gap: 8px;
+  margin-top: var(--gap);
+}
+.max-in input {
+  flex: 1 1 7rem;
+  min-width: 0;
+}
+.max-in .btn {
+  width: auto;
+  flex: none;
+  margin: 0;
+  padding-inline: 18px;
+}
+.max-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--gap);
+}
+.max-table th,
+.max-table td {
+  text-align: start;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+}
 details.card form > * {
   margin-top: var(--gap);
 }

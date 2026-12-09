@@ -676,3 +676,52 @@ export function calendarBody(
       .map((d) => ({ d, t: name(days[d]) })),
   };
 }
+
+// ---- "Your max" (optional, settings.showMax): estimated and typed one-rep max, and a percent table ----
+export const MAX_KG = 1000; // upper bound for a typed max
+// Percent of max -> reps you can do at it (common NSCA-style approximation, so always shown as "approximate").
+export const PERCENT_ROWS = [[100, 1], [95, 2], [90, 4], [85, 6], [80, 8], [75, 10], [70, 12], [65, 15], [60, 20]];
+
+// Epley: weight x (1 + reps / 30). One rep is the weight itself.
+export const epley = (weight, reps) => (reps === 1 ? weight : weight * (1 + reps / 30));
+
+// Best estimate from logged sets of 1 to 10 reps (warm-ups are already left out by exerciseHistory).
+// { kg (1 decimal), weight, reps, at } or null: no qualifying set, or body weight only (weight 0).
+export function estimateMax(sessions, exerciseId) {
+  let best = null;
+  for (const h of exerciseHistory(sessions, exerciseId))
+    for (const s of h.sets) {
+      if (!Number.isFinite(s.weight) || s.weight <= 0 || !Number.isInteger(s.reps) || s.reps < 1 || s.reps > 10) continue;
+      const v = epley(s.weight, s.reps);
+      if (!best || v > best.v) best = { v, weight: s.weight, reps: s.reps, at: h.startedAt };
+    }
+  return best && { kg: Math.round(best.v * 10) / 10, weight: best.weight, reps: best.reps, at: best.at };
+}
+
+// A typed max: a positive number up to MAX_KG, else null.
+export function parseMax(text) {
+  const n = parseNum(text);
+  return n !== null && 0 < n && n <= MAX_KG ? n : null;
+}
+
+// The max the panel uses: the typed one (settings.maxes[id] = { kg, at }) beats the estimate. null when neither.
+export function maxInUse(settings, sessions, exerciseId) {
+  const m = settings?.maxes?.[exerciseId];
+  if (m && m.kg > 0) return { kind: "typed", kg: m.kg, at: m.at };
+  const e = estimateMax(sessions, exerciseId);
+  return e && { kind: "estimate", ...e };
+}
+
+// Weight rounded to what can be loaded. Plate-loaded (empty = bar weight): the nearest total the smallest pair of
+// plates allows, then checked against the plates (the closest one at or below if not reachable). Otherwise the nearest step.
+export function loadable(kg, { empty = null, plates = PLATE_SIZES, step = 2.5 } = {}) {
+  if (empty !== null && plates.length) {
+    const inc = 2 * Math.min(...plates);
+    const w = round2(Math.max(empty, empty + Math.round((kg - empty) / inc) * inc));
+    return platesPerSide(w, empty, plates)?.total ?? w;
+  }
+  return round2(Math.max(step, Math.round(kg / step) * step));
+}
+
+// [{ pct, reps, kg }] for a max. opts as for loadable.
+export const percentTable = (maxKg, opts) => PERCENT_ROWS.map(([pct, reps]) => ({ pct, reps, kg: loadable((maxKg * pct) / 100, opts) }));

@@ -90,6 +90,7 @@ export default {
     <p><b>Pictures:</b> each exercise has a line drawing with two frames, the start and the end of the move. They fade into each other. Turn them off with <b>Show exercise photos</b> in <b>Settings</b>.</p>
     <p><b>Your own photo or video:</b> on an exercise you added yourself, tap <b>Add photo or video</b>.</p>
     <p><b>Plates per side:</b> for bar exercises the app shows which plates to put on each side.</p>
+    <p><b>Your max and percentages (optional):</b> turn on <b>Show my max and percentages</b> in <b>Settings</b>. Each exercise then has a closed <b>Your max</b> panel under the sets. It shows an estimate from your best logged set of 1 to 10 reps (warm-up sets do not count), worked out as weight × (1 + reps ÷ 30). If you know your tested max, type it in <b>My max (kg)</b> and tap <b>Save</b>. It replaces the estimate, and <b>Clear</b> removes it. The table shows 100% down to 60% of that max, with the weight and the reps you can roughly do. It is approximate, and the weights are rounded to what your plates can make. Timed exercises have no max. In History, the estimate also shows under the chart.</p>
     <p><b>New best:</b> a 🏆 shows when a set is heavier than ever, or has more reps than ever at that weight. When you finish, you see a short summary with your new bests.</p>`,
   "help.settings.title": "Settings, one by one",
   "help.settings.sub": "Look, language, rest, photos and more.",
@@ -102,6 +103,7 @@ export default {
       <li><b>Pictures saved on this phone:</b> shows how many of the drawings are stored on the phone, so they open fast and work offline. Tap <b>Download all pictures now</b> to fetch the rest, and keep that screen open on Wi-Fi until it says <b>All pictures saved</b>.</li>
       <li><b>Body-weight suggestions:</b> the "add a rep or two" tips on push-ups and similar moves.</li>
       <li><b>Stuck reminder:</b> a gentle note when your numbers stayed the same for 3 workouts.</li>
+      <li><b>Show my max and percentages:</b> off by default. It adds the <b>Your max</b> panel to each exercise.</li>
       <li><b>Rest between sets:</b> minutes and seconds. 0:00 turns the rest timer off.</li>
       <li><b>Rest alert when I leave the app:</b> a notification when rest ends and the app is closed or the phone is locked.</li>
       <li><b>Rest-over sound:</b> the chime that plays when rest ends while the app is open. Record your own or choose a file.</li>

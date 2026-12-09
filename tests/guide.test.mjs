@@ -35,6 +35,8 @@ const DOC = {
   bodyAdvice: ["plan.set.bodyadvice"],
   stuckNote: ["plan.set.stuck"],
   warmups: ["plan.set.warmups"],
+  showMax: ["plan.set.max"],
+  maxes: ["plan.set.max"],
   restSeconds: ["plan.set.rest"],
   notifyRest: ["plan.set.notify"],
   plates: ["plan.sec.plates"],
