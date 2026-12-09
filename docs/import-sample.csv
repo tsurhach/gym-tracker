@@ -1,0 +1,5 @@
+title,start_time,end_time,description,exercise_title,superset_id,exercise_notes,set_index,set_type,weight_kg,reps,distance_km,duration_seconds,rpe
+"Test Push","04 Mar 2024, 18:00","04 Mar 2024, 18:50","","Bench Press (Barbell)",,"",0,"warmup",20,10,,,
+"Test Push","04 Mar 2024, 18:00","04 Mar 2024, 18:50","","Bench Press (Barbell)",,"",1,"normal",60,8,,,
+"Test Push","04 Mar 2024, 18:00","04 Mar 2024, 18:50","","Bench Press (Barbell)",,"",2,"normal",60,7,,,
+"Test Push","04 Mar 2024, 18:00","04 Mar 2024, 18:50","","Zottman Curl (Dumbbell)",,"",0,"normal",12,10,,,
