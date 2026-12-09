@@ -332,5 +332,12 @@
   "smith-machine-upright-row": {"region":"side","pattern":"upright-row"},
   "smith-machine-good-morning": {"region":"ham","pattern":"hinge"},
   "cable-preacher-curl": {"region":"biceps","pattern":"curl"},
-  "incline-cable-triceps-extension": {"region":"long-head","pattern":"overhead-extension"}
+  "incline-cable-triceps-extension": {"region":"long-head","pattern":"overhead-extension"},
+  "reverse-lunge": {"region":"quad","pattern":"lunge"},
+  "front-foot-elevated-split-squat": {"region":"quad","pattern":"lunge"},
+  "step-up": {"region":"quad","pattern":"lunge"},
+  "deficit-reverse-lunge": {"region":"quad","pattern":"lunge"},
+  "heel-tap": {"region":"obliques","pattern":"rotation"},
+  "weighted-push-up": {"region":"mid","pattern":"press"},
+  "stability-ball-back-extension": {"region":"lower-back","pattern":"spinal-extension"}
 }

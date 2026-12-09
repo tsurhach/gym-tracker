@@ -167,3 +167,41 @@ test("Chair Dip means Bench Dips (English and Hebrew)", () => {
   assert.equal(matchExercise("Chair Dip", LIB)?.id, "bench-dips");
   assert.ok(HE["bench-dips"].aliases.includes("מקבילים על כיסא"));
 });
+
+// Batch of 7 (reverse lunge, split squat, step-up, deficit lunge, heel tap, weighted push-up, ball back extension):
+// id -> [frames, one natural swap relative]
+const SEVEN = {
+  "reverse-lunge": [1, "forward-lunge"],
+  "front-foot-elevated-split-squat": [2, "bulgarian-split-squat"],
+  "step-up": [2, "dumbbell-step-ups"],
+  "deficit-reverse-lunge": [2, "forward-lunge"],
+  "heel-tap": [2, "russian-twist"],
+  "weighted-push-up": [1, "push-up"],
+  "stability-ball-back-extension": [1, "back-extension"],
+};
+
+test("batch of 7: missing-list, 0 missing", () => {
+  const missing = [];
+  for (const [id, [frames]] of Object.entries(SEVEN)) {
+    const e = byId.get(id);
+    if (!e) { missing.push(id + ": not in library"); continue; }
+    if (e.images !== frames) missing.push(`${id}: images ${e.images}, wanted ${frames}`);
+    if (!e.howto) missing.push(id + ": howto");
+    if (e.equipment !== "body only") missing.push(id + ": equipment " + e.equipment);
+    if (!HE[id]?.he || !HE[id]?.howto) missing.push(id + ": Hebrew name/howto");
+    if (!TAGS[id]?.region || !TAGS[id]?.pattern) missing.push(id + ": tags");
+    for (let i = 0; i < frames; i++)
+      if (!existsSync(new URL(`../img/ex/${id}/${i}.svg`, import.meta.url))) missing.push(`${id}: ${i}.svg`);
+    if (existsSync(new URL(`../img/ex/${id}/${frames}.svg`, import.meta.url))) missing.push(id + ": extra picture");
+  }
+  assert.deepEqual(missing, []);
+  console.log(Object.keys(SEVEN).length + " of 7 added, " + missing.length + " missing");
+});
+
+for (const [id, [, relative]] of Object.entries(SEVEN)) {
+  test(id + ": swaps include " + relative + " and never a deadlift", () => {
+    const t = top(id, 40);
+    assert.ok(t.includes(relative), t.join());
+    assert.ok(!t.some((x) => /deadlift/.test(x)), t.join());
+  });
+}
