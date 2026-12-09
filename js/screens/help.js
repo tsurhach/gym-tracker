@@ -98,7 +98,7 @@ const backupSection = () => [
   "backup",
   t("help.backup.title"),
   t("help.backup.sub"),
-  t("help.backup.body"),
+  t("help.backup.body") + t("help.backup.import"),
 ];
 
 const shareSection = () => [

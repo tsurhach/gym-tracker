@@ -1,6 +1,8 @@
+import { MUSCLES } from "../constants.js";
 import { PLATE_SIZES, gymPlates } from "../logic.js";
 import { exportCsv, exportJson } from "../store.js";
 import { addBackup } from "../sync.js";
+import { applyImport, hasImport, previewImport, readHistory, undoImport } from "../importhistory.js";
 import { buildFullBackup, fmtSize, readBackup } from "../backup.js";
 import { calHtml, bindCal } from "./calui.js";
 import { appearanceHtml, bindAppearance } from "./appearance.js";
@@ -15,7 +17,7 @@ import {
 } from "../rest.js";
 import * as push from "../push.js";
 import { allPictureUrls, confirmSheet, esc, showBanner } from "../ui.js";
-import { applyLang, heEnabled, lang, ltr, ltrText, t as tr, weekday } from "../i18n/index.js";
+import { applyLang, heEnabled, lang, ltr, ltrText, t as tr, tk, weekday } from "../i18n/index.js";
 import { downloadPictures, runningVersion, savedPictureCount } from "../update.js";
 
 // Settings screen (#/settings): everything that used to sit under the plan on the Plan screen.
@@ -178,6 +180,11 @@ export function render(root, ctx) {
       <label class="btn file-btn">${tr("plan.import")}
         <input type="file" data-field="import" accept="application/json,.json" />
       </label>
+      <label class="btn file-btn">${tr("ih.btn")}
+        <input type="file" data-field="history" accept=".csv,.tsv,.txt,text/csv,text/comma-separated-values,text/tab-separated-values,text/plain" />
+      </label>
+      <p class="muted small">${tr("ih.note")}</p>
+      ${hasImport(state) ? `<button class="btn" data-act="undo-import">${tr("ih.undo")}</button>` : ""}
       <p class="muted small" id="app-version">${versionText}</p>
       <p class="muted small" id="credits">${tr("plan.credits")}</p>`,
     )}`;
@@ -229,6 +236,14 @@ export function render(root, ctx) {
         settings[t.dataset.act] = t.dataset.mode;
         applyLang(settings); // page language, direction and wording now; the screen redraws below
         await ctx.save();
+        return;
+      }
+      case "undo-import": {
+        if (!(await confirmSheet(tr("ih.undo.ask"), tr("ih.undo.label"), undefined, { danger: true }))) return;
+        const before = structuredClone(ctx.state);
+        const n = undoImport(ctx.state);
+        if (await ctx.save()) showBanner(tr("ih.undone", { n }), { kind: "ok" });
+        else ctx.state = before;
         return;
       }
       case "export": {
@@ -350,6 +365,7 @@ export function render(root, ctx) {
       }
     } else if (field === "restMin" || field === "restSec") syncRest(ctx);
     else if (field === "import") return importFile(t, ctx);
+    else if (field === "history") return importHistory(t, ctx);
     ctx.save(); // re-renders
   });
 }
@@ -581,4 +597,82 @@ async function importFile(input, ctx) {
   window.dispatchEvent(new HashChangeEvent("hashchange")); // app.js re-renders on this
   if (mediaOk) showBanner(tr("plan.imp.ok"), { kind: "ok" });
   else showBanner(tr("plan.imp.partial"));
+}
+
+// Strong/Hevy CSV -> a sheet with the summary; nothing is saved until "Import" is tapped.
+async function importHistory(input, ctx) {
+  const file = input.files[0];
+  input.value = ""; // allow choosing the same file again
+  if (!file) return;
+  let text = "";
+  try {
+    text = file.size > 10e6 ? "x".repeat(10e6 + 1) : await file.text(); // too big: readHistory refuses with its plain message
+  } catch {}
+  let strongUnit;
+  for (;;) {
+    try {
+      const read = readHistory(text, { strongUnit });
+      const preview = previewImport(read, ctx.library, ctx.state);
+      return historySheet(preview, ctx);
+    } catch (err) {
+      if (err.code !== "unit") return showBanner(`${err.message} ${tr("ih.err.nothing")}`);
+      strongUnit = await askUnit();
+      if (!strongUnit) return;
+    }
+  }
+}
+
+// A Strong file with no unit in it: the owner must say kg or lb (no default).
+function askUnit() {
+  return sheetOf(`<p>${tr("ih.unit.ask")}</p><button class="btn btn-primary" data-v="kg">${tr("ih.unit.kg")}</button> <button class="btn btn-primary" data-v="lb">${tr("ih.unit.lb")}</button> <button class="btn" data-v="">${tr("ui.cancel")}</button>`, (v) => v || null);
+}
+
+// One sheet; resolves with the data-v of the tapped button (mapped by `pick`). Escape or a tap outside = pick("").
+function sheetOf(html, pick, onOpen) {
+  return new Promise((resolve) => {
+    const scrim = document.createElement("div");
+    scrim.className = "scrim";
+    scrim.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" style="max-height:85vh;overflow:auto">${html}</div>`;
+    const done = (v) => {
+      document.removeEventListener("keydown", onKey);
+      scrim.remove();
+      resolve(pick(v, scrim));
+    };
+    const onKey = (e) => e.key === "Escape" && done("");
+    scrim.onclick = (e) => {
+      const b = e.target.closest("[data-v]");
+      if (b) done(b.dataset.v);
+      else if (e.target === scrim) done("");
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.append(scrim);
+    onOpen?.(scrim);
+  });
+}
+
+async function historySheet(p, ctx) {
+  const c = p.counts;
+  const rows = p.sample.map((x) => `<li>${esc(tr("ih.sample.row", { name: x.name, raw: x.raw || "0", unit: x.unit, kg: x.weight, reps: x.reps }))}</li>`).join("");
+  const fresh = p.newExercises
+    .map((n) => `<li><label>${esc(n.name)} <select data-key="${esc(n.key)}">${MUSCLES.map((m) => `<option value="${m}"${m === n.muscle ? " selected" : ""}>${esc(tk("muscle", m))}</option>`).join("")}</select></label></li>`)
+    .join("");
+  const go = c.workouts > 0;
+  const muscles = await sheetOf(
+    `<h2>${tr("ih.title")}</h2>
+    <p>${tr("ih.sum", { w: c.workouts, e: c.exercises, k: c.known, f: c.fresh })}</p>
+    <p class="muted small">${tr("ih.skip", { p: p.skippedPresent, m: p.skippedEmpty, d: p.badDates })}</p>
+    ${rows ? `<p class="small">${tr("ih.sample")}</p><ul class="small">${rows}</ul>` : ""}
+    ${fresh ? `<p class="small">${tr("ih.new.title")}</p><ul class="small" style="list-style:none;padding:0">${fresh}</ul>` : ""}
+    ${go ? "" : `<p>${tr("ih.none")}</p>`}
+    ${go ? `<button class="btn btn-primary" data-v="go">${tr("ih.go")}</button>` : ""}
+    <button class="btn" data-v="">${tr("ui.cancel")}</button>`,
+    (v, scrim) => (v === "go" ? Object.fromEntries([...scrim.querySelectorAll("select[data-key]")].map((s) => [s.dataset.key, s.value])) : null),
+  );
+  if (!muscles) return;
+  applyImport(ctx.state, p, muscles);
+  if (await ctx.save()) showBanner(tr("ih.done", { n: c.workouts }), { kind: "ok" });
+  else {
+    undoImport(ctx.state); // not saved: take the batch back out of memory too
+    showBanner(tr("ih.fail"));
+  }
 }

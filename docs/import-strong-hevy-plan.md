@@ -209,3 +209,15 @@ Cases, each named in the owner's words (CLAUDE.md rule 2), run against the real 
 - Hevy and Strong migration notes (third party): https://repstack.pages.dev/import/strong-csv/ and https://repstack.pages.dev/import/hevy-csv/
 - JEFIT third-party converter: https://github.com/PeFerreira98/Jefit2Strong.csv.converter
 - Our code read: `js/store.js` (isValidState, exportCsv), `js/session.js` (finishSession), `js/planfile.js` (matchExercise, applyPlan, aliases), `js/screens/settingstab.js` and `js/screens/planimport.js` (file inputs).
+
+## Validated 9 Dec
+
+Checked against the code on 9 Dec. These five corrections override the plan above:
+
+1. Entry point is the Settings tab (`js/screens/settingstab.js`, next to backup/restore), not "Plan > Settings".
+2. `isValidState` needs a string `primary` on every custom exercise. New exercises get a muscle guessed from the name, else "Abs", and the owner can change it on the preview. A test keeps the state valid.
+3. The app has warm-up sets: Hevy `warmup` rows import as `warm: true` sets; an exercise with only warm-ups is dropped (like `finishSession`). Strong has no warm-up flag, so all its sets are normal.
+4. `matchExercise` already matches 29 of 30 common names; bracket stripping is a fallback (`resolveName`). One alias added through `EXTRA_ALIASES` ("Triceps Pushdown (Cable - Straight Bar)"). Plain "Dip" stays unmatched on purpose (an existing test says chest or triceps dip is not clear), so it becomes an own exercise.
+5. Built tolerant of all three Strong header variants; unknown or localized headers are refused with a clear message (no wait for the owner's own header row).
+
+What was built: `js/importhistory.js` (pure: `parseCsv`, `readHistory`, `resolveName`, `previewImport`, `applyImport`, `undoImport`), a preview sheet and "Undo last import" button in `settingstab.js`, EN + HE strings (`ih.*`), a line in the Help backup section, `tests/importhistory.test.mjs`, and `./js/importhistory.js` added to the sw.js precache list (the "every js file is precached" test requires it). NOT checked on iPhone: the Files picker showing CSV files, and the sheet layout.
