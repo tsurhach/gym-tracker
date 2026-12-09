@@ -55,6 +55,11 @@ Updated 2026-12-09. Start here in a new session. Read `CLAUDE.md` (9 working rul
 - **Workout together (main 1f62f91, 1026a20, NOT published):** owner 7 Dec "workout together option is best for now, later seeing your friends workout (with their permission)". Workout screen button -> sheet: Open Spotify, paste Jam link (only open.spotify.com / spotify.link; kept in active.jam, dropped on finish), Send link (share sheet, else copy). js/jamsheet.js, tests/workout-together.test.mjs, docs/workout-together.png. Share, copy and Spotify app hand-off NOT checked on iPhone. Female pictures: owner "leave for now"; if ever drawn, one method so all match.
 - Leg raise choice for the machine/cable branch: owner will review after the workout.
 
+## READY 9 Dec, NOT published (sw.js 832b91247ef4, 800/800): optional "Your max" and percentages
+
+- Owner asked: PR per lift + percentages, optional ("not important for every user"), guide updated. Research docs/ganbaru-research.md (Ganbaru Method uses intensity ratings / reps in reserve, no typed max; 5/3/1 apps use a typed max).
+- Built: Settings > General "Show my max and percentages" (settings.showMax, off by default). Exercise screen (not timed): closed panel "Your max": Epley estimate from best 1-10 rep set (warm-ups ignored), "My max" typed per exercise (settings.maxes {id:{kg,at}}) overrides it, percent table 100..60% with approx reps, weights rounded DOWN to loadable (plates or plan step). History line "Estimated max". Help EN+HE. Logic in js/logic.js (epley, estimateMax, parseMax, maxInUse, loadable, percentTable); tests tests/max.test.mjs (20). Pictures docs/max-setting.png, docs/max-panel-en.png, docs/max-panel-he.png (Opus looked; first round fixed: 100% showed above the max, Hebrew kg/colon). NOT checked on iPhone.
+
 ## Feedback page (claude.ai artifact "Workout Tracker Feedback", https://claude.ai/artifact/SJt1YoHJWRy558rVs9SArN)
 
 - Updated 9 Dec to match the app (name, new features, Settings paths, Android install, trophies question). Answers save in its db collection `responses` only for testers with interact level or higher; 0 saved before 9 Dec (viewers could only copy). Owner sent it 9 Dec to all testers incl. 2 new ones, as **Editors** (warned: Editors can edit the page and read all answers; he chose it). Read answers with db_list on collection responses.
