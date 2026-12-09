@@ -299,6 +299,8 @@ const MORE_ALIASES = {
 // Third batch: the full name pass over wger, free-exercise-db and everkinetic, and the exercises added with the
 // Everkinetic drawings (docs/exercise-aliases.md). Same rule: same movement on the same equipment, else leave it out.
 const EXTRA_ALIASES = {
+  // Strong/Hevy export name (history import). Plain "Dip" stays unmatched on purpose: chest or triceps dip is not clear (tests/aliases.test.mjs).
+  "triceps-pushdown": ["triceps pushdown cable straight bar"],
   "bench-press": ["barbell bench press medium grip", "bench press custom"],
   "dumbbell-bench-press": ["benchpress dumbbells"],
   "close-grip-barbell-bench-press": ["bench press narrow grip", "narrow grip bench press"],
