@@ -24,7 +24,7 @@ export default {
   "tour.plan.import": "Import a plan",
   "tour.plan.import.sub": "From a file or a text",
   "tour.plan.more":
-    "Later, in Plan: reorder days, swap exercises, mark a workout as No equipment, make supersets. Backup, sync and sharing are in Settings.",
+    "Later, in Plan: reorder days, swap exercises, mark a workout as No equipment, make supersets. Backup, sync and sharing are in Settings. Lift heavy? Turn on Show my max and percentages in Settings.",
   "tour.wo.title": "Your first workout",
   "tour.wo.b1": "Tap the ring to log a set.",
   "tour.wo.b2": "Set logged. You can change the weight and reps any time.",
