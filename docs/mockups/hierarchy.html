@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock-up: clearer hierarchy (Today / Progress / Plan)</title>
+<link rel="stylesheet" href="../../styles.css" />
+<link rel="stylesheet" href="../../design.css" />
+<style>
+  /* mock-up only */
+  body { padding: 24px; display: flex; gap: 32px; justify-content: center; align-items: flex-start; min-height: 0; }
+  figure { margin: 0; }
+  figcaption { color: var(--muted); font-size: 14px; font-weight: 600; margin-bottom: 8px; text-align: center; }
+  .frame { position: relative; width: 375px; height: 812px; overflow: hidden; background: var(--bg);
+    border: 1px solid var(--line); border-radius: 36px; }
+  .frame #app { padding: 54px var(--pad) 90px; height: 100%; overflow: hidden; }
+  .frame #tabs { position: absolute; padding: 6px 6px 22px; }
+  .frame #tabs a { min-height: 54px; border-radius: 18px; margin: 0 2px; }
+  .frame #tabs a.on { background: var(--accent); color: var(--bg); font-weight: 700; }
+  .frame #tabs a.sel { color: var(--text); font-weight: 700; }
+  .lead { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  /* Today: one filled button, others outline */
+  .hero .btn { background: var(--on-accent); color: #fff; }
+  .btn.outline { background: transparent; border: 1px solid var(--muted); color: var(--text); width: auto; min-height: 40px; padding: 6px 16px; margin: 0; }
+  .sec { font-size: 12px; letter-spacing: .06em; color: var(--muted); font-weight: 700; margin: 4px 4px 8px; text-transform: uppercase; }
+  .card.quiet { background: var(--surface); }
+  .card.row { margin-bottom: 8px; }
+  .hero { margin-bottom: 16px; }
+  /* Progress */
+  .seg .chip { background: var(--surface2); color: var(--muted); border: 0; font-weight: 600; font-size: 15px; }
+  .seg .chip[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--muted); }
+  .week .day { min-height: 70px; }
+  .week .today { border-color: var(--accent); }
+  .week .today .mk { border-color: var(--accent); color: var(--accent); }
+  /* Plan */
+  .daycard { border: 1.5px solid transparent; }
+  .daycard.now { border-color: var(--accent); }
+  .daycard .hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .daycard h2 { font-family: var(--display); font-weight: 800; font-size: 26px; text-transform: uppercase; }
+  .daycard { padding: 10px var(--pad); margin-bottom: 8px; }
+  .daycard ul { margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .tag.now { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .btn.outline.wide { width: 100%; min-height: 52px; background: transparent; }
+</style>
+</head>
+<body>
+<!-- icons copied from index.html -->
+<figure>
+<figcaption>Today</figcaption>
+<div class="frame">
+<main id="app">
+  <h1 class="title">Today</h1>
+  <p class="lead">Friday · Workout 3 of 3 this week · Pull next</p>
+  <section class="hero">
+    <div class="hero-top"><span class="hero-head">Up next</span></div>
+    <h2 class="hero-name">Push</h2>
+    <p class="hero-meta">6 exercises · Chest, Shoulders, Triceps</p>
+    <div class="strip">
+      <span class="day"><i></i>S</span><span class="day done"><i></i>M</span><span class="day"><i></i>T</span>
+      <span class="day done"><i></i>W</span><span class="day"><i></i>T</span><span class="day today"><i></i>F</span><span class="day future"><i></i>S</span>
+    </div>
+    <button class="btn start">Start Push</button>
+  </section>
+  <div class="sec">Or start another</div>
+  <div class="card row"><div class="grow"><div class="ex-name">Pull</div><div class="muted small">5 exercises</div></div><button class="btn outline">Start</button></div>
+  <div class="card row"><div class="grow"><div class="ex-name">Legs</div><div class="muted small">7 exercises</div></div><button class="btn outline">Start</button></div>
+  <div class="card row remind" style="margin-top:16px"><a class="grow" href="#">Add this app to your home screen</a><button class="icon-btn">✕</button></div>
+  <div class="card row remind"><a class="grow" href="#"><b>New here? See how it works</b><br><span class="muted small">A short guide</span></a><button class="icon-btn">✕</button></div>
+  <a class="card weight-card row" href="#"><span class="muted small grow">Body weight</span> <span>82.4 kg</span></a>
+  <p class="small" style="text-align:center"><a href="#" class="muted">How to use this app</a></p>
+</main>
+<nav id="tabs">
+  <a class="on" href="#"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Today</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Progress</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.6" cy="6.5" r="1"/><circle cx="4.6" cy="12" r="1"/><circle cx="4.6" cy="17.5" r="1"/></svg><span>Plan</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a>
+</nav>
+</div>
+</figure>
+
+<figure>
+<figcaption>Progress</figcaption>
+<div class="frame">
+<main id="app">
+  <h1 class="title">Progress</h1>
+  <div class="seg" style="margin-bottom:16px"><button class="chip" aria-pressed="true">Workouts</button><button class="chip" aria-pressed="false">Muscles</button></div>
+  <section class="card">
+    <h3>This week</h3>
+    <div class="week">
+      <div class="day rest"><span class="dn">Sun</span><span class="mk"></span></div>
+      <div class="day trained"><span class="dn">Mon</span><span class="mk">✓</span><span class="wn">Pull</span></div>
+      <div class="day rest"><span class="dn">Tue</span><span class="mk"></span></div>
+      <div class="day trained"><span class="dn">Wed</span><span class="mk">✓</span><span class="wn">Legs</span></div>
+      <div class="day rest"><span class="dn">Thu</span><span class="mk"></span></div>
+      <div class="day today"><span class="dn">Fri</span><span class="mk"></span></div>
+      <div class="day rest"><span class="dn">Sat</span><span class="mk"></span></div>
+    </div>
+  </section>
+  <div class="sec" style="margin-top:16px">Past workouts</div>
+  <a class="card block quiet" href="#"><b>Wed 9 Dec · Legs</b><div class="muted small">7 exercises · 61 min</div></a>
+  <a class="card block quiet" href="#"><b>Mon 7 Dec · Pull</b><div class="muted small">5 exercises · 52 min</div></a>
+  <a class="card block quiet" href="#"><b>Fri 4 Dec · Push</b><div class="muted small">6 exercises · 58 min</div></a>
+</main>
+<nav id="tabs">
+  <a href="#"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Today</span></a>
+  <a class="sel" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Progress</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.6" cy="6.5" r="1"/><circle cx="4.6" cy="12" r="1"/><circle cx="4.6" cy="17.5" r="1"/></svg><span>Plan</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a>
+</nav>
+</div>
+</figure>
+
+<figure>
+<figcaption>Plan</figcaption>
+<div class="frame">
+<main id="app">
+  <h1 class="title">Plan</h1>
+  <p class="subtitle">My program · Build muscle · 3 workouts</p>
+  <section class="card daycard now"><div class="hd"><h2>Push</h2><span class="tag now">Today</span></div>
+    <ul><li>Bench press</li><li>Incline bench press</li><li>Overhead press</li><li>Lateral raise</li><li>Triceps pushdown</li><li>Close-grip bench press</li></ul></section>
+  <section class="card daycard"><div class="hd"><h2>Pull</h2></div>
+    <ul><li>Pull-up</li><li>Barbell row</li><li>Lat pulldown</li><li>Biceps curl</li></ul></section>
+  <section class="card daycard"><div class="hd"><h2>Legs</h2></div>
+    <ul><li>Squat</li><li>Romanian deadlift</li><li>Leg press</li><li>Calf raise</li></ul></section>
+  <button class="btn outline wide" style="margin-top:4px">Edit program</button>
+</main>
+<nav id="tabs">
+  <a href="#"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Today</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Progress</span></a>
+  <a class="sel" href="#"><svg viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.6" cy="6.5" r="1"/><circle cx="4.6" cy="12" r="1"/><circle cx="4.6" cy="17.5" r="1"/></svg><span>Plan</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a>
+</nav>
+</div>
+</figure>
+<script>/* ?f=0|1|2 shows one frame only, for screenshots */
+var f=new URLSearchParams(location.search).get('f');if(f!==null){document.querySelectorAll('figure').forEach(function(e,i){if(i!=f)e.remove();else e.querySelector('figcaption').remove();});document.body.style.padding='0';document.body.style.justifyContent='flex-start';}</script>
+</body>
+</html>

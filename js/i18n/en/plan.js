@@ -258,6 +258,9 @@ export default {
   "plan.goal.note":
     "New exercises start at {sets} sets of {range} reps. To change one exercise, tap it in a workout.",
   "plan.title": "Plan",
+  "plan.programLine": { one: "My program · {goal} · {n} workout", other: "My program · {goal} · {n} workouts" },
+  "plan.edit": "Edit program",
+  "plan.editBack": "My program",
   "plan.none.title": "No workouts yet.",
   "plan.none.sub":
     "Add a workout below, or redo the setup to get a proposed plan.",

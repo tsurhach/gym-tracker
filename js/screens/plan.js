@@ -1,5 +1,5 @@
 import { GOALS, MUSCLES } from "../constants.js";
-import { bwMode, parseNum, plateRule, toggleHomeWeights, toggleNoEquip } from "../logic.js";
+import { bwMode, parseNum, plateRule, upNext, toggleHomeWeights, toggleNoEquip } from "../logic.js";
 import { blankWorkouts } from "../proposal.js";
 import { applyGoal, deleteCustomExercise, setCustomTimed } from "../session.js";
 import { openPicker } from "../picker.js";
@@ -18,7 +18,7 @@ import { deleteMedia } from "../media.js";
 import { parseRest } from "../rest.js";
 import * as push from "../push.js";
 import { confirmSheet, esc, fmtKg, showBanner } from "../ui.js";
-import { ltr, ltrText, t as tr, tk, exTwo } from "../i18n/index.js";
+import { ltr, ltrText, t as tr, tk, exTwo, exName } from "../i18n/index.js";
 
 
 
@@ -271,6 +271,26 @@ function workoutHtml(w, ctx, i, n) {
 }
 
 
+// Plan opens on My program: read-only day cards, the workout Today would start highlighted. Editing is behind #/plan/edit.
+export const renderPlan = (root, ctx) => (ctx.params?.id === "edit" ? render(root, ctx) : renderProgram(root, ctx));
+
+export function renderProgram(root, ctx) {
+  const { state } = ctx;
+  const { sch, next } = upNext(state);
+  const n = state.workouts.length;
+  const cards = state.workouts
+    .map((w) => {
+      const now = w === next;
+      return `<section class="card daycard${now ? " now" : ""}"><div class="hd"><h2 dir="auto">${esc(w.name)}</h2>${now ? `<span class="tag now">${tr(sch.kind === "train" ? "today.today" : "today.upNext")}</span>` : ""}</div>
+        <ul>${w.items.map((it) => `<li dir="auto">${esc(exName(it.exerciseId, ctx.lookup(it.exerciseId)?.name ?? tr("plan.unknown")))}</li>`).join("")}</ul></section>`;
+    })
+    .join("");
+  root.innerHTML = `<h1 class="title">${tr("plan.title")}</h1>
+    <p class="subtitle">${tr("plan.programLine", { goal: tk("goal", state.settings.goal), n })}</p>
+    ${cards || `<section class="card empty"><b>${tr("plan.none.title")}</b><p class="muted">${tr("plan.none.sub")}</p></section>`}
+    <a class="btn outline wide" href="#/plan/edit">${tr("plan.edit")}</a>`;
+}
+
 export function render(root, ctx) {
   const { state } = ctx;
   const { settings } = state;
@@ -286,7 +306,8 @@ export function render(root, ctx) {
     )
     .join("")}</div>
       <p class="muted small" style="margin-top:8px">${tr("plan.goal.note", { sets: ltr(GOALS[settings.goal].sets), range: ltr(`${GOALS[settings.goal].repMin}–${GOALS[settings.goal].repMax}`) })}</p>`;
-  root.innerHTML = `<h1 class="title">${tr("plan.title")}</h1>
+  root.innerHTML = `<div class="row topbar"><a class="back" href="#/plan"><span class="flip">‹</span> ${tr("plan.editBack")}</a></div>
+    <h1 class="title">${tr("plan.title")}</h1>
     ${state.workouts.map((w, i) => workoutHtml(w, ctx, i, state.workouts.length)).join("") || `<section class="card empty"><b>${tr("plan.none.title")}</b><p class="muted">${tr("plan.none.sub")}</p></section>`}
     <button class="btn" data-act="add-workout">${tr("plan.add.workout")}</button>
     ${section("g:goal", tr("plan.sec.goal"), goalHtml)}

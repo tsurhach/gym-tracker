@@ -203,7 +203,7 @@ h3 {
 }
 .hero .btn {
   background: var(--on-accent);
-  color: var(--accent);
+  color: #fff;
   margin-bottom: 0;
   min-height: 54px;
   font-size: 17px;
@@ -244,6 +244,99 @@ h3 {
   opacity: 0.7;
 }
 #tabs a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 700;
+}
+/* Today is always the filled accent pill: Start is one tap away from anywhere */
+#tabs {
+  padding: 6px 6px var(--safe-bottom);
+}
+#tabs a {
+  margin: 0 2px;
+  border-radius: 18px;
+  min-height: 54px;
+}
+#tabs a[data-tab="today"] {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+/* Clear hierarchy: filled = the one main action, outline = the rest */
+.btn.outline {
+  background: transparent;
+  border: 1px solid var(--muted);
+  color: var(--text);
+  width: auto;
+  min-height: 40px;
+  padding: 6px 16px;
+  margin: 0;
+}
+.btn.outline.wide {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 4px;
+}
+.lead {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+.below {
+  margin-top: 16px;
+}
+/* Progress: Workouts | Muscles. The chosen one is a quiet outline, not accent-filled */
+.seg a.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface2);
+  border: 0;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+.seg a.chip[aria-current="page"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+.title + .seg {
+  margin: 0 0 16px;
+}
+/* Plan: My program */
+.daycard {
+  border: 1.5px solid transparent;
+  padding: 10px var(--pad);
+  margin-bottom: 8px;
+}
+.daycard.now {
+  border-color: var(--accent);
+}
+.daycard .hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.daycard h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 26px;
+  text-transform: uppercase;
+}
+.daycard ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.tag.now {
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 700;
 }
 

@@ -102,12 +102,12 @@ test("everything else is in Settings: settings, plates, backup, sync, people, gu
   );
 });
 
-test("the bottom bar has a fifth tab, Settings, after Plan; sync, people, guide and backup screens highlight it", () => {
+test("the bottom bar has Settings as its last tab, after Plan; sync, people, guide and backup screens highlight it", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const tabs = [...html.matchAll(/<a href="#\/(\w+)" data-tab="(\w+)">/g)].map(
     (m) => m[2],
   );
-  assert.deepEqual(tabs, ["today", "history", "muscles", "plan", "settings"]);
+  assert.deepEqual(tabs, ["today", "history", "plan", "settings"]);
   assert.equal(t("tab.settings"), "Settings");
   const app = readFileSync(new URL("../js/app.js", import.meta.url), "utf8");
   const map = app.slice(

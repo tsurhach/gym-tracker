@@ -98,7 +98,7 @@ export function render(root, ctx) {
     root.innerHTML = `<h1 class="title">${tr("setup.title")}</h1>
     <p class="subtitle">${tr("setup.step", { step: ltr(d.step) })}</p>
     ${stepHtml(d, ctx)}
-    ${ctx.state.workouts.length ? `<a class="btn" href="#/plan">${tr("setup.cancel")}</a>` : ""}`;
+    ${ctx.state.workouts.length ? `<a class="btn" href="#/plan/edit">${tr("setup.cancel")}</a>` : ""}`;
   };
   draw();
 
