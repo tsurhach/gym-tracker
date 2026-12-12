@@ -86,7 +86,7 @@ export default {
   "today.dismissReminder": "סגירת התזכורת",
   "today.lineCount": "אימון {n} מתוך {goal} השבוע",
   "today.lineOver": "אימון {n} השבוע",
-  "today.lineNext": "{name} הבא",
+  "today.lineNext": "הבא: {name}",
   "today.bodyWeight": "משקל גוף",
   "today.howTo": "איך משתמשים באפליקציה",
   "today.discardAsk": "לבטל את האימון? כל מה שנרשם בו יימחק.",
@@ -116,7 +116,8 @@ export default {
   "jam.open": "פתיחת Spotify",
   "jam.premium": "כדי להתחיל Jam צריך Spotify Premium.",
   "jam.step2": "הדבקת הקישור של ה-Jam כאן",
-  "jam.bad": "זה לא קישור של Spotify. הוא אמור להתחיל ב-https://open.spotify.com/ או ב-https://spotify.link/",
+  "jam.bad":
+    "זה לא קישור של Spotify. הוא אמור להתחיל ב-https://open.spotify.com/ או ב-https://spotify.link/",
   "jam.step3": "שליחת הקישור לחבר",
   "jam.send": "שליחת הקישור",
   "jam.close": "סגירה",
@@ -206,7 +207,8 @@ export default {
   "exercise.max.sumNone": "המקסימום שלך",
   "exercise.max.typed": "המקסימום שלי: {kg} (הוזן: {date})",
   "exercise.max.est": "הערכה לפי {set}, {date}",
-  "exercise.max.none": "עדיין אין הערכה. צריך סט עבודה מתועד של 1 עד 10 חזרות עם משקל.",
+  "exercise.max.none":
+    "עדיין אין הערכה. צריך סט עבודה מתועד של 1 עד 10 חזרות עם משקל.",
   "exercise.max.field": "המקסימום שלי (kg)",
   "exercise.max.ph": "המקסימום שלי (kg)",
   "exercise.max.save": "שמירה",
@@ -352,8 +354,7 @@ export default {
   "rate.feel.1": "לא טוב",
   "rate.feel.2": "בסדר",
   "rate.feel.3": "טוב",
-  "rate.afterHint":
-    "את זה אפשר להוסיף גם אחר כך, מהאימון בהתקדמות, עד 7 ימים.",
+  "rate.afterHint": "את זה אפשר להוסיף גם אחר כך, מהאימון בהתקדמות, עד 7 ימים.",
   "rate.why": "מה הפריע?",
   "rate.why.sleep": "שינה לא טובה",
   "rate.why.tired": "עייפות",
