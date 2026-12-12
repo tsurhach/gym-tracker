@@ -119,7 +119,7 @@ test("Today's line in Hebrew", () => {
   setLang("he");
   try {
     const line = today.summaryLine(stateOf(), NOW);
-    assert.match(line, /^יום רביעי · אימון 1 מתוך 3 השבוע · .*הבא$/);
+    assert.match(line, /^יום רביעי · אימון 1 מתוך 3 השבוע · הבא: .+$/);
   } finally {
     setLang("en");
   }
