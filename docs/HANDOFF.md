@@ -2,6 +2,16 @@
 
 Updated 2026-12-09. Start here in a new session. Read `CLAUDE.md` (9 working rules) first.
 
+## READY 13 Dec, NOT published (sw.js 14b2d8a0c3c1, 810/810): clear hierarchy, 4 tabs
+
+- What changed:
+  - The tester's feedback, as planned in docs/ux-hierarchy-plan.md. The mock-ups are approved, and the built screenshots are in docs/mockups/built-*.png.
+  - The bar is Today · Progress · Plan · Settings. Today is always the filled pill. Progress is History plus Muscles behind a Workouts | Muscles switch, with the route still #/history and #/muscles.
+  - Today has one filled Start with white text, outline Start buttons for other workouts, and the line "<Day> · Workout N of G this week · next: X". The banners, body weight and guide link are below. "Last 7 days" is removed.
+  - Plan opens on My program, with the up-next workout highlighted. The old editor is at #/plan/edit behind "Edit program".
+  - New tests: tests/hierarchy.test.mjs (10).
+- Waiting on: the owner's "Yes, publish", then the home check. Not checked on iPhone.
+
 ## Where things stand
 
 - **Live:** https://tsurhach.github.io/gym-tracker/ (main `b0939c1`, sw.js VERSION `d0b1a8a68656`, 747/747 tests, released 8 Dec). The phone shows its version at the bottom of Plan > Settings.
