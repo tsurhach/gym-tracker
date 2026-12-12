@@ -424,8 +424,14 @@ export function renderProgress(root, ctx) {
       .join("")}`;
 }
 
+// Progress tab: the title and the Workouts | Muscles switch (history and muscles are one tab). cur = "history" | "muscles".
+export const progressHead = (cur) => `<h1 class="title">${t("history.title")}</h1>
+    <div class="seg" role="group" aria-label="${t("history.switchAria")}">${[["history", "history.tabWorkouts"], ["muscles", "history.tabMuscles"]]
+      .map(([k, s]) => `<a class="chip" href="#/${k}"${k === cur ? ' aria-current="page"' : ""}>${t(s)}</a>`)
+      .join("")}</div>`;
+
 export function render(root, ctx) {
   if (ctx.params.id) return sessionScreen(root, ctx);
-  root.innerHTML = `<h1 class="title">${t("history.title")}</h1>
+  root.innerHTML = `${progressHead("history")}
     <p class="subtitle">${t("history.subtitle")}</p>${listHtml(ctx.state, ctx)}`;
 }

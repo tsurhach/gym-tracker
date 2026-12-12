@@ -45,13 +45,13 @@ export default {
   "help.plan.title": "Set up your plan",
   "help.plan.sub": "Your workouts and exercises.",
   "help.plan.body": `<p>The first time, the app asks a few questions and suggests a plan. Just answer and tap <b>Propose my plan</b>.</p>
-    <p>Later, go to <b>Plan</b>, then <b>Change the whole plan</b>:</p>
+    <p>Later, go to <b>Plan</b>, tap <b>Edit program</b>, then <b>Change the whole plan</b>:</p>
     <ul>
       <li><b>Ready-made programs</b>: pick one and use it.</li>
       <li><b>Build a plan with AI</b>: the app gives you words to copy into an AI app. Paste its answer back.</li>
     </ul>
-    <p>You can also change any workout in Plan by hand.</p>
-    <p><b>Training at home, or without equipment?</b> In Plan, open a workout and switch on <b>No equipment</b>. Adding exercises then starts on <b>Bodyweight</b>, and swaps list bodyweight moves first. In any exercise list, tap <b>Bodyweight</b> to see only exercises with no machines or weights. They carry a small <b>BW</b> tag. Tap it again to see everything. Your ticks stay, so one workout can mix both, like pull-ups and a lat pulldown. Switch on <b>Home weights</b> too if you have bottles, a backpack or a bag of rice: dumbbell moves then count as home moves.</p>
+    <p>You can also change any workout by hand: <b>Plan</b>, then <b>Edit program</b>.</p>
+    <p><b>Training at home, or without equipment?</b> In Plan, tap <b>Edit program</b>, open a workout and switch on <b>No equipment</b>. Adding exercises then starts on <b>Bodyweight</b>, and swaps list bodyweight moves first. In any exercise list, tap <b>Bodyweight</b> to see only exercises with no machines or weights. They carry a small <b>BW</b> tag. Tap it again to see everything. Your ticks stay, so one workout can mix both, like pull-ups and a lat pulldown. Switch on <b>Home weights</b> too if you have bottles, a backpack or a bag of rice: dumbbell moves then count as home moves.</p>
     <p><b>Weekly schedule (optional):</b> in Settings, open <b>Weekly schedule</b> and tap your training days. Today then shows that day's workout, and says <b>Rest day</b> on the others. Without a schedule, the app just suggests the next workout in order.</p>
     <p><b>Calendar (optional):</b> in Settings &gt; Weekly schedule, switch on <b>Calendar</b> and tap <b>Add to Apple Calendar</b> or <b>Add to Google Calendar</b> (or copy the link). Your planned training days show in your calendar, all day or at the time you pick. Only workout names and days leave the phone. Calendar apps check for changes on their own schedule (Google can take a day). Reminders are off: turn on alerts for the Gym Tracker calendar in your calendar app's settings. Make a new link or turn it off there at any time.</p>`,
   "help.workout.title": "Do a workout",
@@ -74,10 +74,10 @@ export default {
   "help.supersets.sub": "Switch between two exercises.",
   "help.supersets.body": `<p>A superset means you do one set of one exercise, then one set of the next, and so on. Nothing changes unless you make one.</p>
     <ol>
-      <li>In <b>Plan</b>, open a workout and tap <b>Superset…</b>.</li>
+      <li>In <b>Plan</b>, tap <b>Edit program</b>, open a workout and tap <b>Superset…</b>.</li>
       <li>Tap the exercises in the order you want. Choose when to rest. Tap <b>Make superset</b>.</li>
     </ol>
-    <p>When you tick a set, the app opens the next exercise of the superset for you. To change or remove it, tap its <b>Superset</b> tag in Plan.</p>`,
+    <p>When you tick a set, the app opens the next exercise of the superset for you. To change or remove it, tap its <b>Superset</b> tag in Plan, Edit program.</p>`,
   "help.heavier.title": "“Go heavier” advice",
   "help.heavier.sub": "Only a suggestion.",
   "help.heavier.body": `<p>If you did all your reps on every set last time, the app says something like "Try 42.5 kg today". It means you may be ready for a bit more weight.</p>
@@ -90,7 +90,7 @@ export default {
     <p><b>Pictures:</b> each exercise has a line drawing with two frames, the start and the end of the move. They fade into each other. Turn them off with <b>Show exercise photos</b> in <b>Settings</b>.</p>
     <p><b>Your own photo or video:</b> on an exercise you added yourself, tap <b>Add photo or video</b>.</p>
     <p><b>Plates per side:</b> for bar exercises the app shows which plates to put on each side.</p>
-    <p><b>Your max and percentages (optional):</b> turn on <b>Show my max and percentages</b> in <b>Settings</b>. Each exercise then has a closed <b>Your max</b> panel under the sets. It shows an estimate from your best logged set of 1 to 10 reps (warm-up sets do not count), worked out as weight × (1 + reps ÷ 30). If you know your tested max, type it in <b>My max (kg)</b> and tap <b>Save</b>. It replaces the estimate, and <b>Clear</b> removes it. The table shows 100% down to 60% of that max, with the weight and the reps you can roughly do. It is approximate, and the weights are rounded to what your plates can make. Timed exercises have no max. In History, the estimate also shows under the chart.</p>
+    <p><b>Your max and percentages (optional):</b> turn on <b>Show my max and percentages</b> in <b>Settings</b>. Each exercise then has a closed <b>Your max</b> panel under the sets. It shows an estimate from your best logged set of 1 to 10 reps (warm-up sets do not count), worked out as weight × (1 + reps ÷ 30). If you know your tested max, type it in <b>My max (kg)</b> and tap <b>Save</b>. It replaces the estimate, and <b>Clear</b> removes it. The table shows 100% down to 60% of that max, with the weight and the reps you can roughly do. It is approximate, and the weights are rounded to what your plates can make. Timed exercises have no max. In Progress, the estimate also shows under the chart.</p>
     <p><b>New best:</b> a 🏆 shows when a set is heavier than ever, or has more reps than ever at that weight. When you finish, you see a short summary with your new bests.</p>`,
   "help.settings.title": "Settings, one by one",
   "help.settings.sub": "Look, language, rest, photos and more.",
@@ -108,7 +108,7 @@ export default {
       <li><b>Rest alert when I leave the app:</b> a notification when rest ends and the app is closed or the phone is locked.</li>
       <li><b>Rest-over sound:</b> the chime that plays when rest ends while the app is open. Record your own or choose a file.</li>
     </ul>
-    <p>More choices (<b>Default sets and reps</b> is in Plan, the others are in Settings):</p>
+    <p>More choices (<b>Default sets and reps</b> is in Plan, Edit program, the others are in Settings):</p>
     <ul>
       <li><b>Default sets and reps:</b> Strength, Build muscle or Endurance. New exercises start with these sets and reps.</li>
       <li><b>Weekly schedule:</b> your training days. <b>Show my training days in my calendar</b> puts them in Apple or Google Calendar.</li>
@@ -116,11 +116,12 @@ export default {
       <li><b>Backup and export:</b> save a backup file or load one. See "Backup file".</li>
       <li><b>People:</b> <b>Your name for others</b> and <b>Show my body weight to my coach</b>. See "Coach and friends".</li>
     </ul>`,
-  "help.progress.title": "History, Muscles, Body weight",
+  "help.progress.title": "Progress, Body weight",
   "help.progress.sub": "See how you are doing.",
-  "help.progress.body": `<p><b>History:</b> every past workout. Tap one to fix a mistake. Tap an exercise name for its chart.</p>
-    <p><b>Rating:</b> when you finish, tell the app how it felt, or tap <b>Skip</b>. Tap a workout in History to change it. It is never shared with friends or coaches.</p>
-    <p><b>Muscles:</b> a row of this week's days shows what you trained on each one, and below it are the sets each muscle got this week and which ones you missed.</p>
+  "help.progress.body": `<p><b>Progress</b> has two views at the top, <b>Workouts</b> and <b>Muscles</b>.</p>
+    <p><b>Workouts:</b> every past workout. Tap one to fix a mistake. Tap an exercise name for its chart.</p>
+    <p><b>Rating:</b> when you finish, tell the app how it felt, or tap <b>Skip</b>. Tap a workout in Progress to change it. It is never shared with friends or coaches.</p>
+    <p><b>Muscles</b> (the other view in Progress): a row of this week's days shows what you trained on each one, and below it are the sets each muscle got this week and which ones you missed.</p>
     <p><b>Body weight:</b> on Today, tap <b>Body weight</b> to log your weight now and then.</p>`,
   "help.sync.title": "Sync",
   "help.sync.sub": "Optional. Keeps your data if you lose your phone.",
@@ -183,8 +184,7 @@ export default {
   "app.calRefused": "Your calendar could not be updated. Try shortening your workout names.",
   "tab.aria": "Main",
   "tab.today": "Today",
-  "tab.history": "History",
-  "tab.muscles": "Muscles",
+  "tab.history": "Progress",
   "tab.plan": "Plan",
   "tab.settings": "Settings",
 };

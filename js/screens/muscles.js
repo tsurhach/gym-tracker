@@ -2,6 +2,7 @@ import { MUSCLES } from "../constants.js";
 import { firstDayOf, muscleName, muscleTallyWeek, weekMuscles } from "../logic.js";
 import { t, weekday } from "../i18n/index.js";
 import { esc } from "../ui.js";
+import { progressHead } from "./history.js";
 
 const MARK = { trained: "&#10003;", missed: "!", rest: "&ndash;", planned: "" };
 
@@ -33,6 +34,6 @@ export function render(root, ctx) {
       ).join("")}</section>
       ${zero.length ? `<section class="card"><div class="stuck">${t("muscles.notTrained")}</div><div class="tags">${zero.map((m) => `<span class="tag">${esc(muscleName(m))}</span>`).join(" ")}</div></section>` : ""}`
     : `<section class="card"><p><b>${t("muscles.none")}</b></p><p class="muted">${t("muscles.noneHint")}</p></section>`;
-  root.innerHTML = `<h1 class="title">${t("muscles.title")}</h1>
+  root.innerHTML = `${progressHead("muscles")}
     <p class="subtitle">${t("muscles.subtitle")}</p>${weekCard(ctx.state, now)}${body}`;
 }

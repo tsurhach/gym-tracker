@@ -377,6 +377,13 @@ export function scheduleToday(state, date = new Date()) {
   return { kind: "none" };
 }
 
+// The workout Today puts in the card: { sch, next } (next = the plan's workout, or undefined with an empty plan). Plan highlights the same one.
+export function upNext(state) {
+  const sch = scheduleToday(state);
+  const id = sch.kind === "train" ? sch.workoutId : sch.kind === "rest" ? sch.next.workoutId : nextWorkoutId(state.workouts, state.sessions);
+  return { sch, next: state.workouts.find((w) => w.id === id) ?? state.workouts[0] };
+}
+
 // The current calendar week, first = first day of the week (0 Sun .. 6 Sat): { dow, today, done, future }.
 // Days after today are future: shown dimmed and never done.
 export function weekStrip(sessions, now, first = 1) {

@@ -42,7 +42,7 @@ const screens = {
   progress: { render: history.renderProgress },
   muscles,
   weight,
-  plan,
+  plan: { render: plan.renderPlan },
   settings,
   setup,
   import: planimport,
@@ -55,6 +55,7 @@ const TAB_OF = {
   workout: "today",
   exercise: "today",
   progress: "history",
+  muscles: "history",
   weight: "today",
   setup: "plan",
   import: "plan",
@@ -69,7 +70,7 @@ const TAB_OF = {
 export function applyTabs() {
   const nav = document.getElementById("tabs");
   nav.setAttribute("aria-label", t("tab.aria"));
-  const label = { today: t("tab.today"), history: t("tab.history"), muscles: t("tab.muscles"), plan: t("tab.plan"), settings: t("tab.settings") };
+  const label = { today: t("tab.today"), history: t("tab.history"), plan: t("tab.plan"), settings: t("tab.settings") };
   for (const a of nav.querySelectorAll("a[data-tab]")) a.querySelector("span").textContent = label[a.dataset.tab];
 }
 

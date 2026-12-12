@@ -19,7 +19,7 @@ const MAX_FILE = 1_000_000;
 
 const head = (t, sub = "") =>
   `<h1 class="title">${esc(t)}</h1>${sub ? `<p class="muted" style="margin:0 0 12px">${sub}</p>` : ""}`;
-const back = () => `<a class="btn" href="#/plan">${tr("import.back")}</a>`;
+const back = () => `<a class="btn" href="#/plan/edit">${tr("import.back")}</a>`;
 // A bundled program in the page language (programs.json "he": name, notes, day names). Exercise names stay English (matched to ids).
 const inLang = (p) =>
   lang() === "he" && p.he ? { ...p, name: p.he.name, notes: p.he.notes, days: p.days.map((d, i) => ({ ...d, name: p.he.days[i] ?? d.name })) } : p;

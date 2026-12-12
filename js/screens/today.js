@@ -1,5 +1,4 @@
-import { MUSCLES } from "../constants.js";
-import { kgHtml, minHtml, muscleName, muscleTally, nextWorkoutId, scheduleToday, firstDayOf, goalAt, weekChip, weekStrip } from "../logic.js";
+import { kgHtml, minHtml, muscleName, upNext, firstDayOf, goalAt, weekChip, weekStrip, weeklyGoal } from "../logic.js";
 import { t, weekday } from "../i18n/index.js";
 import { discardSession, startSession } from "../session.js";
 import { confirmSheet, esc, fmtKg, preloadPictures } from "../ui.js";
@@ -33,8 +32,26 @@ function hero(state, now, head, name, meta, action) {
     </section>`;
 }
 
+// "Friday · Workout 3 of 3 this week · Pull next": the number is this one (trained days + 1, or the count if today is done).
+// Past the goal: "Workout 4 this week". One workout in the plan: no "next".
+export function summaryLine(state, now = Date.now()) {
+  const { next } = upNext(state);
+  const days = weekStrip(state.sessions, now, firstDayOf(state.settings));
+  const n = days.filter((d) => d.done).length + (days.some((d) => d.today && d.done) ? 0 : 1);
+  const goal = weeklyGoal(state);
+  const ws = state.workouts;
+  const after = ws.length > 1 && next ? ws[(ws.indexOf(next) + 1) % ws.length] : null;
+  return [
+    weekday(new Date(now).getDay(), "long"),
+    n > goal ? t("today.lineOver", { n }) : t("today.lineCount", { n, goal }),
+    after && t("today.lineNext", { name: after.name }),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
 function startBtn(w, primary) {
-  return `<button class="btn${primary ? " btn-primary start" : ""}" data-act="start" data-w="${esc(w.id)}">${t("today.start", { name: esc(w.name) })}</button>`;
+  return `<button class="btn${primary ? " btn-primary start" : " outline"}" data-act="start" data-w="${esc(w.id)}">${t("today.start", { name: esc(w.name) })}</button>`;
 }
 
 const tags = (w) =>
@@ -69,10 +86,7 @@ export function render(root, ctx) {
       )}
       <button class="btn btn-warn" data-act="discard">${t("today.discardBtn")}</button>`;
   } else {
-    const sch = scheduleToday(state);
-    const nextId =
-      sch.kind === "train" ? sch.workoutId : sch.kind === "rest" ? sch.next.workoutId : nextWorkoutId(state.workouts, state.sessions);
-    const next = state.workouts.find((w) => w.id === nextId) ?? state.workouts[0];
+    const { sch, next } = upNext(state);
     const others = state.workouts.filter((w) => w !== next);
     const heading = { none: t("today.upNext"), train: sch.done ? t("today.doneToday") : t("today.today"), rest: t("today.restDay") }[sch.kind];
     const count = t("today.exercises", { n: next.items.length });
@@ -98,7 +112,7 @@ export function render(root, ctx) {
               .map(
                 (w) => `<div class="card row">
           <div class="grow"><div class="ex-name">${esc(w.name)}</div><div class="muted small">${t("today.exercises", { n: w.items.length })}</div></div>
-          <button class="btn inline" data-act="start" data-w="${esc(w.id)}">${t("today.startShort")}</button>
+          <button class="btn outline" data-act="start" data-w="${esc(w.id)}">${t("today.startShort")}</button>
         </div>`,
               )
               .join("")}`
@@ -106,9 +120,6 @@ export function render(root, ctx) {
       }`;
   }
 
-  const week = state.sessions.filter((s) => s.startedAt >= now - 7 * DAY_MS);
-  const tally = muscleTally(state.sessions, now);
-  const missing = MUSCLES.filter((m) => !tally[m]);
   const remind =
     (state.settings.backupNudgeDismissedAt == null ||
       now - state.settings.backupNudgeDismissedAt > 7 * DAY_MS) &&
@@ -119,7 +130,11 @@ export function render(root, ctx) {
 
   const newHere = !state.sessions.length && !a && !seen("newCard");
   const addApp = !isInstalled() && !seen("installBanner");
+  // The workout first; tips, reminders, body weight and the guide link below it.
   root.innerHTML = `<h1 class="title">${t("today.title")}</h1>
+    ${a ? "" : `<p class="lead">${esc(summaryLine(state, now))}</p>`}
+    ${main}
+    <div class="below">
     ${
       addApp
         ? `<div class="card row remind"><a class="grow" href="#/help/install">${t("today.addApp")}</a>
@@ -138,22 +153,9 @@ export function render(root, ctx) {
           <button class="icon-btn" data-act="dismiss" aria-label="${t("today.dismissReminder")}">✕</button></div>`
         : ""
     }
-    ${main}
-    <section class="card">
-      <h3 style="margin-top:0">${t("today.last7")}</h3>
-      ${
-        week.length
-          ? `<p class="stat">${t("today.workouts", { n: week.length, count: `<b>${week.length}</b>` })}</p>`
-          : `<p class="muted">${t("today.noWorkouts")}</p>`
-      }
-      ${
-        missing.length
-          ? `<p class="muted small" style="margin:8px 0 6px">${t("today.notTrained")}</p><div class="tags">${missing.map((m) => `<span class="tag">${esc(muscleName(m))}</span>`).join(" ")}</div>`
-          : `<p class="muted small">${t("today.allTrained")}</p>`
-      }
-    </section>
     <a class="card weight-card" href="#/weight"><span class="muted small">${t("today.bodyWeight")}</span> <span>${weightText(state.bodyWeights)}</span></a>
-    <p class="small" style="text-align:center"><a href="#/help" class="muted" style="display:inline-block;padding:14px 12px">${t("today.howTo")}</a></p>`;
+    <p class="small" style="text-align:center"><a href="#/help" class="muted" style="display:inline-block;padding:14px 12px">${t("today.howTo")}</a></p>
+    </div>`;
 
   root.addEventListener("click", async (e) => {
     const el = e.target.closest("[data-act]");
