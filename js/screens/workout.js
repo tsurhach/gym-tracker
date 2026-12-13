@@ -14,11 +14,22 @@ export function lastText(sets, timed = false) {
   const kg = (w) => fmtKg(w);
   if (timed) sets = sets.map((s) => ({ ...s, reps: fmtTime(s.reps) }));
   if (sets.every((s) => s.weight === 0))
-    return t("workout.lastBody", { reps: ltrText(sets.map((s) => s.reps).join(", ")) });
+    return t("workout.lastBody", {
+      reps: ltrText(sets.map((s) => s.reps).join(", ")),
+    });
   if (sets.every((s) => s.weight === sets[0].weight)) {
-    return ltrText(t("workout.lastSame", { kg: kg(sets[0].weight), reps: sets.map((s) => s.reps).join(", ") }));
+    return ltrText(
+      t("workout.lastSame", {
+        kg: kg(sets[0].weight),
+        reps: sets.map((s) => s.reps).join(", "),
+      }),
+    );
   }
-  return ltrText(t("workout.lastMixed", { sets: sets.map((s) => `${kg(s.weight)} × ${s.reps}`).join(", ") }));
+  return ltrText(
+    t("workout.lastMixed", {
+      sets: sets.map((s) => `${kg(s.weight)} × ${s.reps}`).join(", "),
+    }),
+  );
 }
 
 // The plan item (sets, rep range, step) behind an entry (a swapped-in entry carries the old one's). Added-on exercises use goal defaults.
@@ -54,7 +65,12 @@ function rowHtml(e, ctx) {
     sub = `<div class="muted small">${t("workout.partial", { done, total })}</div>`;
   } else {
     const prev = lastSets(state, e.exerciseId);
-    const a = advice(prev, itemFor(state, e.exerciseId, ctx.lookup(e.exerciseId)), ctx.lookup(e.exerciseId), state.settings);
+    const a = advice(
+      prev,
+      itemFor(state, e.exerciseId, ctx.lookup(e.exerciseId)),
+      ctx.lookup(e.exerciseId),
+      state.settings,
+    );
     if (a.kind === "heavier")
       sub = `<div class="up small">↑ ${esc(a.message)}</div>`;
     else if (prev)
@@ -69,7 +85,10 @@ function rowHtml(e, ctx) {
 // Entries as list blocks: members of a superset together (alternation order, where the first member was),
 // every other run of entries as one plain block.
 function blocks(a) {
-  const groups = supersetsOf(a.supersets, a.entries.map((e) => e.exerciseId));
+  const groups = supersetsOf(
+    a.supersets,
+    a.entries.map((e) => e.exerciseId),
+  );
   let list = a.entries;
   for (const g of groups) list = groupItems(list, g.ids);
   const out = [];
@@ -97,7 +116,7 @@ export function render(root, ctx) {
     )
     .join("");
   const mins = Math.max(0, Math.floor((Date.now() - a.startedAt) / 60000));
-  root.innerHTML = `<div data-rest-slot></div><div class="row">
+  root.innerHTML = `<div data-rest-slot></div><div class="row topbar"><a class="back" href="#/today"><span class="flip">‹</span> ${t("tab.today")}</a></div><div class="row">
       <h1 class="title grow">${esc(a.workoutName)}</h1>
       <span class="muted">${minHtml(mins)}</span>
     </div>
@@ -119,8 +138,11 @@ export function render(root, ctx) {
         },
         {
           exclude: new Set(a.entries.map((e) => e.exerciseId)),
-          muscles: state.workouts.find((x) => x.id === state.active?.workoutId)?.muscles,
-          bodyweight: bwMode(state.workouts.find((x) => x.id === state.active?.workoutId)),
+          muscles: state.workouts.find((x) => x.id === state.active?.workoutId)
+            ?.muscles,
+          bodyweight: bwMode(
+            state.workouts.find((x) => x.id === state.active?.workoutId),
+          ),
         },
       );
       return;
@@ -133,17 +155,16 @@ export function render(root, ctx) {
     const open = sets.filter((s) => !s.done).length;
     const anyDone = sets.length - open > 0;
     let msg = null;
-    if (!anyDone)
-      msg = t("workout.noneConfirmed");
-    else if (open > 0)
-      msg = t("workout.openAsk", { n: open });
+    if (!anyDone) msg = t("workout.noneConfirmed");
+    else if (open > 0) msg = t("workout.openAsk", { n: open });
     if (msg && !(await confirmSheet(msg, t("workout.finish")))) return;
     const id = a.id;
     endRest(ctx); // stop the timer, cancel the server alert, close a shown banner: not left to the render
     finishSession(state, Date.now());
     if (state.sessions.some((s) => s.id === id)) askRating(id); // the History screen opens the rating sheet over the summary
-    ctx.go(state.sessions.some((s) => s.id === id) ? `#/history/${id}` : "#/today");
+    ctx.go(
+      state.sessions.some((s) => s.id === id) ? `#/history/${id}` : "#/today",
+    );
     ctx.save();
   });
 }
-

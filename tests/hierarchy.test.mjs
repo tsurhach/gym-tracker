@@ -150,3 +150,12 @@ test("Plan opens on My program with today's workout highlighted; editing is behi
   assert.match(edit, /href="#\/import\/file"/);
   assert.match(file("js/app.js"), /plan: \{ render: plan\.renderPlan \}/);
 });
+
+test("During a workout there is a way back to Today (the workout keeps running)", async () => {
+  const workout = await import("../js/screens/workout.js");
+  const s = stateOf();
+  s.active = { id: "a1", workoutId: "push", workoutName: "Push", startedAt: Date.now(), finishedAt: null, entries: [] };
+  const html = draw(workout, s);
+  assert.match(html, /<a class="back" href="#\/today">/);
+  assert.ok(s.active, "going back does not end the workout");
+});
