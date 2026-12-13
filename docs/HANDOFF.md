@@ -5,7 +5,7 @@ Updated 2026-12-09. Start here in a new session. Read `CLAUDE.md` (9 working rul
 ## RELEASED 13 Dec, live (sw.js 1e1a5fbf7a54, 811/811): "‹ Today" link on the workout screen
 
 - The owner said "Yes, add it". The workout keeps running, and Today shows "Resume workout". The test is in tests/hierarchy.test.mjs.
-- Checked on localhost: link → Today → Resume. Not checked on iPhone.
+- Checked on localhost: link → Today → Resume. Owner's iPhone home check 13 Dec: all 4 steps passed (link, Resume with set kept, Hebrew side and arrow).
 
 ## RELEASED 13 Dec, live (sw.js 14b2d8a0c3c1, 810/810): clear hierarchy, 4 tabs
 
