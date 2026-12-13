@@ -10,7 +10,7 @@ Updated 2026-12-09. Start here in a new session. Read `CLAUDE.md` (9 working rul
   - Today has one filled Start with white text, outline Start buttons for other workouts, and the line "<Day> · Workout N of G this week · next: X". The banners, body weight and guide link are below. "Last 7 days" is removed.
   - Plan opens on My program, with the up-next workout highlighted. The old editor is at #/plan/edit behind "Edit program".
   - New tests: tests/hierarchy.test.mjs (10).
-- Live, confirmed by polling sw.js. Waiting on: the owner's home check. Not checked on iPhone.
+- Live. Owner home check 13 Dec: steps 0-5 passed on iPhone. Step 6: Today shows only 'Resume workout' during a workout (no Start), but the workout screen has no way back to Today except Finish or closing the app (old behaviour, not new). Asked owner whether to add a '‹ Today' link.
 
 ## Where things stand
 
