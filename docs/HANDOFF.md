@@ -2,7 +2,7 @@
 
 Updated 2026-12-09. Start here in a new session. Read `CLAUDE.md` (9 working rules) first.
 
-## READY 13 Dec, NOT published (sw.js 1e1a5fbf7a54, 811/811): "‹ Today" link on the workout screen
+## RELEASED 13 Dec, live (sw.js 1e1a5fbf7a54, 811/811): "‹ Today" link on the workout screen
 
 - The owner said "Yes, add it". The workout keeps running, and Today shows "Resume workout". The test is in tests/hierarchy.test.mjs.
 - Checked on localhost: link → Today → Resume. Not checked on iPhone.
