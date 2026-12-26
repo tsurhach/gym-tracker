@@ -1,0 +1,40 @@
+# Builds the phone app and runs its self-test on an iPhone simulator. Publishes nothing and needs no Apple account.
+name: phone app
+on:
+  pull_request:
+    paths: ["phone-app/**", ".github/workflows/phone-app.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: phone-app
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - name: Build the real app for iPhone (unsigned)
+        run: |
+          npm run sync
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Build the self-test app for the simulator
+        run: |
+          npm run build -- --smoke
+          npx cap copy ios
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -derivedDataPath build -quiet build
+      - name: Run it
+        run: sh tools/simulator.sh simulator
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulator
+          path: phone-app/simulator

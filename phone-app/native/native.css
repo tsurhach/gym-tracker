@@ -1,0 +1,14 @@
+/* Only in the phone app. */
+#help-install {
+  display: none; /* "Put it on your home screen" */
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+/* Sync, people and the calendar link need the server to know this app first (README.md, switch day). */
+html.offline-build :is(#help-sync, #help-sharing, [data-calbox]) {
+  display: none;
+}
+#boot-stop {
+  padding: calc(env(safe-area-inset-top, 0px) + 80px) 24px 24px;
+}

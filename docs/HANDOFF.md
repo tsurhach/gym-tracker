@@ -10,6 +10,12 @@ Updated 2026-12-26. Start here in a new session. Read `CLAUDE.md` (9 working rul
 - Server deployed 26 Dec from f4dfeef (version bf52da0a-84f5-436c-8307-50ae54f45d90, before it 981c21b1-a67e-4a99-8d71-7177302d4f2a) with the secret FEEDBACK_KEY. The owner has the reading address; never write the key in the repo. The v6 migration may block a plain rollback: undo by deploying the old code with v6 kept.
 - Owner's iPhone home check owed: NOT checked on iPhone.
 
+## 26 Dec: iPhone app version in phone-app/ (NOT published, NOT checked on iPhone)
+
+- Owner: "without changing what currently is exsistent- we need to write a duplicate of the whole entire setup for an app page and not a web page". Built in `phone-app/`; no web file changed. Start with `phone-app/README.md`: what differs, what is unproven, switch-day steps.
+- It is made from the web app at build time, so it does not drift. If `phone-app/tests` fails after a web change, update `PATCHES` or `replace/` in phone-app, not the web app.
+- Waits on the owner: the Apple account ($99 a year; he said "not yet").
+
 ## RELEASED 13 Dec, live (sw.js 1e1a5fbf7a54, 811/811): "‹ Today" link on the workout screen
 
 - The owner said "Yes, add it". The workout keeps running, and Today shows "Resume workout". The test is in tests/hierarchy.test.mjs.
