@@ -1,6 +1,6 @@
 // Caches static files only. Never touches localStorage or user data.
 // VERSION is stamped by `npm run stamp` (content hash of the precached files and the exercise drawings); a release is a new VERSION.
-const VERSION = "1e1a5fbf7a54";
+const VERSION = "5f80b46c5f00";
 const SHELL = `gym-tracker-shell-${VERSION}`;
 const IMG_VERSION = "737f721e41ca";
 const IMAGES = `gym-tracker-img-${IMG_VERSION}`; // drawings are cached per IMG_VERSION (hash of img/ex), so changed drawings replace the old cache on activate
