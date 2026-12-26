@@ -5,10 +5,11 @@ import { isInstalled } from "./screens/help.js";
 import { esc, isIos, showBanner } from "./ui.js";
 import { runningVersion } from "./update.js";
 
-// The feedback page. It opens by itself once per phone (never during a workout, the tour or on top of another sheet),
-// and stays reachable from Settings. Kept outside the app data, so it never touches a backup or a sync:
-// { done: ms (closed or sent), id: random, draft: answers so far, pending: answers not delivered yet }.
+// The feedback page. It opens by itself on every use until it was sent (never during a workout, the tour or on top of
+// another sheet), and stays reachable from Settings. Kept outside the app data, so it never touches a backup or a sync:
+// { done: ms (sent), id: random, draft: answers so far, pending: answers not delivered yet }.
 export const FEEDBACK_KEY = "gymtracker.feedback";
+export const NEW_USE_MS = 30 * 60 * 1000; // back after this long counts as a new use; a quick look at another app does not
 const CALM = ["#/today", "#/history", "#/muscles", "#/plan", "#/settings"];
 
 const isObj = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
@@ -154,12 +155,8 @@ export function openFeedback(ctx) {
     root.remove();
     back?.focus?.({ preventScroll: true });
   };
-  // Closing counts as seen: it does not open by itself again. What was filled in stays for Settings.
-  const dismiss = () => {
-    writeMem({ done: readMem().done ?? Date.now() });
-    close();
-  };
-  const onKey = (e) => e.key === "Escape" && dismiss();
+  // Closing only lasts for this use: it opens again next time, with what was filled in, until it is sent.
+  const onKey = (e) => e.key === "Escape" && close();
   document.addEventListener("keydown", onKey);
   root.addEventListener("input", (e) => {
     const q = e.target.dataset?.t;
@@ -170,7 +167,7 @@ export function openFeedback(ctx) {
   root.addEventListener("click", async (e) => {
     const b = e.target.closest("button");
     if (!b) return;
-    if (b.dataset.fb === "close") return dismiss();
+    if (b.dataset.fb === "close") return close();
     if (b.dataset.fb === "send") {
       const err = root.querySelector("[data-err]");
       if (!isComplete(cleanAnswers(a))) {
@@ -201,7 +198,18 @@ export function openFeedback(ctx) {
   root.querySelector("h1").focus({ preventScroll: true });
 }
 
-// Called when the app starts and each time it comes back to the front.
+export const isNewUse = (hiddenAt, now) => hiddenAt !== null && now - hiddenAt >= NEW_USE_MS;
+
+// iPhone keeps a closed-looking app alive for days, so coming back after a while asks too, not only a fresh start.
+export function askOnReturn(ctx) {
+  let hiddenAt = null;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (isNewUse(hiddenAt, Date.now())) maybeAskFeedback(ctx);
+  });
+}
+
+// Called when the app starts and when it is used again after a while.
 export function maybeAskFeedback(ctx) {
   const el = document.activeElement;
   const busy = document.hidden || /^(INPUT|TEXTAREA|SELECT)$/.test(el?.tagName ?? "") || !!document.querySelector(".tour, body > .scrim, body > .overlay");

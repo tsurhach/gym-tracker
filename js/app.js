@@ -25,7 +25,7 @@ import { createCalSync } from "./calendar.js";
 import * as passkey from "./passkey.js";
 import { applyLang, exHint, exHowto, heEnabled, setExHe, t } from "./i18n/index.js";
 import { closeTour, shouldShow, startTour } from "./tour.js";
-import { maybeAskFeedback, sendPending } from "./feedback.js";
+import { askOnReturn, maybeAskFeedback, sendPending } from "./feedback.js";
 
 function storeError(info) {
   try {
@@ -307,8 +307,8 @@ async function main() {
   window.addEventListener("hashchange", render);
   armBackClose();
   render();
-  // The feedback page: once per phone, on the next calm moment. Answers given offline are sent now.
-  if (!loaded.recovered) document.addEventListener("visibilitychange", () => maybeAskFeedback(ctx));
+  // The feedback page: on every use until it was sent. Answers given offline are sent now.
+  if (!loaded.recovered) askOnReturn(ctx);
   sendPending();
   // A workout is already running (app reopened): make sure its pictures are on the phone.
   if (ctx.state.active && ctx.state.settings.showPhotos !== false) preloadPictures(ctx.state.active.entries.map((e) => e.exerciseId), ctx.lookup);

@@ -3,13 +3,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { emptyState } from "../js/store.js";
 import { AREAS, CHOICES, STATUS, TRIED, cleanAnswers, isComplete } from "../js/feedbackform.js";
-import { FEEDBACK_KEY, formHtml, prefill, readMem, sendPending, setAnswer, shouldAsk, submit } from "../js/feedback.js";
+import { FEEDBACK_KEY, NEW_USE_MS, formHtml, isNewUse, prefill, readMem, sendPending, setAnswer, shouldAsk, submit } from "../js/feedback.js";
 import en from "../js/i18n/en/feedback.js";
 import he from "../js/i18n/he/feedback.js";
 import { FeedbackCore, MAX_ANSWERS, MAX_BODY, feedbackPage, feedbackRoute, pageHtml, parseFeedback } from "../server/src/feedback.js";
 
 // Owner (26 Dec): "for anyone using the app next time the review page should come up inside the app itself so they would
-// have to see it if they use the app." He chose: it can be closed with "Not now", opens by itself once, stays in Settings.
+// have to see it if they use the app." It can be closed with "Not now" and stays in Settings.
+// Owner (26 Dec, later): "it should open up every use until they filled it out and then it doesnt appear anymore".
 
 const mem = (init = {}) => {
   const m = new Map(Object.entries(init));
@@ -22,10 +23,17 @@ const user = () => {
   return s;
 };
 
-test("anyone using the app sees the review page next time, once", () => {
+test("anyone using the app sees the review page every use until they filled it out, then never again", () => {
   assert.equal(shouldAsk(user(), {}), true);
   assert.equal(shouldAsk(user(), {}, { hash: "" }), true); // the app just started
+  assert.equal(shouldAsk(user(), { draft: { overall: "4" } }), true); // started and closed with Not now: not filled out
   assert.equal(shouldAsk(user(), { done: 1 }), false);
+});
+
+test("coming back is a new use after 30 minutes, not after a quick look at another app", () => {
+  assert.equal(isNewUse(null, 1e12), false);
+  assert.equal(isNewUse(0, 60_000), false);
+  assert.equal(isNewUse(0, NEW_USE_MS), true);
 });
 
 test("the review page never interrupts a workout, the tour, setup, typing or another sheet", () => {
@@ -38,10 +46,10 @@ test("the review page never interrupts a workout, the tour, setup, typing or ano
   for (const hash of ["#/setup", "#/workout", "#/exercise/x", "#/join/abc", "#/import"]) assert.equal(shouldAsk(user(), {}, { hash }), false, hash);
 });
 
-test("app.js asks at the start and on every return, and not when the saved data was unreadable", () => {
+test("app.js asks at the start and on a later return, and not when the saved data was unreadable", () => {
   const src = readFileSync(new URL("../js/app.js", import.meta.url), "utf8");
   assert.match(src, /startTour\(ctx, \{ force \}\) : maybeAskFeedback\(ctx\)/);
-  assert.match(src, /if \(!loaded\.recovered\) document\.addEventListener\("visibilitychange", \(\) => maybeAskFeedback\(ctx\)\)/);
+  assert.match(src, /if \(!loaded\.recovered\) askOnReturn\(ctx\)/);
 });
 
 test("every question and answer has English and Hebrew words: 0 missing", () => {
