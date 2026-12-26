@@ -304,3 +304,8 @@ test("the phone app is named like the web app", () => {
   const { appName } = JSON.parse(readFileSync(join(APP, "capacitor.config.json"), "utf8"));
   assert.equal(appName, JSON.parse(readFileSync(join(WEB, "manifest.webmanifest"), "utf8")).name);
 });
+
+test("no link files in the repo: GitHub refuses to publish the website when one points nowhere", () => {
+  const links = execFileSync("git", ["ls-files", "-s"], { cwd: WEB, encoding: "utf8" }).split("\n").filter((l) => l.startsWith("120000"));
+  assert.deepEqual(links, []);
+});
