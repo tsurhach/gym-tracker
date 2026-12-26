@@ -17,6 +17,7 @@ async function seed() {
   st.settings = { goal: "muscle", showPhotos: true, lastExportAt: null, lang: "en", tourDone: true, appearance: { mode: "dark", theme: "lime", accent: "#c8f04a" } };
   st.workouts = [{ id: "w1", name: "Self-test day", muscles: [], items: [{ exerciseId: ex.id, sets: 3, repMin: 8, repMax: 12, step: 2.5 }] }];
   st.sessions = [{ id: "s1", workoutName: "Self-test day", startedAt: at, finishedAt: at + 1800e3, entries: [{ exerciseId: ex.id, name: ex.name, sets: [{ weight: 50, reps: 10, done: true }] }] }];
+  localStorage.setItem("gymtracker.feedback", JSON.stringify({ done: at })); // the feedback page would cover the pictures
   localStorage.setItem(KEY, JSON.stringify(st));
   await wait(1500); // the safety copy is written
   location.reload();

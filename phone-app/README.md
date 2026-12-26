@@ -30,6 +30,7 @@ There is no second copy to maintain. `npm run build` copies the web app fresh in
 Known gaps:
 
 - A backup whose share window is closed says "not saved", but the backup reminder still counts it as done.
+- Feedback answers reach the server, but until step 4 of switch day the app cannot read its reply: it says "saved on this phone" and sends the same answers again at every start (they replace each other, so none count twice).
 - Deleting or editing a workout does not change what was already sent to Apple Health.
 - `replace/js/passkey.js` (Face ID) builds, but has never run. Whether iPhone gives the app the same secret key as the website is unknown; if not, sign-in asks for the recovery code.
 
