@@ -5,6 +5,7 @@ import train from "./he/train.js";
 import plan from "./he/plan.js";
 import social from "./he/social.js";
 import tour from "./he/tour.js";
+import feedback from "./he/feedback.js";
 
 export default {
   ...common,
@@ -12,6 +13,7 @@ export default {
   ...plan,
   ...social,
   ...tour,
+  ...feedback,
   "settings.wording": "ניסוח",
   "settings.gender.neutral": "ניטרלי",
   "settings.gender.male": "זכר",

@@ -1,6 +1,6 @@
 // Caches static files only. Never touches localStorage or user data.
 // VERSION is stamped by `npm run stamp` (content hash of the precached files and the exercise drawings); a release is a new VERSION.
-const VERSION = "1e1a5fbf7a54";
+const VERSION = "5f80b46c5f00";
 const SHELL = `gym-tracker-shell-${VERSION}`;
 const IMG_VERSION = "737f721e41ca";
 const IMAGES = `gym-tracker-img-${IMG_VERSION}`; // drawings are cached per IMG_VERSION (hash of img/ex), so changed drawings replace the old cache on activate
@@ -48,6 +48,8 @@ const PRECACHE = [
   "./js/store.js",
   "./js/sync.js",
   "./js/tour.js",
+  "./js/feedback.js",
+  "./js/feedbackform.js",
   "./js/friendly.js",
   "./js/i18n/index.js",
   "./js/i18n/en.js",
@@ -58,11 +60,13 @@ const PRECACHE = [
   "./js/i18n/en/social.js",
   "./js/i18n/en/extra.js",
   "./js/i18n/en/tour.js",
+  "./js/i18n/en/feedback.js",
   "./js/i18n/he/common.js",
   "./js/i18n/he/train.js",
   "./js/i18n/he/plan.js",
   "./js/i18n/he/social.js",
   "./js/i18n/he/tour.js",
+  "./js/i18n/he/feedback.js",
   "./js/synccrypto.js",
   "./js/share.js",
   "./js/passkey.js",

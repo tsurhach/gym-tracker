@@ -18,6 +18,7 @@ import {
 import * as push from "../push.js";
 import { allPictureUrls, confirmSheet, esc, showBanner } from "../ui.js";
 import { applyLang, heEnabled, lang, ltr, ltrText, t as tr, tk, weekday } from "../i18n/index.js";
+import { openFeedback } from "../feedback.js";
 import { downloadPictures, runningVersion, savedPictureCount } from "../update.js";
 
 // Settings screen (#/settings): everything that used to sit under the plan on the Plan screen.
@@ -122,6 +123,7 @@ export function render(root, ctx) {
     <a class="card weight-card" href="#/help"><span>${tr("plan.help.title")}</span><span class="muted small">${tr("plan.help.sub")}</span></a>
     ${ctx.sync ? `<a class="card weight-card" href="#/sync"><span>${tr("plan.sync.title")}</span><span class="muted small">${esc(ctx.sync.status())}</span></a>` : ""}
     ${ctx.share ? `<a class="card weight-card" href="#/people"><span>${tr("plan.people.title")}</span><span class="muted small">${tr("plan.people.sub")}</span></a>` : ""}
+    <button class="card weight-card fb-open" data-act="feedback"><span>${tr("fb.open")}</span><span class="muted small">${tr("fb.open.sub")}</span></button>
     ${section("g:schedule", tr("plan.sec.schedule"), `<div data-schedule>${scheduleHtml(state)}</div>`)}
     ${section(
       "g:settings",
@@ -225,6 +227,8 @@ export function render(root, ctx) {
     const t = e.target.closest("[data-act]");
     if (!t) return;
     switch (t.dataset.act) {
+      case "feedback":
+        return openFeedback(ctx);
       case "pics-dl": {
         downloadPictures();
         return;

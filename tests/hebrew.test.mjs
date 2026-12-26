@@ -10,6 +10,8 @@ import enSocial from "../js/i18n/en/social.js";
 import enExtra from "../js/i18n/en/extra.js";
 import enTour from "../js/i18n/en/tour.js";
 import heTour from "../js/i18n/he/tour.js";
+import enFeedback from "../js/i18n/en/feedback.js";
+import heFeedback from "../js/i18n/he/feedback.js";
 import heCommon from "../js/i18n/he/common.js";
 import heTrain from "../js/i18n/he/train.js";
 import hePlan from "../js/i18n/he/plan.js";
@@ -23,12 +25,12 @@ import heEx from "../data/exercises.he.json" with { type: "json" };
 const sum = (...o) => o.reduce((n, x) => n + Object.keys(x).length, 0);
 
 test("no duplicate key across the en/* area files or the he/* area files", () => {
-  assert.equal(Object.keys(en).length, sum(enCommon, enTrain, enPlan, enSocial, enExtra, enTour) + 5); // + 5 settings keys in en.js
-  assert.equal(Object.keys(he).length, sum(heCommon, heTrain, hePlan, heSocial, heTour) + 5);
+  assert.equal(Object.keys(en).length, sum(enCommon, enTrain, enPlan, enSocial, enExtra, enTour, enFeedback) + 5); // + 5 settings keys in en.js
+  assert.equal(Object.keys(he).length, sum(heCommon, heTrain, hePlan, heSocial, heTour, heFeedback) + 5);
 });
 
 test("Hebrew has every English key; placeholders, html and plural shapes match", async () => {
-  for (const [a, e, h] of [["common", enCommon, heCommon], ["train", enTrain, heTrain], ["plan", enPlan, hePlan], ["social", enSocial, heSocial], ["tour", enTour, heTour]])
+  for (const [a, e, h] of [["common", enCommon, heCommon], ["train", enTrain, heTrain], ["plan", enPlan, hePlan], ["social", enSocial, heSocial], ["tour", enTour, heTour], ["feedback", enFeedback, heFeedback]])
     assert.deepEqual(await checkArea(e, h), [], a);
   for (const k of Object.keys(en)) assert.ok(k in he, `he lacks ${k}`);
   for (const k of Object.keys(he)) assert.ok(k in en || /\.(m|f)$/.test(k) && k.slice(0, -2) in en, `extra ${k}`);

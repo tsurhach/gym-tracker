@@ -41,3 +41,13 @@ No new account is needed: this uses the same Cloudflare account and Worker as th
 ## Rest alert v2 (RestAlarm)
 
 `POST /rest/register|schedule|cancel|unregister` with `{ device, ... }` (text/plain JSON, 2 KB cap, per-IP limit). `device` is a random id the phone makes (no account). One `RestAlarm` Durable Object per device (migration `v5`) stores the push subscription and one alarm: `schedule { endsAt }` (within 15 min) sets it, `cancel` clears it, and `alarm()` sends an encrypted Web Push (RFC 8291 aes128gcm + VAPID, WebCrypto, `src/webpush.js`) with TTL 60 and the generic text "Rest over - next set". 404/410 from the push service deletes the object; so does 60 days unused. The old `/schedule` and `/cancel` routes and the `Rest` class stay for phones still running an older app. Uses the same `VAPID_PRIVATE_JWK` secret. `node tools/gen-vapid.mjs` makes a new key pair (rotation only).
+
+## Feedback
+
+`POST /feedback` (text/plain JSON, 64 KB cap, per-IP limit) stores one answer per phone in the single `Feedback` Durable Object (migration `v6`); sending again replaces that phone's answer. Stored: what the person picked and typed, app version, language and time. No IP, no workouts. It holds up to 3000 answers and never deletes one by itself.
+
+The owner reads them at `GET /feedback/<FEEDBACK_KEY>`. Anyone with that address can read every answer, so keep it private.
+
+1. `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`, then `npx wrangler secret put FEEDBACK_KEY` and paste the line. Keep it: the reading address needs it. (Without it answers are still saved, but the page says "Not found".)
+2. `npx wrangler deploy`.
+3. Open `https://gym-tracker-rest.gym-tracker-rest.workers.dev/feedback/<key>`: it says "No answers yet."

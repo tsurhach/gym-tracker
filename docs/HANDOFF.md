@@ -1,6 +1,14 @@
 # Gym Tracker: hand-over
 
-Updated 2026-12-09. Start here in a new session. Read `CLAUDE.md` (9 working rules) first.
+Updated 2026-12-26. Start here in a new session. Read `CLAUDE.md` (9 working rules) first.
+
+## RELEASED 26 Dec (sw.js 5f80b46c5f00, 824/824): feedback page inside the app
+
+- Owner 26 Dec: "for anyone using the app next time the review page should come up inside the app itself so they would have to see it if they use the app." He chose a "Not now" button, then said: "it should open up every use until they filled it out and then it doesnt appear anymore". So Not now closes it for that use only; a use = an app start, or coming back after 30 minutes. It stays in Settings > Send feedback.
+- Same questions as the claude.ai page, the 1-5 rating first, EN + HE. Never during a workout, the tour, setup or on top of another sheet. Unsent answers wait on the phone and go out at the next app start. Its own localStorage key `gymtracker.feedback` (not in backups or sync), so a second phone is asked too.
+- Code: js/feedback.js, js/feedbackform.js, js/i18n/*/feedback.js, server/src/feedback.js. Tests: tests/feedback.test.mjs.
+- Server deployed 26 Dec from f4dfeef (version bf52da0a-84f5-436c-8307-50ae54f45d90, before it 981c21b1-a67e-4a99-8d71-7177302d4f2a) with the secret FEEDBACK_KEY. The owner has the reading address; never write the key in the repo. The v6 migration may block a plain rollback: undo by deploying the old code with v6 kept.
+- Owner's iPhone home check owed: NOT checked on iPhone.
 
 ## 26 Dec: iPhone app version in phone-app/ (NOT published, NOT checked on iPhone)
 
