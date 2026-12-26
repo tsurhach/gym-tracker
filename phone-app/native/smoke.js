@@ -27,10 +27,11 @@ async function checks() {
   const out = { startedFrom: gymBoot.from };
   const note = async (name, f) => {
     try {
-      out[name] = await f();
+      out[name] = await Promise.race([f(), wait(20000).then(() => Promise.reject(new Error("no answer in 20 s")))]);
     } catch (e) {
       out[name] = `ERROR ${e?.message ?? e}`;
     }
+    console.log("self-test", name, JSON.stringify(out[name])); // simulator.sh keeps the log
   };
   await note("sessions", () => JSON.parse(localStorage.getItem(KEY)).sessions.length);
   await note("safetyCopySessions", async () => JSON.parse(JSON.parse((await phone.loadData()).main).items[KEY]).sessions.length);

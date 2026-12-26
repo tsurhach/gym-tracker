@@ -14,14 +14,22 @@ xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/App.app
 HOME_DIR=$(xcrun simctl get_app_container "$ID" $APP_ID data)
 RESULT="$HOME_DIR/Documents/smoke.json"
 
+# The picture also goes into the log as text, for whoever can read the log but not the uploaded files.
+picture() {
+  xcrun simctl io "$ID" screenshot "$OUT/$1.png"
+  sips -s format jpeg -s formatOptions 50 -Z 900 "$OUT/$1.png" --out "$OUT/$1.jpg" >/dev/null
+  echo "PICTURE $1 $(base64 -i "$OUT/$1.jpg" | tr -d '\n')"
+}
+
 start() {
   rm -f "$RESULT"
-  xcrun simctl launch "$ID" $APP_ID
+  xcrun simctl launch --stdout="$PWD/$OUT/$1.log" --stderr="$PWD/$OUT/$1.log" --terminate-running-process "$ID" $APP_ID
   i=0
   while [ ! -s "$RESULT" ]; do
     i=$((i + 1))
     if [ $i -gt 120 ]; then
-      xcrun simctl io "$ID" screenshot "$OUT/$1-stuck.png"
+      picture "$1"
+      cut -c1-300 "$OUT/$1.log" | tail -80
       echo "No answer from start $1"
       exit 1
     fi
@@ -29,7 +37,7 @@ start() {
   done
   sleep 3
   cp "$RESULT" "$OUT/$1.json"
-  xcrun simctl io "$ID" screenshot "$OUT/$1.png"
+  picture "$1"
   xcrun simctl terminate "$ID" $APP_ID
   sleep 2
 }
