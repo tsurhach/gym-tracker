@@ -2,6 +2,7 @@ import AuthenticationServices
 import Capacitor
 import HealthKit
 import UIKit
+import UserNotifications
 
 // What the page cannot do by itself. Called from phone-app/native/*.js and replace/js/passkey.js.
 @objc(GymPhone)
@@ -9,6 +10,7 @@ class GymPhone: CAPPlugin, CAPBridgedPlugin {
     let identifier = "GymPhone"
     let jsName = "GymPhone"
     let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "quietNotices", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "loadData", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "saveData", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "keepAwake", returnType: CAPPluginReturnPromise),
@@ -74,6 +76,16 @@ class GymPhone: CAPPlugin, CAPBridgedPlugin {
                 }
             }
         }
+    }
+
+    // Simulator self-test only: nobody is there to tap Allow, so ask for silent notifications, which iPhone grants
+    // without a question. Does nothing in a store build.
+    @objc func quietNotices(_ call: CAPPluginCall) {
+        #if DEBUG
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .provisional]) { ok, _ in call.resolve(["ok": ok]) }
+        #else
+        call.reject("self-test only")
+        #endif
     }
 
     // MARK: Screen and buzz

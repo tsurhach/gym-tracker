@@ -62,6 +62,7 @@ async function checks() {
     });
   }));
   await note("alarmSet", async () => {
+    await phone.quietNotices();
     const push = await import("../js/push.js");
     await push.schedule(Date.now() + 60000);
     const n = (await notices.getPending()).notifications.length;
