@@ -1,6 +1,13 @@
 # Gym Tracker: hand-over
 
-Updated 2026-12-09. Start here in a new session. Read `CLAUDE.md` (9 working rules) first.
+Updated 2026-12-26. Start here in a new session. Read `CLAUDE.md` (9 working rules) first.
+
+## NOT RELEASED (26 Dec): feedback page inside the app
+
+- Owner 26 Dec: "for anyone using the app next time the review page should come up inside the app itself so they would have to see it if they use the app." He chose "Yes, with a Not now button": it opens by itself once per phone, closing it is final, and it stays in Settings > Send feedback.
+- Same questions as the claude.ai page, the 1-5 rating first, EN + HE. Never during a workout, the tour, setup or on top of another sheet. Unsent answers wait on the phone and go out at the next app start. Its own localStorage key `gymtracker.feedback` (not in backups or sync), so a second phone is asked too.
+- Code: js/feedback.js, js/feedbackform.js, js/i18n/*/feedback.js, server/src/feedback.js. Tests: tests/feedback.test.mjs.
+- **Release order: server first, then the app.** Server steps are in server/README.md "Feedback". Both need the owner's yes. NOT checked on iPhone.
 
 ## RELEASED 13 Dec, live (sw.js 1e1a5fbf7a54, 811/811): "‹ Today" link on the workout screen
 

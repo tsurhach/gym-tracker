@@ -5,6 +5,7 @@ import { MEDIA_ITEM_MAX, VaultCore } from "./vault.js";
 import { InviteCore, SHARE_PATHS, shareRoute } from "./share.js";
 import { CalendarCore, calRoute, calFeed } from "./calendar.js";
 import { RestAlarmCore, restRoute } from "./restalarm.js";
+import { FeedbackCore, feedbackPage, feedbackRoute } from "./feedback.js";
 import { sendPush } from "./webpush.js";
 
 const SYNC_PATHS = new Set(["/auth/register", "/auth/signin", "/sync/pull", "/sync/push", "/account/rewrap", "/account/signout", "/account/delete", "/media/list", "/media/put", "/media/get", "/media/delete", ...SHARE_PATHS]);
@@ -36,6 +37,8 @@ export default {
     // Calendar feed. The URL holds the secret, so it is never logged; no CORS (calendar apps are not pages).
     if (req.method === "GET" && path.startsWith("/cal/")) return calFeed(req, env, path);
     if (req.method === "POST" && path.startsWith("/cal/")) return calRoute(req, env, path, cors);
+    if (req.method === "POST" && path === "/feedback") return feedbackRoute(req, env, cors);
+    if (req.method === "GET" && path.startsWith("/feedback/")) return feedbackPage(req, env, path); // the URL holds the owner's key: never logged
     if (req.method === "POST" && path.startsWith("/rest/")) return restRoute(req, env, path, cors);
     if (req.method === "POST" && (path === "/auth/challenge" || SYNC_PATHS.has(path)))
       return syncRoute(req, env, path, cors);
@@ -110,6 +113,20 @@ export class RestAlarm extends DurableObject {
   }
   alarm() {
     return this.core().alarm();
+  }
+}
+
+// Every answer from the feedback page, in one object.
+export class Feedback extends DurableObject {
+  core() {
+    const s = this.ctx.storage;
+    return new FeedbackCore({ get: (k) => s.get(k), put: (k, v) => s.put(k, v), list: (o) => s.list(o) });
+  }
+  add(rec) {
+    return this.core().add(rec);
+  }
+  all() {
+    return this.core().all();
   }
 }
 

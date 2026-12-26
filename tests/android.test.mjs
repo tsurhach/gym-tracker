@@ -24,6 +24,7 @@ const IOS_ONLY = new Set([
   "help.install.body",
   "plan.set.notify.sub",
   "cal.tip2",
+  "fb.phone.iphone", // one of the answers to "Which phone do you use?", next to Android
 ]);
 test("no text outside the iPhone-only keys names iPhone or Face ID", () => {
   const bad = /iPhone|Face ID|אייפון/i;

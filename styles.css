@@ -1689,3 +1689,51 @@ button.card.rate-card .muted {
   margin: -4px 0 0;
   padding-bottom: 12px;
 }
+
+/* Feedback page (js/feedback.js): a full-screen .overlay */
+[data-feedback] .title {
+  flex: 1;
+  margin: 0;
+  outline: none;
+}
+[data-feedback] h2 {
+  margin: 24px 0 4px;
+}
+.fb-q .chips {
+  margin: 10px 0 0;
+}
+.fb-q > .rate-ends + b,
+.fb-q > .chips + b {
+  display: block;
+  margin-top: var(--gap);
+}
+.fb-q > p {
+  margin: 4px 0 0;
+}
+.fb-gap {
+  margin-bottom: var(--gap);
+}
+.fb-area {
+  font-weight: 600;
+  padding-block: 10px;
+}
+.fb-text {
+  display: block;
+}
+.fb-text > span {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.fb-q > * + .fb-text {
+  margin-top: var(--gap);
+}
+.fb-err {
+  color: var(--warning);
+  font-weight: 600;
+}
+button.card.fb-open {
+  width: 100%;
+  border: 0;
+  text-align: start;
+}

@@ -25,6 +25,7 @@ import { createCalSync } from "./calendar.js";
 import * as passkey from "./passkey.js";
 import { applyLang, exHint, exHowto, heEnabled, setExHe, t } from "./i18n/index.js";
 import { closeTour, shouldShow, startTour } from "./tour.js";
+import { maybeAskFeedback, sendPending } from "./feedback.js";
 
 function storeError(info) {
   try {
@@ -294,7 +295,7 @@ async function main() {
   // First-run tour: once (?tour=1 forces it). With sync on, wait up to 2 s for the first sync so a tour finished on the other phone is not shown again.
   if (!loaded.recovered && !ctx.state.active) {
     const force = /[?&]tour=1(&|$)/.test(location.search);
-    const go = () => shouldShow(ctx.state, { force }) && startTour(ctx, { force });
+    const go = () => (shouldShow(ctx.state, { force }) ? startTour(ctx, { force }) : maybeAskFeedback(ctx));
     if (ctx.sync?.active()) Promise.race([ctx.sync.syncNow(), new Promise((r) => setTimeout(r, 2000))]).catch(() => {}).then(go);
     else go();
   }
@@ -306,6 +307,9 @@ async function main() {
   window.addEventListener("hashchange", render);
   armBackClose();
   render();
+  // The feedback page: once per phone, on the next calm moment. Answers given offline are sent now.
+  if (!loaded.recovered) document.addEventListener("visibilitychange", () => maybeAskFeedback(ctx));
+  sendPending();
   // A workout is already running (app reopened): make sure its pictures are on the phone.
   if (ctx.state.active && ctx.state.settings.showPhotos !== false) preloadPictures(ctx.state.active.entries.map((e) => e.exerciseId), ctx.lookup);
   // Ask the browser not to evict our data; the answer does not matter.
