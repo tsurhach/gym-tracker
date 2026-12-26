@@ -2,6 +2,12 @@
 
 Updated 2026-12-09. Start here in a new session. Read `CLAUDE.md` (9 working rules) first.
 
+## 26 Dec: iPhone app version in phone-app/ (NOT published, NOT checked on iPhone)
+
+- Owner: "without changing what currently is exsistent- we need to write a duplicate of the whole entire setup for an app page and not a web page". Built in `phone-app/`; no web file changed. Start with `phone-app/README.md`: what differs, what is unproven, switch-day steps.
+- It is made from the web app at build time, so it does not drift. If `phone-app/tests` fails after a web change, update `PATCHES` or `replace/` in phone-app, not the web app.
+- Waits on the owner: the Apple account ($99 a year; he said "not yet").
+
 ## RELEASED 13 Dec, live (sw.js 1e1a5fbf7a54, 811/811): "‹ Today" link on the workout screen
 
 - The owner said "Yes, add it". The workout keeps running, and Today shows "Resume workout". The test is in tests/hierarchy.test.mjs.

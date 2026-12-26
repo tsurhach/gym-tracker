@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.tsurhach.workouttracker",
+  "appName": "Workout Tracker",
+  "webDir": "www",
+  "backgroundColor": "#0f1115",
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "LocalNotifications": { "presentationOptions": [] }
+  }
+}
